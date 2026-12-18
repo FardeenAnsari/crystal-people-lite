@@ -48,28 +48,57 @@ export function StatusDot({ state = "pending", label, className }) {
   );
 }
 
-export function CrystalWordmark({ className }) {
+export function CrystalMark({ size = 34, className }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <svg
-        width="28"
-        height="28"
-        viewBox="0 0 28 28"
-        fill="none"
-        className="shrink-0"
-        aria-hidden="true"
-      >
-        <rect width="28" height="28" rx="8" fill="#2F6F9F" />
-        <path
-          d="M14 6.5v15M7.5 10.25l13 7.5M20.5 10.25l-13 7.5"
-          stroke="#FFFFFF"
-          strokeWidth="1.9"
-          strokeLinecap="round"
-        />
-        <circle cx="14" cy="14" r="2.2" fill="#E3EEF5" />
-      </svg>
-      <span className="font-display text-[19px] font-bold tracking-[0.04em] text-ink">
-        CRYSTAL
+    <svg
+      width={size}
+      height={Math.round(size * 0.72)}
+      viewBox="0 0 100 72"
+      fill="none"
+      className={cn("shrink-0", className)}
+      aria-hidden="true"
+    >
+      {/* Upper chevron */}
+      <path
+        d="M50 8L24.5 28.5C22.4 30.2 21.8 33 23.4 34.4C24.8 35.6 27.6 34.6 30.4 32.3L50 16.5L69.6 32.3C72.4 34.6 75.2 35.6 76.6 34.4C78.2 33 77.6 30.2 75.5 28.5L50 8Z"
+        fill="currentColor"
+      />
+      {/* Left wing */}
+      <path
+        d="M48 22.5L13 48.2C8.5 51.5 6.8 55.2 8.2 59.8L10.4 66.2C11.1 68.1 13.1 68.8 14.8 67.6L39.8 50.8C44.8 47.4 48 42.2 48 35.8V22.5Z"
+        fill="currentColor"
+      />
+      {/* Right wing */}
+      <path
+        d="M52 22.5L87 48.2C91.5 51.5 93.2 55.2 91.8 59.8L89.6 66.2C88.9 68.1 86.9 68.8 85.2 67.6L60.2 50.8C55.2 47.4 52 42.2 52 35.8V22.5Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function CrystalWordmark({ size = "md", className }) {
+  const isLg = size === "lg";
+  return (
+    <span className={cn("inline-flex items-center", isLg ? "gap-3" : "gap-2.5", className)}>
+      <CrystalMark size={isLg ? 44 : 32} className="text-ink" />
+      <span className="flex flex-col leading-none">
+        <span
+          className={cn(
+            "font-display font-extrabold tracking-[0.04em] text-ink",
+            isLg ? "text-[26px]" : "text-[18px]"
+          )}
+        >
+          CRYSTAL
+        </span>
+        <span
+          className={cn(
+            "mt-0.5 font-sans font-medium text-muted-text",
+            isLg ? "text-xs" : "text-[10.5px]"
+          )}
+        >
+          People (Lite)
+        </span>
       </span>
     </span>
   );

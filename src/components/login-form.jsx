@@ -2,59 +2,60 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Eye, EyeOff, Loader2 } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Loader2, ClipboardList, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
-import { YardAvatar } from "@/components/yard-avatar";
 import { Tile, Tag } from "@/components/yard-primitives";
 import { cn } from "@/lib/utils";
 
-const ROLES = [
+const ROLE_CARDS = [
   {
     id: "manager",
     label: "Manager",
     desc: "Team overview, monthly reviews, AI checks.",
-    userId: "meera-iyer-login",
-    name: "Meera Iyer",
-    email: "meera.iyer@crystal.demo",
-    tint: "bg-tint-sky",
+    defaultEmail: "meera.iyer@crystal.demo",
+    icon: ClipboardList,
   },
   {
     id: "employee",
     label: "Employee",
-    desc: "Scores, trend chart, growth summary.",
-    userId: "diya-patel-login",
-    name: "Diya Patel",
-    email: "diya.patel@crystal.demo",
-    tint: "bg-tint-sage",
+    desc: "Personal scores, trend chart, growth summary.",
+    defaultEmail: "aarav.sharma@crystal.demo",
+    icon: UserRound,
   },
 ];
 
-const QUICK_ACCOUNTS = [
-  { label: "Meera (Mgr)", email: "meera.iyer@crystal.demo", role: "manager" },
-  { label: "Rahul (Mgr)", email: "rahul.khanna@crystal.demo", role: "manager" },
-  { label: "Diya (Rising)", email: "diya.patel@crystal.demo", role: "employee" },
-  { label: "Kabir (Recovery)", email: "kabir.singh@crystal.demo", role: "employee" },
-  { label: "Reyansh (Alert)", email: "reyansh.joshi@crystal.demo", role: "employee" },
+const DEMO_ACCOUNTS = [
+  { role: "manager", label: "Manager", email: "meera.iyer@crystal.demo" },
+  { role: "manager", label: "Manager", email: "rahul.khanna@crystal.demo" },
+  { role: "employee", label: "Employee · Rising", email: "diya.patel@crystal.demo" },
+  { role: "employee", label: "Employee · Recovery", email: "kabir.singh@crystal.demo" },
+  { role: "employee", label: "Employee · Declining", email: "reyansh.joshi@crystal.demo" },
 ];
+
+const MANAGER_EMAILS = new Set(["meera.iyer@crystal.demo", "rahul.khanna@crystal.demo"]);
 
 export function LoginForm({ demoPasswordHint }) {
   const router = useRouter();
-  const [selectedRole, setSelectedRole] = useState("manager");
-  const [email, setEmail] = useState(ROLES[0].email);
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  function selectRole(role) {
-    setSelectedRole(role.id);
-    setEmail(role.email);
+  const normalized = email.trim().toLowerCase();
+  const activeRole = !normalized
+    ? null
+    : MANAGER_EMAILS.has(normalized)
+      ? "manager"
+      : "employee";
+
+  function selectRole(card) {
+    setEmail(card.defaultEmail);
     setError("");
   }
 
   function pickAccount(acct) {
-    setSelectedRole(acct.role);
     setEmail(acct.email);
     setError("");
   }
@@ -101,35 +102,41 @@ export function LoginForm({ demoPasswordHint }) {
             Sign in
           </h2>
           <p className="mt-1 text-sm text-muted-text">
-            Pick a role below or enter any demo email.
+            Enter your work email or pick a role shortcut below.
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Choose a role">
-          {ROLES.map((role) => {
-            const active = selectedRole === role.id;
+        <div className="grid gap-3 sm:grid-cols-2" role="group" aria-label="Quick role shortcuts">
+          {ROLE_CARDS.map((card) => {
+            const Icon = card.icon;
+            const active = activeRole === card.id;
             return (
               <button
-                key={role.id}
+                key={card.id}
                 type="button"
-                role="radio"
-                aria-checked={active}
-                onClick={() => selectRole(role)}
+                aria-pressed={active}
+                onClick={() => selectRole(card)}
                 className={cn(
                   "cursor-pointer rounded-[12px] border p-3.5 text-left transition-colors",
                   active
-                    ? "border-reefer-blue bg-tint-sky/75 ring-1 ring-reefer-blue/40"
+                    ? "border-reefer-blue bg-tint-sky/75 ring-1 ring-reefer-blue/35"
                     : "border-line bg-tile hover:bg-frost"
                 )}
               >
-                <div className="flex items-center gap-3">
-                  <YardAvatar userId={role.userId} name={role.name} size="sm" />
-                  <div className="min-w-0">
-                    <p className="font-display text-base font-semibold text-ink">{role.label}</p>
-                    <p className="truncate text-xs text-muted-text">{role.name}</p>
-                  </div>
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={cn(
+                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border",
+                      active
+                        ? "border-[#b9d2e4] bg-tile text-reefer-blue"
+                        : "border-line bg-frost text-muted-strong"
+                    )}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <p className="font-display text-base font-semibold text-ink">{card.label}</p>
                 </div>
-                <p className="mt-2.5 text-xs leading-snug text-muted-strong">{role.desc}</p>
+                <p className="mt-2.5 text-xs leading-snug text-muted-strong">{card.desc}</p>
               </button>
             );
           })}
@@ -214,32 +221,39 @@ export function LoginForm({ demoPasswordHint }) {
       </Tile>
 
       {/* Demo credentials tile */}
-      <Tile className="space-y-2.5 p-4 sm:p-5">
+      <Tile className="space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-ink">Demo credentials</span>
+          <div>
+            <p className="text-xs font-semibold text-ink">Demo credentials</p>
+            <p className="text-[11px] text-muted-text">All 2 managers & 20 employees share one password</p>
+          </div>
           {demoPasswordHint ? (
-            <Tag tone="neutral" className="font-mono">
+            <Tag tone="neutral" className="font-mono text-xs text-ink">
               {demoPasswordHint}
             </Tag>
           ) : null}
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          {QUICK_ACCOUNTS.map((acct) => (
-            <button
-              key={acct.email}
-              type="button"
-              onClick={() => pickAccount(acct)}
-              className={cn(
-                "min-h-[34px] cursor-pointer rounded-[6px] border px-2.5 py-1 text-xs font-medium transition-colors",
-                email === acct.email
-                  ? "border-ink bg-ink text-white"
-                  : "border-line bg-frost text-ink hover:bg-tint-sky"
-              )}
-            >
-              {acct.label}
-            </button>
-          ))}
-        </div>
+
+        <ul className="divide-y divide-line rounded-[9px] border border-line bg-frost/55">
+          {DEMO_ACCOUNTS.map((acct) => {
+            const active = normalized === acct.email;
+            return (
+              <li key={acct.email}>
+                <button
+                  type="button"
+                  onClick={() => pickAccount(acct)}
+                  className={cn(
+                    "flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left text-xs transition-colors",
+                    active ? "bg-tint-sky text-ink" : "hover:bg-tile"
+                  )}
+                >
+                  <span className="font-mono font-medium text-ink">{acct.email}</span>
+                  <span className="shrink-0 text-[11px] text-muted-strong">{acct.label}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </Tile>
     </div>
   );
