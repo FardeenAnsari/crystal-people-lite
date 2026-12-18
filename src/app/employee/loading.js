@@ -1,5 +1,5 @@
-import { LoadingYard } from "@/components/yard-primitives";
+import { BentoSkeleton } from "@/components/yard-primitives";
 
 export default function EmployeeLoading() {
-  return <LoadingYard label="Loading unit journey..." blocks={3} />;
+  return <BentoSkeleton tiles={4} />;
 }

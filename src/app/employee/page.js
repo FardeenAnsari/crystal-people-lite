@@ -1,9 +1,10 @@
 import { ArrowUpRight, ArrowDownRight, Minus } from "lucide-react";
 import { getSession } from "@/lib/auth";
 import { getEmployeeDashboard } from "@/lib/data";
-import { FrostEdge, IndicatorLed } from "@/components/graphics/ornaments";
+import { FrostCorner, StatusDot } from "@/components/graphics";
 import { YardAvatar } from "@/components/yard-avatar";
-import { LcdReadout, Plate, StencilLabel } from "@/components/yard-primitives";
+import { Tile, Tag, StencilEyebrow } from "@/components/yard-primitives";
+import { Sparkline } from "@/components/sparkline";
 import { ScoreTrendChart } from "@/components/score-trend-chart";
 import { GrowthSummaryCard } from "@/components/growth-summary-card";
 import { ReviewTimeline } from "@/components/review-timeline";
@@ -12,115 +13,140 @@ import { getContainerId } from "@/lib/container-id";
 
 export const dynamic = "force-dynamic";
 
+function calcDelta(reviews, key) {
+  if (reviews.length < 2) return null;
+  return reviews[0][key] - reviews[1][key];
+}
+
+function DeltaTag({ delta }) {
+  if (delta === null) return null;
+  const tone = delta > 0 ? "sage" : delta < 0 ? "clay" : "neutral";
+  return (
+    <Tag tone={tone} className="tabular-nums">
+      {delta > 0 ? (
+        <ArrowUpRight className="h-3 w-3" />
+      ) : delta < 0 ? (
+        <ArrowDownRight className="h-3 w-3" />
+      ) : (
+        <Minus className="h-3 w-3" />
+      )}
+      {delta > 0 ? `+${delta}` : delta} vs prior
+    </Tag>
+  );
+}
+
 export default async function EmployeePage() {
   const session = await getSession();
   const { reviews } = await getEmployeeDashboard(session.id);
 
   const latest = reviews[0] ?? null;
   const previous = reviews[1] ?? null;
-  const delta =
+  const overallDelta =
     latest && previous
       ? Number((latest.average - previous.average).toFixed(1))
       : null;
 
   const unitId = getContainerId(session.id);
-  const overallTone =
-    !latest ? "amber" : latest.average >= 4 ? "green" : latest.average >= 3 ? "amber" : "red";
+  const ordered = [...reviews].reverse();
+
+  const dimensionCards = [
+    {
+      label: "Output quality",
+      key: "output_quality",
+      tint: "sky",
+      stroke: "#2F6F9F",
+    },
+    {
+      label: "Attendance",
+      key: "attendance",
+      tint: "sage",
+      stroke: "#2E8B57",
+    },
+    {
+      label: "Teamwork",
+      key: "teamwork",
+      tint: "sand",
+      stroke: "#B88B4A",
+    },
+  ];
 
   return (
-    <div className="space-y-6">
-      {/* Dark terminal unit header */}
-      <Plate dark rivets className="relative overflow-hidden p-5 sm:p-6">
-        <FrostEdge className="absolute right-0 top-0" flip />
-
-        <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <YardAvatar
-              userId={session.id}
-              name={session.name}
-              size="lg"
-              lanyard
-              showId
-            />
-
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-display text-3xl font-black uppercase leading-none tracking-[0.03em] text-frost-paper sm:text-4xl">
-                  {session.name}
-                </h1>
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+      {/* Hero tile */}
+      <Tile tint="white" className="relative overflow-hidden md:col-span-12">
+        <FrostCorner className="absolute right-0 top-0" />
+        <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <YardAvatar userId={session.id} name={session.name} size="lg" />
+            <div>
+              <StencilEyebrow>{unitId}</StencilEyebrow>
+              <h1 className="mt-0.5 font-display text-3xl font-bold tracking-tight text-ink">
+                Welcome back, {session.name.split(" ")[0]}
+              </h1>
+              <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-muted-text">
+                <span>{session.title ?? "Team member"}</span>
                 {latest ? (
-                  <IndicatorLed state="reviewed" label="Active log" dark />
+                  <StatusDot state="good" label={`Latest ${formatPeriod(latest.period, { short: true })}`} />
                 ) : (
-                  <IndicatorLed state="pending" label="Awaiting check-in" dark />
+                  <StatusDot state="pending" label="Awaiting first review" />
                 )}
               </div>
-              <p className="text-sm text-rime">
-                {session.title ?? "Operations unit"} · {unitId}
-              </p>
-              <p className="font-stencil text-[11px] tracking-[0.1em] uppercase text-[#b8c4c9]">
-                {latest
-                  ? `Latest manifest ${formatPeriod(latest.period)} · ${reviews.length} logged`
-                  : "My Journey · pending first monthly check-in"}
-              </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-end gap-3">
+          <div className="flex items-center gap-4 sm:flex-col sm:items-end sm:gap-1.5">
+            <p className="text-xs font-medium text-muted-text">Latest overall</p>
             {latest ? (
-              <>
-                <LcdReadout
-                  label="Output"
-                  value={latest.output_quality}
-                  unit="/5"
-                  tone={latest.output_quality >= 4 ? "green" : latest.output_quality >= 3 ? "amber" : "red"}
-                  size="md"
-                />
-                <LcdReadout
-                  label="Attendance"
-                  value={latest.attendance}
-                  unit="/5"
-                  tone={latest.attendance >= 4 ? "green" : latest.attendance >= 3 ? "amber" : "red"}
-                  size="md"
-                />
-                <LcdReadout
-                  label="Teamwork"
-                  value={latest.teamwork}
-                  unit="/5"
-                  tone={latest.teamwork >= 4 ? "green" : latest.teamwork >= 3 ? "amber" : "red"}
-                  size="md"
-                />
-                <div className="flex flex-col items-start gap-1.5 pl-0 sm:pl-2">
-                  <LcdReadout
-                    label="Overall"
-                    value={latest.average.toFixed(1)}
-                    unit="/5"
-                    tone={overallTone}
-                    size="xl"
-                  />
-                  {delta !== null ? (
-                    <StencilLabel tone={delta > 0 ? "positive" : delta < 0 ? "destructive" : "muted"}>
-                      {delta > 0 ? (
-                        <ArrowUpRight className="h-3 w-3" />
-                      ) : delta < 0 ? (
-                        <ArrowDownRight className="h-3 w-3" />
-                      ) : (
-                        <Minus className="h-3 w-3" />
-                      )}
-                      {delta > 0 ? `+${delta.toFixed(1)}` : delta.toFixed(1)} vs prior
-                    </StencilLabel>
-                  ) : null}
-                </div>
-              </>
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-display text-5xl font-bold leading-none tracking-tight text-ink tabular-nums">
+                  {latest.average.toFixed(1)}
+                </span>
+                <span className="text-sm text-muted-text">/5</span>
+              </div>
             ) : (
-              <LcdReadout label="Overall" value="--" unit="/5" tone="amber" size="xl" />
+              <span className="font-display text-2xl font-semibold text-muted-text">—</span>
             )}
+            {overallDelta !== null ? (
+              <Tag tone={overallDelta > 0 ? "sage" : overallDelta < 0 ? "clay" : "neutral"} className="tabular-nums">
+                {overallDelta > 0 ? `+${overallDelta.toFixed(1)}` : overallDelta.toFixed(1)} vs last month
+              </Tag>
+            ) : null}
           </div>
         </div>
-      </Plate>
+      </Tile>
 
-      <ScoreTrendChart reviews={reviews} />
-      <GrowthSummaryCard reviewCount={reviews.length} />
-      <ReviewTimeline reviews={reviews} />
+      {/* Three tinted dimension tiles */}
+      {latest ? (
+        dimensionCards.map((dim) => (
+          <Tile key={dim.key} tint={dim.tint} className="flex flex-col justify-between gap-3 md:col-span-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-medium text-muted-strong">{dim.label}</span>
+              <DeltaTag delta={calcDelta(reviews, dim.key)} />
+            </div>
+            <div className="flex items-end justify-between gap-3">
+              <p className="font-display text-4xl font-bold leading-none text-ink tabular-nums">
+                {latest[dim.key]}
+                <span className="ml-0.5 text-sm font-normal text-muted-strong">/5</span>
+              </p>
+              <Sparkline
+                points={ordered.map((r) => r[dim.key])}
+                stroke={dim.stroke}
+                label={`${dim.label} trend`}
+              />
+            </div>
+          </Tile>
+        ))
+      ) : null}
+
+      {/* Main bento body: wide chart + growth summary on left, tall timeline on right */}
+      <div className="flex flex-col gap-4 md:col-span-12 lg:col-span-7">
+        <ScoreTrendChart reviews={reviews} />
+        <GrowthSummaryCard reviewCount={reviews.length} />
+      </div>
+
+      <div className="md:col-span-12 lg:col-span-5">
+        <ReviewTimeline reviews={reviews} className="h-full" />
+      </div>
     </div>
   );
 }

@@ -1,58 +1,50 @@
 import {
-  Big_Shoulders,
+  Bricolage_Grotesque,
+  Instrument_Sans,
   Saira_Stencil,
-  Doto,
-  Schibsted_Grotesk,
 } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const bigShoulders = Big_Shoulders({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-  variable: "--font-big-shoulders",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
 const sairaStencil = Saira_Stencil({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-saira-stencil",
   display: "swap",
 });
 
-const doto = Doto({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-doto",
-  display: "swap",
-});
-
-const schibstedGrotesk = Schibsted_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-schibsted",
-  display: "swap",
-});
-
 export const metadata = {
-  title: "Crystal People · Reefer Yard",
-  description: "Operations console for monthly performance check-ins at Crystal Group.",
+  title: "Crystal People · Cold-Chain Check-ins",
+  description: "Monthly performance check-ins for Crystal Group operations teams.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${bigShoulders.variable} ${sairaStencil.variable} ${doto.variable} ${schibstedGrotesk.variable}`}
+      className={`${bricolage.variable} ${instrument.variable} ${sairaStencil.variable}`}
     >
-      <body className="min-h-dvh bg-frost-paper font-sans text-steel-ink antialiased">
+      <body className="min-h-dvh bg-frost font-sans text-ink antialiased">
         {children}
         <Toaster
           position="top-right"
           toastOptions={{
             className:
-              "!rounded-[2px] !border-2 !border-steel-ink !bg-steel-ink !text-frost-paper !font-sans !shadow-[3px_3px_0px_#b3392b]",
+              "!rounded-[10px] !border !border-line !bg-tile !text-ink !font-sans !shadow-[0_4px_12px_rgba(20,32,42,0.08)]",
           }}
         />
       </body>
