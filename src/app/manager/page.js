@@ -1,14 +1,9 @@
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { getTeamOverview } from "@/lib/data";
+import { TeamOverview } from "@/components/team-overview";
 
-export default function ManagerPage() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Team overview</CardTitle>
-        <CardDescription>
-          Manager dashboard arrives in Milestone 2. Auth and session protection are active.
-        </CardDescription>
-      </CardHeader>
-    </Card>
-  );
+export const dynamic = "force-dynamic";
+
+export default async function ManagerPage() {
+  const overview = await getTeamOverview();
+  return <TeamOverview data={overview} />;
 }
