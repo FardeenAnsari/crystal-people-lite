@@ -115,3 +115,39 @@ export async function getEmployeeWithReviews(employeeId, period = getCurrentPeri
     currentReview,
   };
 }
+
+export async function getEmployeeDashboard(employeeId) {
+  const supabase = getSupabaseAdmin();
+
+  const [reviewsResult, managersResult] = await Promise.all([
+    supabase
+      .from("reviews")
+      .select("id, employee_id, manager_id, period, output_quality, attendance, teamwork, comment, ai_tags, created_at")
+      .eq("employee_id", employeeId)
+      .order("period", { ascending: false }),
+    supabase
+      .from("users")
+      .select("id, name, title")
+      .eq("role", "manager"),
+  ]);
+
+  if (reviewsResult.error) {
+    throw new Error(`Failed to load employee reviews: ${reviewsResult.error.message}`);
+  }
+  if (managersResult.error) {
+    throw new Error(`Failed to load managers: ${managersResult.error.message}`);
+  }
+
+  const managerMap = new Map(
+    (managersResult.data ?? []).map((manager) => [manager.id, manager])
+  );
+
+  const reviews = (reviewsResult.data ?? []).map((review) => ({
+    ...review,
+    managerName: managerMap.get(review.manager_id)?.name ?? "Manager",
+    managerTitle: managerMap.get(review.manager_id)?.title ?? null,
+    average: calcAverage(review),
+  }));
+
+  return { reviews };
+}
