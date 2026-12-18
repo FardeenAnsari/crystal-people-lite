@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:reviews": "node --env-file=.env.local scripts/seed-reviews.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",
