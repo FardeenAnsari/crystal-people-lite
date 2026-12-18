@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Mail } from "lucide-react";
 import { z } from "zod";
 import { getEmployeeWithReviews, getTeamOverview } from "@/lib/data";
-import { FrostEdge, IndicatorLed } from "@/components/graphics/ornaments";
+import { StatusDot } from "@/components/graphics";
 import { YardAvatar } from "@/components/yard-avatar";
-import { LcdReadout, Plate } from "@/components/yard-primitives";
+import { Tile, StencilEyebrow } from "@/components/yard-primitives";
 import { ReviewForm } from "@/components/review-form";
 import { ReviewHistoryList } from "@/components/review-history-list";
 import { PreReviewBrief } from "@/components/pre-review-brief";
@@ -38,73 +38,49 @@ export default async function EmployeeReviewPage({ params }) {
     overview.members.find((m) => !m.reviewedThisMonth && m.id !== employee.id) ?? null;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <Link
         href="/manager"
-        className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border-2 border-steel-ink bg-manifest-paper px-3 font-display text-sm font-extrabold uppercase tracking-[0.06em] text-steel-ink plate-shadow-sm transition-colors hover:bg-rime"
+        className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-line bg-tile px-3 text-xs font-semibold text-ink transition-colors hover:bg-frost"
       >
-        <ArrowLeft className="h-4 w-4" />
-        Back to Yard
+        <ArrowLeft className="h-3.5 w-3.5" />
+        Back to overview
       </Link>
 
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <div className="order-1 space-y-5 lg:col-span-5">
-          {/* Dark Unit Profile Plate */}
-          <Plate dark rivets className="relative overflow-hidden p-5">
-            <FrostEdge className="absolute right-0 top-0" flip />
-
-            <div className="relative z-10 flex items-start gap-4">
-              <YardAvatar
-                userId={employee.id}
-                name={employee.name}
-                size="lg"
-                lanyard
-                showId
-              />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
+        <div className="order-1 space-y-4 lg:col-span-5">
+          {/* Profile tile */}
+          <Tile className="space-y-4">
+            <div className="flex items-start gap-4">
+              <YardAvatar userId={employee.id} name={employee.name} size="lg" />
               <div className="min-w-0 flex-1 space-y-1">
-                <h1 className="font-display text-3xl font-black uppercase leading-none tracking-[0.03em] text-frost-paper">
+                <StencilEyebrow>{unitId}</StencilEyebrow>
+                <h1 className="font-display text-2xl font-bold leading-tight text-ink">
                   {employee.name}
                 </h1>
-                <p className="text-sm text-rime">{employee.title ?? "Team member"}</p>
-                <p className="flex items-center gap-1.5 truncate text-xs text-[#b8c4c9]">
+                <p className="text-sm text-muted-text">{employee.title ?? "Team member"}</p>
+                <p className="flex items-center gap-1.5 truncate text-xs text-muted-text">
                   <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="truncate">{employee.email}</span>
                 </p>
-                <div className="pt-1">
-                  <IndicatorLed
-                    state={currentReview ? "reviewed" : "pending"}
-                    label={currentReview ? "Reviewed" : "Pending"}
-                    dark
-                  />
-                </div>
               </div>
             </div>
 
-            <div className="relative z-10 mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-lockbar-steel/35 pt-4">
-              <LcdReadout
-                label="Latest Score"
-                value={latestAverage !== null ? latestAverage.toFixed(1) : "--"}
-                unit="/5"
-                tone={
-                  latestAverage === null
-                    ? "amber"
-                    : latestAverage >= 4
-                      ? "green"
-                      : latestAverage >= 3
-                        ? "amber"
-                        : "red"
-                }
-                size="lg"
+            <div className="flex items-center justify-between border-t border-line pt-3.5 text-sm">
+              <StatusDot
+                state={currentReview ? "good" : "pending"}
+                label={currentReview ? "Reviewed" : "Pending"}
               />
-              <div className="text-right">
-                <p className="font-stencil text-xs uppercase text-[#b8c4c9]">{unitId}</p>
-                <p className="mt-0.5 text-xs text-rime">
-                  {reviews.length} logged
-                  {latestReview ? ` · ${formatPeriod(latestReview.period, { short: true })}` : ""}
-                </p>
-              </div>
+              <span className="font-display text-lg font-bold tabular-nums text-ink">
+                {latestAverage !== null ? `${latestAverage.toFixed(1)}/5` : "--"}
+                {latestReview ? (
+                  <span className="ml-1.5 font-sans text-xs font-normal text-muted-text">
+                    ({formatPeriod(latestReview.period, { short: true })})
+                  </span>
+                ) : null}
+              </span>
             </div>
-          </Plate>
+          </Tile>
 
           <PreReviewBrief employeeId={employee.id} reviewCount={reviews.length} />
         </div>

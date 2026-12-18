@@ -1,13 +1,13 @@
-# Crystal People (Lite) — Reefer Yard
+# Crystal People (Lite)
 
-Monthly performance check-in console for Crystal Group's 20-person cold-chain operations team. Designed around an industrial refrigerated-container terminal ("Reefer Yard") with corrugated steel surfaces, dot-matrix LCD score readouts, ISO-6346 unit IDs, DiceBear lanyard badges, and waybill manifests. Built with Next.js 16 App Router (plain JavaScript), Tailwind CSS v4, Supabase Postgres, Recharts, and Gemini via `@google/genai`.
+Monthly performance check-in tool for Crystal Group's 20-person cold-chain operations team. Designed as a calm, restrained **Bento** interface with frost-cool tones, soft container-paint tile tints, ISO-6346 unit IDs, and local DiceBear `lorelei` avatars. Built with Next.js 16 App Router (plain JavaScript), Tailwind CSS v4, Supabase Postgres, Recharts, and Gemini via `@google/genai`.
 
 ## What is inside
 
-- **Terminal Gate Pass (`/login`, `src/proxy.js`)**: Stacked reefer hero with frost edges and subtle breath mist, door-styled Manager Gate and Employee Gate buttons with DiceBear avatars, visible demo credentials plate, signed `httpOnly` JWT cookies via `jose`, and role-based route protection.
-- **Manager Yard (`/manager`)**: Dark LCD status band (`Units Reviewed`, `Pending`, `Team Avg`), 20-unit container silhouette progress bar, unit tiles with corrugated painted rails, ISO-6346 `CRYU` IDs, LED indicators (`Reviewed`, `Pending`, `Pending · Attention`), sparklines, search by name/role/CRYU ID, status filter, sort, Grid/List toggle, and `Next pending`.
-- **Manager Review Screen (`/manager/review/[employeeId]`)**: Split layout with dark unit profile plate, AI **Inspector's Note**, 6-month LCD strip chart, historical manifests with `FILED` stamps, 4-step stepper, chunky mechanical `1–5` score keys (keyboard `1–5` supported), waybill textarea, inline AI Copilot flags with hazard-striped mismatch banner + comparison view, and sticky bottom submit bar with `LOGGED` stamp.
-- **Employee My Journey (`/employee`)**: Dark unit header with lanyard avatar and LCD readouts, graph-paper **Unit Telemetry Log** Recharts line chart (solid red / dashed blue / dotted green lines + LCD tooltip), AI **Inspector's Report**, and vertical **Tracking Journey** with expandable waybill manifests, stamps, and `#tag` stencil chips.
+- **Login & role guard (`/login`, `src/proxy.js`)**: Split Bento layout with stacked reefer containers on a soft sky tile, clean sign-in tile with Manager and Employee role cards, demo credentials quick-picker, signed `httpOnly` JWT cookies via `jose`, and role-based route protection.
+- **Manager overview (`/manager`)**: Welcome-and-progress sky tile with a `ContainerSide` illustration, clay **Needs attention** tile listing units with declining trends, stat tiles (`Reviewed`, `Pending`, `Team average`), search/filter/sort/Grid-List controls, and Bento team tiles with status dots and sparklines.
+- **Review screen (`/manager/review/[employeeId]`)**: Profile, sky-tinted AI pre-review brief, and 6-month history tiles on the left. Overall score tile, three tinted dimension tiles (`Output quality`, `Attendance`, `Teamwork`) with keyboard-accessible `1–5` segmented selectors, notes tile with AI Copilot flags and draft comparison, and sticky Submit bar on the right.
+- **Employee dashboard (`/employee`)**: Hero tile with `FrostCorner` accent, avatar, unit ID, and latest overall score; three tinted dimension tiles with sparklines; wide Recharts trend line; sand-tinted AI **Growth summary**; and an expandable **Monthly history** timeline tile with manager avatars.
 
 ## Gemini AI features (server-side only)
 
@@ -75,6 +75,6 @@ All accounts share the `DEMO_PASSWORD` configured in your environment (also show
 
 ## Screenshots
 
-| Manager Yard (mobile) | Manager check-in (mobile) | Employee journey (mobile) |
-| --- | --- | --- |
-| ![Manager Yard overview on mobile](docs/screenshots/manager-yard-mobile.png) | ![Manager review screen on mobile](docs/screenshots/manager-review-mobile.png) | ![Employee tracking journey on mobile](docs/screenshots/employee-journey-mobile.png) |
+| Manager overview (desktop) | Employee dashboard (mobile) |
+| --- | --- |
+| ![Manager Bento overview](docs/screenshots/manager-bento-desktop.png) | ![Employee Bento dashboard on mobile](docs/screenshots/employee-bento-mobile.png) |

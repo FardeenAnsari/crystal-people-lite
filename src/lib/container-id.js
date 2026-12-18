@@ -6,11 +6,10 @@ const ISO_VALUES = {
 };
 
 const PAINT_OPTIONS = [
-  { id: "red", fill: "#B3392B", rib: "#932D22", rail: "#7A231A", text: "#F4F6F5", bgHex: "B3392B" },
-  { id: "blue", fill: "#2C6B9E", rib: "#225580", rail: "#1A4263", text: "#F4F6F5", bgHex: "2C6B9E" },
-  { id: "yellow", fill: "#D9A300", rib: "#BD8E00", rail: "#9A7200", text: "#12171A", bgHex: "F0B400" },
-  { id: "sage", fill: "#5B6E68", rib: "#4A5A55", rail: "#3A4743", text: "#F4F6F5", bgHex: "5B6E68" },
-  { id: "white", fill: "#E4ECEC", rib: "#C9D7D9", rail: "#AEBEC2", text: "#12171A", bgHex: "D6E2E4" },
+  { id: "blue", fill: "#2F6F9F", rib: "#255A82", rail: "#1E4B6E", tint: "#E3EEF5", bgHex: "E3EEF5", text: "#FFFFFF" },
+  { id: "sage", fill: "#4B7F62", rib: "#3B664E", rail: "#2E503D", tint: "#E4EEE6", bgHex: "E4EEE6", text: "#FFFFFF" },
+  { id: "sand", fill: "#B88B4A", rib: "#9C7338", rail: "#7D5B2B", tint: "#F3EBDD", bgHex: "F3EBDD", text: "#14202A" },
+  { id: "clay", fill: "#C25941", rib: "#A34733", rail: "#853827", tint: "#F3E3DE", bgHex: "F3E3DE", text: "#FFFFFF" },
 ];
 
 export const PAINT_MAP = Object.fromEntries(PAINT_OPTIONS.map((p) => [p.id, p]));
@@ -44,18 +43,13 @@ export function getContainerId(userId) {
   return `${prefix} ${serial} ${check}`;
 }
 
-export function getContainerShortId(userId) {
-  const full = getContainerId(userId);
-  return full.replace(/\s+/g, "");
-}
-
 export function getContainerPaint(userId) {
   const h = hashSeed(`${userId}-paint`);
   return PAINT_OPTIONS[h % PAINT_OPTIONS.length];
 }
 
 export function getPaintByName(name) {
-  return PAINT_MAP[name] ?? PAINT_OPTIONS[1];
+  return PAINT_MAP[name] ?? PAINT_OPTIONS[0];
 }
 
 export { PAINT_OPTIONS };

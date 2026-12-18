@@ -1,3 +1,4 @@
+import { getSession } from "@/lib/auth";
 import { getTeamOverview } from "@/lib/data";
 import { getAvatarDataUri } from "@/components/yard-avatar";
 import { getContainerPaint } from "@/lib/container-id";
@@ -6,8 +7,7 @@ import { TeamOverview } from "@/components/team-overview";
 export const dynamic = "force-dynamic";
 
 export default async function ManagerPage() {
-  const overview = await getTeamOverview();
-  // Generate DiceBear SVG data URIs server-side so client bundle stays lean.
+  const [session, overview] = await Promise.all([getSession(), getTeamOverview()]);
   const enriched = {
     ...overview,
     members: overview.members.map((member) => ({
@@ -15,5 +15,11 @@ export default async function ManagerPage() {
       avatarUri: getAvatarDataUri(member.id, getContainerPaint(member.id).bgHex),
     })),
   };
-  return <TeamOverview data={enriched} />;
+
+  return (
+    <TeamOverview
+      data={enriched}
+      managerFirstName={session?.name?.split(" ")[0] ?? "Manager"}
+    />
+  );
 }

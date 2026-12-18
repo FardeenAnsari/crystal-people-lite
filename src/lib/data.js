@@ -36,7 +36,14 @@ export async function getTeamOverview(period = getCurrentPeriod()) {
   const members = employees.map((employee) => {
     const history = reviewsByEmployee.get(employee.id) ?? [];
     const latestReview = history.length > 0 ? history[history.length - 1] : null;
+    const earliestReview = history.length > 0 ? history[0] : null;
     const currentReview = history.find((item) => item.period === period) ?? null;
+    const latestAvg = calcAverage(latestReview);
+    const earliestAvg = calcAverage(earliestReview);
+    const trendDelta =
+      latestAvg !== null && earliestAvg !== null && history.length > 1
+        ? Number((latestAvg - earliestAvg).toFixed(1))
+        : 0;
     const sparkline = history.slice(-6).map((item) => ({
       period: item.period,
       average: calcAverage(item),
@@ -47,7 +54,8 @@ export async function getTeamOverview(period = getCurrentPeriod()) {
       reviewedThisMonth: Boolean(currentReview),
       reviewCount: history.length,
       latestPeriod: latestReview?.period ?? null,
-      latestAverage: calcAverage(latestReview),
+      latestAverage: latestAvg,
+      trendDelta,
       latestScores: latestReview
         ? {
             output_quality: latestReview.output_quality,
