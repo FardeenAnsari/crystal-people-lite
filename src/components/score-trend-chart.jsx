@@ -54,7 +54,7 @@ export function ScoreTrendChart({ reviews = [] }) {
   const chartData = [...reviews]
     .reverse()
     .map((review) => ({
-      period: formatPeriod(review.period, { short: true, omitYear: reviews.length <= 6 }),
+      period: formatPeriod(review.period, { short: true, omitYear: reviews.length <= 12 }),
       fullPeriod: formatPeriod(review.period),
       output_quality: review.output_quality,
       attendance: review.attendance,
@@ -129,10 +129,11 @@ export function ScoreTrendChart({ reviews = [] }) {
           <div className="space-y-2">
             <div className="h-64 w-full min-w-0" role="img" aria-label={`Monthly trend across ${chartData.length} check-in${chartData.length === 1 ? "" : "s"}`}>
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={chartData} margin={{ top: 10, right: 16, left: -16, bottom: 4 }}>
+                <LineChart data={chartData} margin={{ top: 14, right: 16, left: -16, bottom: 4 }}>
                   <CartesianGrid stroke="#e6ecf2" strokeDasharray="3 3" vertical={false} />
                   <XAxis
                     dataKey="period"
+                    padding={{ left: 10, right: 10 }}
                     tick={{ fill: "#526277", fontSize: 12 }}
                     axisLine={{ stroke: "#dce3ec" }}
                     tickLine={false}

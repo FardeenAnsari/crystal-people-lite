@@ -39,7 +39,7 @@ export default async function EmployeeReviewPage({ params }) {
       </Link>
 
       <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <div className="space-y-5 lg:col-span-5">
+        <div className="order-1 space-y-5 lg:col-span-5">
           <Card className="p-5">
             <div className="flex items-start gap-3.5">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground">
@@ -88,16 +88,18 @@ export default async function EmployeeReviewPage({ params }) {
           </Card>
 
           <PreReviewBrief employeeId={employee.id} reviewCount={reviews.length} />
-
-          <ReviewHistoryList reviews={reviews} currentPeriod={period} />
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="order-2 lg:col-span-7 lg:row-span-2">
           <ReviewForm
             employee={employee}
             period={period}
             existingReview={currentReview}
           />
+        </div>
+
+        <div className="order-3 lg:col-span-5">
+          <ReviewHistoryList reviews={reviews} currentPeriod={period} />
         </div>
       </div>
     </div>

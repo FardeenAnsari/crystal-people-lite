@@ -70,22 +70,25 @@ export default async function EmployeePage() {
 
       {latest ? (
         <div className="grid grid-cols-3 gap-3">
-          <Card className="p-4">
-            <p className="text-xs font-medium text-muted-foreground">Output quality</p>
+          <Card className="p-3.5 sm:p-4">
+            <p className="truncate text-xs font-medium text-muted-foreground">
+              <span className="sm:hidden">Output</span>
+              <span className="hidden sm:inline">Output quality</span>
+            </p>
             <p className="mt-1 text-xl font-semibold tabular-nums text-primary">
               {latest.output_quality}
               <span className="text-xs font-normal text-muted-foreground">/5</span>
             </p>
           </Card>
-          <Card className="p-4">
-            <p className="text-xs font-medium text-muted-foreground">Attendance</p>
+          <Card className="p-3.5 sm:p-4">
+            <p className="truncate text-xs font-medium text-muted-foreground">Attendance</p>
             <p className="mt-1 text-xl font-semibold tabular-nums text-accent">
               {latest.attendance}
               <span className="text-xs font-normal text-muted-foreground">/5</span>
             </p>
           </Card>
-          <Card className="p-4">
-            <p className="text-xs font-medium text-muted-foreground">Teamwork</p>
+          <Card className="p-3.5 sm:p-4">
+            <p className="truncate text-xs font-medium text-muted-foreground">Teamwork</p>
             <p className="mt-1 text-xl font-semibold tabular-nums text-[#2563eb]">
               {latest.teamwork}
               <span className="text-xs font-normal text-muted-foreground">/5</span>

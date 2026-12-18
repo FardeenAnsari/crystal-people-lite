@@ -95,30 +95,28 @@ export function GrowthSummaryCard({ reviewCount }) {
   return (
     <Card>
       <CardHeader className="border-b border-border pb-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-accent" aria-hidden="true" />
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <Sparkles className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
               <CardTitle>Your growth summary</CardTitle>
+              <Badge variant="accent">AI suggestion</Badge>
             </div>
-            <CardDescription className="mt-0.5">
+            <CardDescription className="mt-1">
               Strengths and practical next steps drawn only from your check-ins.
             </CardDescription>
           </div>
-          <div className="flex items-center gap-1.5">
-            <Badge variant="accent">AI suggestion</Badge>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8"
-              onClick={refreshGrowth}
-              disabled={state.loading}
-              aria-label="Refresh growth summary"
-              title="Refresh growth summary"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${state.loading ? "animate-spin" : ""}`} />
-            </Button>
-          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-9 w-9 shrink-0"
+            onClick={refreshGrowth}
+            disabled={state.loading}
+            aria-label="Refresh growth summary"
+            title="Refresh growth summary"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${state.loading ? "animate-spin" : ""}`} />
+          </Button>
         </div>
       </CardHeader>
 
