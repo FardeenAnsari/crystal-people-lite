@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth";
 import { getSupabaseAdmin } from "@/lib/supabase";
+import { runAutoTag } from "@/lib/gemini";
 import { getCurrentPeriod } from "@/lib/utils";
 
 const reviewSchema = z.object({
@@ -90,7 +91,35 @@ export async function POST(request) {
       );
     }
 
-    return NextResponse.json({ review }, { status: 200 });
+    // Auto-tagging never blocks saving the review.
+    let savedReview = review;
+    let aiTagsStatus = "skipped";
+    try {
+      const aiTags = await runAutoTag({
+        scores: {
+          output_quality: payload.output_quality,
+          attendance: payload.attendance,
+          teamwork: payload.teamwork,
+        },
+        comment: payload.comment,
+      });
+
+      const { data: updated, error: tagError } = await supabase
+        .from("reviews")
+        .update({ ai_tags: aiTags })
+        .eq("id", review.id)
+        .select("id, employee_id, manager_id, period, output_quality, attendance, teamwork, comment, ai_tags, created_at")
+        .single();
+
+      if (!tagError && updated) {
+        savedReview = updated;
+        aiTagsStatus = "applied";
+      }
+    } catch (tagErr) {
+      console.error("Auto-tagging skipped:", tagErr.status ?? "", tagErr.message);
+    }
+
+    return NextResponse.json({ review: savedReview, aiTagsStatus }, { status: 200 });
   } catch (err) {
     console.error("Save review error:", err.message);
     return NextResponse.json(

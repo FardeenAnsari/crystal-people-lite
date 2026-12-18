@@ -6,6 +6,7 @@ import { getEmployeeWithReviews } from "@/lib/data";
 import { Card } from "@/components/ui/card";
 import { ReviewForm } from "@/components/review-form";
 import { ReviewHistoryList } from "@/components/review-history-list";
+import { PreReviewBrief } from "@/components/pre-review-brief";
 import { calcAverage, formatPeriod, getInitials } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -85,6 +86,8 @@ export default async function EmployeeReviewPage({ params }) {
               </div>
             </div>
           </Card>
+
+          <PreReviewBrief employeeId={employee.id} reviewCount={reviews.length} />
 
           <ReviewHistoryList reviews={reviews} currentPeriod={period} />
         </div>

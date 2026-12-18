@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScoreTrendChart } from "@/components/score-trend-chart";
 import { ReviewTimeline } from "@/components/review-timeline";
+import { GrowthSummaryCard } from "@/components/growth-summary-card";
 import { formatPeriod } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -94,6 +95,7 @@ export default async function EmployeePage() {
       ) : null}
 
       <ScoreTrendChart reviews={reviews} />
+      <GrowthSummaryCard reviewCount={reviews.length} />
       <ReviewTimeline reviews={reviews} />
     </div>
   );
