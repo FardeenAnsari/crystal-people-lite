@@ -2,12 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Mail } from "lucide-react";
 import { z } from "zod";
-import { getEmployeeWithReviews } from "@/lib/data";
-import { Card } from "@/components/ui/card";
+import { getEmployeeWithReviews, getTeamOverview } from "@/lib/data";
+import { FrostEdge, IndicatorLed } from "@/components/graphics/ornaments";
+import { YardAvatar } from "@/components/yard-avatar";
+import { LcdReadout, Plate } from "@/components/yard-primitives";
 import { ReviewForm } from "@/components/review-form";
 import { ReviewHistoryList } from "@/components/review-history-list";
 import { PreReviewBrief } from "@/components/pre-review-brief";
-import { calcAverage, formatPeriod, getInitials } from "@/lib/utils";
+import { calcAverage, formatPeriod } from "@/lib/utils";
+import { getContainerId } from "@/lib/container-id";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +22,10 @@ export default async function EmployeeReviewPage({ params }) {
     notFound();
   }
 
-  const data = await getEmployeeWithReviews(employeeId);
+  const [data, overview] = await Promise.all([
+    getEmployeeWithReviews(employeeId),
+    getTeamOverview(),
+  ]);
   if (!data) {
     notFound();
   }
@@ -27,65 +33,78 @@ export default async function EmployeeReviewPage({ params }) {
   const { employee, reviews, currentReview, period } = data;
   const latestReview = reviews[0] ?? null;
   const latestAverage = calcAverage(latestReview);
+  const unitId = getContainerId(employee.id);
+  const nextPending =
+    overview.members.find((m) => !m.reviewedThisMonth && m.id !== employee.id) ?? null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <Link
         href="/manager"
-        className="inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border-2 border-steel-ink bg-manifest-paper px-3 font-display text-sm font-extrabold uppercase tracking-[0.06em] text-steel-ink plate-shadow-sm transition-colors hover:bg-rime"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to team overview
+        Back to Yard
       </Link>
 
       <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
         <div className="order-1 space-y-5 lg:col-span-5">
-          <Card className="p-5">
-            <div className="flex items-start gap-3.5">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground">
-                {getInitials(employee.name)}
-              </div>
-              <div className="min-w-0 flex-1">
-                <h1 className="text-xl font-semibold tracking-tight text-foreground">
+          {/* Dark Unit Profile Plate */}
+          <Plate dark rivets className="relative overflow-hidden p-5">
+            <FrostEdge className="absolute right-0 top-0" flip />
+
+            <div className="relative z-10 flex items-start gap-4">
+              <YardAvatar
+                userId={employee.id}
+                name={employee.name}
+                size="lg"
+                lanyard
+                showId
+              />
+              <div className="min-w-0 flex-1 space-y-1">
+                <h1 className="font-display text-3xl font-black uppercase leading-none tracking-[0.03em] text-frost-paper">
                   {employee.name}
                 </h1>
-                <p className="text-sm text-muted-foreground">
-                  {employee.title ?? "Team member"}
-                </p>
-                <p className="mt-1.5 flex items-center gap-1.5 truncate text-xs text-muted-foreground">
+                <p className="text-sm text-rime">{employee.title ?? "Team member"}</p>
+                <p className="flex items-center gap-1.5 truncate text-xs text-[#b8c4c9]">
                   <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="truncate">{employee.email}</span>
                 </p>
+                <div className="pt-1">
+                  <IndicatorLed
+                    state={currentReview ? "reviewed" : "pending"}
+                    label={currentReview ? "Reviewed" : "Pending"}
+                    dark
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm">
-              <div>
-                <p className="text-xs text-muted-foreground">Latest score</p>
-                <p className="mt-0.5 font-semibold tabular-nums text-foreground">
-                  {latestAverage !== null ? (
-                    <>
-                      {latestAverage.toFixed(1)}
-                      <span className="text-xs font-normal text-muted-foreground">/5</span>
-                    </>
-                  ) : (
-                    "—"
-                  )}
-                </p>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Logged reviews</p>
-                <p className="mt-0.5 font-semibold tabular-nums text-foreground">
-                  {reviews.length}
-                  {latestReview ? (
-                    <span className="ml-1.5 text-xs font-normal text-muted-foreground">
-                      (last {formatPeriod(latestReview.period, { short: true })})
-                    </span>
-                  ) : null}
+            <div className="relative z-10 mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-lockbar-steel/35 pt-4">
+              <LcdReadout
+                label="Latest Score"
+                value={latestAverage !== null ? latestAverage.toFixed(1) : "--"}
+                unit="/5"
+                tone={
+                  latestAverage === null
+                    ? "amber"
+                    : latestAverage >= 4
+                      ? "green"
+                      : latestAverage >= 3
+                        ? "amber"
+                        : "red"
+                }
+                size="lg"
+              />
+              <div className="text-right">
+                <p className="font-stencil text-xs uppercase text-[#b8c4c9]">{unitId}</p>
+                <p className="mt-0.5 text-xs text-rime">
+                  {reviews.length} logged
+                  {latestReview ? ` · ${formatPeriod(latestReview.period, { short: true })}` : ""}
                 </p>
               </div>
             </div>
-          </Card>
+          </Plate>
 
           <PreReviewBrief employeeId={employee.id} reviewCount={reviews.length} />
         </div>
@@ -95,6 +114,7 @@ export default async function EmployeeReviewPage({ params }) {
             employee={employee}
             period={period}
             existingReview={currentReview}
+            nextPending={nextPending}
           />
         </div>
 

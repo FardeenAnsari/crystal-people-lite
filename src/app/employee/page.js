@@ -1,12 +1,14 @@
 import { ArrowUpRight, ArrowDownRight, Minus } from "lucide-react";
 import { getSession } from "@/lib/auth";
 import { getEmployeeDashboard } from "@/lib/data";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { FrostEdge, IndicatorLed } from "@/components/graphics/ornaments";
+import { YardAvatar } from "@/components/yard-avatar";
+import { LcdReadout, Plate, StencilLabel } from "@/components/yard-primitives";
 import { ScoreTrendChart } from "@/components/score-trend-chart";
-import { ReviewTimeline } from "@/components/review-timeline";
 import { GrowthSummaryCard } from "@/components/growth-summary-card";
+import { ReviewTimeline } from "@/components/review-timeline";
 import { formatPeriod } from "@/lib/utils";
+import { getContainerId } from "@/lib/container-id";
 
 export const dynamic = "force-dynamic";
 
@@ -21,81 +23,100 @@ export default async function EmployeePage() {
       ? Number((latest.average - previous.average).toFixed(1))
       : null;
 
+  const unitId = getContainerId(session.id);
+  const overallTone =
+    !latest ? "amber" : latest.average >= 4 ? "green" : latest.average >= 3 ? "amber" : "red";
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Welcome back, {session.name.split(" ")[0]}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {latest
-              ? `Latest check-in from ${formatPeriod(latest.period)} · ${reviews.length} total logged.`
-              : "Your monthly performance reviews and growth notes will appear here."}
-          </p>
-        </div>
+      {/* Dark terminal unit header */}
+      <Plate dark rivets className="relative overflow-hidden p-5 sm:p-6">
+        <FrostEdge className="absolute right-0 top-0" flip />
 
-        <Card className="flex w-full items-center justify-between gap-6 p-4 md:w-auto md:min-w-[260px]">
-          <div>
-            <p className="text-xs font-medium text-muted-foreground">Latest overall score</p>
-            {latest ? (
-              <div className="mt-0.5 flex items-baseline gap-1.5">
-                <span className="text-3xl font-semibold tabular-nums tracking-tight text-primary">
-                  {latest.average.toFixed(1)}
-                </span>
-                <span className="text-sm text-muted-foreground">/ 5.0</span>
+        <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <YardAvatar
+              userId={session.id}
+              name={session.name}
+              size="lg"
+              lanyard
+              showId
+            />
+
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-display text-3xl font-black uppercase leading-none tracking-[0.03em] text-frost-paper sm:text-4xl">
+                  {session.name}
+                </h1>
+                {latest ? (
+                  <IndicatorLed state="reviewed" label="Active log" dark />
+                ) : (
+                  <IndicatorLed state="pending" label="Awaiting check-in" dark />
+                )}
               </div>
-            ) : (
-              <p className="mt-1 text-sm font-medium text-muted-foreground">Pending first review</p>
-            )}
+              <p className="text-sm text-rime">
+                {session.title ?? "Operations unit"} · {unitId}
+              </p>
+              <p className="font-stencil text-[11px] tracking-[0.1em] uppercase text-[#b8c4c9]">
+                {latest
+                  ? `Latest manifest ${formatPeriod(latest.period)} · ${reviews.length} logged`
+                  : "My Journey · pending first monthly check-in"}
+              </p>
+            </div>
           </div>
 
-          {delta !== null ? (
-            <Badge
-              variant={delta > 0 ? "positive" : delta < 0 ? "destructive" : "default"}
-              className="tabular-nums"
-            >
-              {delta > 0 ? (
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              ) : delta < 0 ? (
-                <ArrowDownRight className="h-3.5 w-3.5" />
-              ) : (
-                <Minus className="h-3.5 w-3.5" />
-              )}
-              {delta > 0 ? `+${delta.toFixed(1)}` : delta.toFixed(1)} vs prior
-            </Badge>
-          ) : null}
-        </Card>
-      </div>
-
-      {latest ? (
-        <div className="grid grid-cols-3 gap-3">
-          <Card className="p-3.5 sm:p-4">
-            <p className="truncate text-xs font-medium text-muted-foreground">
-              <span className="sm:hidden">Output</span>
-              <span className="hidden sm:inline">Output quality</span>
-            </p>
-            <p className="mt-1 text-xl font-semibold tabular-nums text-primary">
-              {latest.output_quality}
-              <span className="text-xs font-normal text-muted-foreground">/5</span>
-            </p>
-          </Card>
-          <Card className="p-3.5 sm:p-4">
-            <p className="truncate text-xs font-medium text-muted-foreground">Attendance</p>
-            <p className="mt-1 text-xl font-semibold tabular-nums text-accent">
-              {latest.attendance}
-              <span className="text-xs font-normal text-muted-foreground">/5</span>
-            </p>
-          </Card>
-          <Card className="p-3.5 sm:p-4">
-            <p className="truncate text-xs font-medium text-muted-foreground">Teamwork</p>
-            <p className="mt-1 text-xl font-semibold tabular-nums text-[#2563eb]">
-              {latest.teamwork}
-              <span className="text-xs font-normal text-muted-foreground">/5</span>
-            </p>
-          </Card>
+          <div className="flex flex-wrap items-end gap-3">
+            {latest ? (
+              <>
+                <LcdReadout
+                  label="Output"
+                  value={latest.output_quality}
+                  unit="/5"
+                  tone={latest.output_quality >= 4 ? "green" : latest.output_quality >= 3 ? "amber" : "red"}
+                  size="md"
+                />
+                <LcdReadout
+                  label="Attendance"
+                  value={latest.attendance}
+                  unit="/5"
+                  tone={latest.attendance >= 4 ? "green" : latest.attendance >= 3 ? "amber" : "red"}
+                  size="md"
+                />
+                <LcdReadout
+                  label="Teamwork"
+                  value={latest.teamwork}
+                  unit="/5"
+                  tone={latest.teamwork >= 4 ? "green" : latest.teamwork >= 3 ? "amber" : "red"}
+                  size="md"
+                />
+                <div className="flex flex-col items-start gap-1.5 pl-0 sm:pl-2">
+                  <LcdReadout
+                    label="Overall"
+                    value={latest.average.toFixed(1)}
+                    unit="/5"
+                    tone={overallTone}
+                    size="xl"
+                  />
+                  {delta !== null ? (
+                    <StencilLabel tone={delta > 0 ? "positive" : delta < 0 ? "destructive" : "muted"}>
+                      {delta > 0 ? (
+                        <ArrowUpRight className="h-3 w-3" />
+                      ) : delta < 0 ? (
+                        <ArrowDownRight className="h-3 w-3" />
+                      ) : (
+                        <Minus className="h-3 w-3" />
+                      )}
+                      {delta > 0 ? `+${delta.toFixed(1)}` : delta.toFixed(1)} vs prior
+                    </StencilLabel>
+                  ) : null}
+                </div>
+              </>
+            ) : (
+              <LcdReadout label="Overall" value="--" unit="/5" tone="amber" size="xl" />
+            )}
+          </div>
         </div>
-      ) : null}
+      </Plate>
 
       <ScoreTrendChart reviews={reviews} />
       <GrowthSummaryCard reviewCount={reviews.length} />
