@@ -1,13 +1,13 @@
 export function Sparkline({ points = [], label = "Score trend" }) {
   if (!points || points.length === 0) {
     return (
-      <span className="text-xs text-muted-foreground" aria-label={`${label}: no data`}>
-        No trend
+      <span className="font-stencil text-[10px] uppercase tracking-[0.08em] text-[#b8c4c9]">
+        No data
       </span>
     );
   }
 
-  const width = 92;
+  const width = 94;
   const height = 28;
   const padX = 5;
   const padY = 4;
@@ -29,13 +29,14 @@ export function Sparkline({ points = [], label = "Score trend" }) {
     .map((pt, index) => `${index === 0 ? "M" : "L"}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`)
     .join(" ");
   const last = coords[coords.length - 1];
+  const strokeColor = last.value >= 4 ? "#7df5b0" : last.value >= 3 ? "#ffb547" : "#ff6b5b";
 
   return (
     <svg
       width={width}
       height={height}
       viewBox={`0 0 ${width} ${height}`}
-      className="overflow-visible"
+      className="block overflow-visible"
       role="img"
       aria-label={`${label}: ${coords.map((pt) => pt.value.toFixed(1)).join(", ")}`}
     >
@@ -44,7 +45,7 @@ export function Sparkline({ points = [], label = "Score trend" }) {
         y1={baselineY}
         x2={width - padX}
         y2={baselineY}
-        stroke="#dce3ec"
+        stroke="#4a575f"
         strokeDasharray="2 3"
         strokeWidth="1"
       />
@@ -52,13 +53,21 @@ export function Sparkline({ points = [], label = "Score trend" }) {
         <path
           d={path}
           fill="none"
-          stroke="#0e7490"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          stroke={strokeColor}
+          strokeWidth="2"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
         />
       ) : null}
-      <circle cx={last.x} cy={last.y} r="2.75" fill="#0b1f3a" />
+      <rect
+        x={last.x - 2.5}
+        y={last.y - 2.5}
+        width="5"
+        height="5"
+        fill={strokeColor}
+        stroke="#0b1012"
+        strokeWidth="1"
+      />
     </svg>
   );
 }

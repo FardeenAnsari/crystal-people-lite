@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Sparkles, RefreshCw, AlertCircle, CheckCircle2, ArrowRight } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { RefreshCw, AlertTriangle, Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { HazardStripe, WaybillPerforation, Stamp } from "@/components/graphics/ornaments";
+import { ReeferUnit } from "@/components/graphics/containers";
+import { Plate, StencilLabel } from "@/components/yard-primitives";
 
 export function GrowthSummaryCard({ reviewCount }) {
   const [state, setState] = useState({
@@ -30,7 +30,7 @@ export function GrowthSummaryCard({ reviewCount }) {
           setState((prev) => ({
             ...prev,
             loading: false,
-            error: data.error ?? "Could not load your growth summary right now.",
+            error: data.error ?? "Could not load Inspector's report right now.",
           }));
           return;
         }
@@ -47,7 +47,7 @@ export function GrowthSummaryCard({ reviewCount }) {
         setState((prev) => ({
           ...prev,
           loading: false,
-          error: "Network error while loading your summary. Try again.",
+          error: "Network error while loading report. Try again.",
         }));
       }
     }
@@ -67,7 +67,7 @@ export function GrowthSummaryCard({ reviewCount }) {
         setState((prev) => ({
           ...prev,
           loading: false,
-          error: data.error ?? "Could not load your growth summary right now.",
+          error: data.error ?? "Could not load Inspector's report right now.",
         }));
         return;
       }
@@ -83,97 +83,108 @@ export function GrowthSummaryCard({ reviewCount }) {
       setState((prev) => ({
         ...prev,
         loading: false,
-        error: "Network error while loading your summary. Try again.",
+        error: "Network error while loading report. Try again.",
       }));
     }
   }
 
-  if (reviewCount === 0) {
-    return null;
-  }
+  if (reviewCount === 0) return null;
 
   return (
-    <Card>
-      <CardHeader className="border-b border-border pb-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <Sparkles className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-              <CardTitle>Your growth summary</CardTitle>
-              <Badge variant="accent">AI suggestion</Badge>
-            </div>
-            <CardDescription className="mt-1">
-              Strengths and practical next steps drawn only from your check-ins.
-            </CardDescription>
+    <Plate className="overflow-hidden">
+      <div className="flex items-start justify-between gap-3 border-b-2 border-steel-ink bg-rime px-5 py-3.5">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="font-display text-2xl font-extrabold uppercase tracking-[0.04em] leading-none">
+              Inspector&apos;s Report
+            </h2>
+            <StencilLabel tone="blue">AI suggestion</StencilLabel>
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-9 w-9 shrink-0"
-            onClick={refreshGrowth}
-            disabled={state.loading}
-            aria-label="Refresh growth summary"
-            title="Refresh growth summary"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${state.loading ? "animate-spin" : ""}`} />
-          </Button>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Strengths and next-month actions drawn only from your logged check-ins.
+          </p>
         </div>
-      </CardHeader>
 
-      <CardContent className="space-y-4 pt-4">
+        <Button
+          variant="outline"
+          size="icon"
+          className="h-10 w-10 shrink-0"
+          onClick={refreshGrowth}
+          disabled={state.loading}
+          aria-label="Refresh Inspector's report"
+          title="Refresh report"
+        >
+          <RefreshCw className={`h-4 w-4 ${state.loading ? "animate-spin" : ""}`} />
+        </Button>
+      </div>
+
+      <div className="p-5">
         {state.loading ? (
-          <div className="space-y-3">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-3/4" />
-            <div className="grid gap-3 pt-2 md:grid-cols-2">
-              <Skeleton className="h-24 w-full" />
-              <Skeleton className="h-24 w-full" />
+          <div className="flex items-center gap-4 py-3" role="status">
+            <ReeferUnit size={50} spinning tempLabel="SCAN" />
+            <div>
+              <p className="font-display text-lg font-bold uppercase tracking-[0.05em]">
+                Compiling report from manifest...
+              </p>
+              <p className="text-xs text-muted-foreground">Grounded in your check-in history.</p>
             </div>
           </div>
         ) : state.error ? (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-muted/60 px-4 py-3 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
-              <span>{state.error}</span>
+          <div className="overflow-hidden rounded-[2px] border-2 border-steel-ink">
+            <HazardStripe height={6} />
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-warning-soft px-4 py-3 text-sm">
+              <span className="inline-flex items-center gap-2 font-medium text-steel-ink">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-[#9a6300]" aria-hidden="true" />
+                {state.error}
+              </span>
+              <Button variant="steel" size="sm" onClick={refreshGrowth}>
+                Try again
+              </Button>
             </div>
-            <Button variant="outline" size="sm" onClick={refreshGrowth}>
-              Try again
-            </Button>
           </div>
         ) : (
-          <>
-            <p className="max-w-[70ch] text-sm leading-relaxed text-foreground">
-              {state.summary}
-            </p>
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <p className="max-w-[68ch] text-[15px] leading-relaxed text-steel-ink">
+                {state.summary}
+              </p>
+              <Stamp label={state.cached ? "FILED" : "FRESH"} tone="blue" className="hidden sm:inline-block" />
+            </div>
+
+            <WaybillPerforation />
 
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="space-y-2 rounded-lg border border-border bg-positive-soft/40 p-4">
-                <p className="text-xs font-semibold text-positive">What is working well</p>
-                <ul className="space-y-2">
+              <div className="rounded-[2px] border-2 border-steel-ink bg-positive-soft/65 p-4">
+                <p className="font-display text-sm font-extrabold uppercase tracking-[0.08em] text-positive">
+                  Working well
+                </p>
+                <ul className="mt-2.5 space-y-2">
                   {state.strengths.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-sm leading-snug text-foreground">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-positive" aria-hidden="true" />
+                    <li key={idx} className="flex items-start gap-2 text-sm leading-snug text-steel-ink">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-positive" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="space-y-2 rounded-lg border border-border bg-accent-soft/60 p-4">
-                <p className="text-xs font-semibold text-accent">Next-month focus</p>
-                <ul className="space-y-2">
+              <div className="rounded-[2px] border-2 border-steel-ink bg-accent-soft p-4">
+                <p className="font-display text-sm font-extrabold uppercase tracking-[0.08em] text-reefer-blue">
+                  Next-month focus
+                </p>
+                <ul className="mt-2.5 space-y-2">
                   {state.nextMonthActions.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-sm leading-snug text-foreground">
-                      <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <li key={idx} className="flex items-start gap-2 text-sm leading-snug text-steel-ink">
+                      <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-reefer-blue" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
-          </>
+          </div>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </Plate>
   );
 }

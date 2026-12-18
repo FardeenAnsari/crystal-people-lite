@@ -10,6 +10,8 @@
     "seed:reviews": "node --env-file=.env.local scripts/seed-reviews.mjs"
   },
   "dependencies": {
+    "@dicebear/collection": "^9.4.3",
+    "@dicebear/core": "^9.4.3",
     "@google/genai": "^2.32.0",
     "@supabase/supabase-js": "^2.109.0",
     "class-variance-authority": "^0.7.1",

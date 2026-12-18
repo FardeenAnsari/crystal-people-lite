@@ -1,22 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Sparkles, RefreshCw, AlertCircle } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { RefreshCw, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { HazardStripe, WaybillPerforation } from "@/components/graphics/ornaments";
+import { ReeferUnit } from "@/components/graphics/containers";
+import { Plate, StencilLabel } from "@/components/yard-primitives";
 
-function DeltaChip({ label, stat }) {
+function DeltaTag({ label, stat }) {
   if (!stat) return null;
   const deltaText = stat.delta > 0 ? `+${stat.delta}` : String(stat.delta);
+  const tone = stat.delta > 0 ? "positive" : stat.delta < 0 ? "destructive" : "muted";
   return (
-    <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-[11px] tabular-nums text-muted-foreground">
-      {label} <strong className="font-semibold text-foreground">{stat.avg} avg</strong>
-      <span className={stat.delta > 0 ? "text-positive" : stat.delta < 0 ? "text-destructive" : ""}>
-        ({deltaText})
-      </span>
-    </span>
+    <StencilLabel tone={tone} className="tabular-nums">
+      {label} {stat.avg} ({deltaText})
+    </StencilLabel>
   );
 }
 
@@ -45,7 +43,7 @@ export function PreReviewBrief({ employeeId, reviewCount }) {
             ...prev,
             loading: false,
             stats: data.stats ?? prev.stats,
-            error: data.error ?? "Could not load brief right now.",
+            error: data.error ?? "Could not load Inspector's note right now.",
           }));
           return;
         }
@@ -61,7 +59,7 @@ export function PreReviewBrief({ employeeId, reviewCount }) {
         setState((prev) => ({
           ...prev,
           loading: false,
-          error: "Network error while loading brief. Try again.",
+          error: "Network error loading note. Try again.",
         }));
       }
     }
@@ -84,7 +82,7 @@ export function PreReviewBrief({ employeeId, reviewCount }) {
           ...prev,
           loading: false,
           stats: data.stats ?? prev.stats,
-          error: data.error ?? "Could not load brief right now.",
+          error: data.error ?? "Could not load Inspector's note right now.",
         }));
         return;
       }
@@ -99,81 +97,79 @@ export function PreReviewBrief({ employeeId, reviewCount }) {
       setState((prev) => ({
         ...prev,
         loading: false,
-        error: "Network error while loading brief. Try again.",
+        error: "Network error loading note. Try again.",
       }));
     }
   }
 
-  if (reviewCount === 0) {
-    return null;
-  }
+  if (reviewCount === 0) return null;
 
   return (
-    <Card>
-      <CardHeader className="border-b border-border pb-3">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-accent" aria-hidden="true" />
-            <CardTitle className="text-sm">Pre-review brief</CardTitle>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Badge variant="accent">AI suggestion</Badge>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-7 w-7"
-              onClick={refreshBrief}
-              disabled={state.loading}
-              aria-label="Refresh pre-review brief"
-              title="Refresh brief"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${state.loading ? "animate-spin" : ""}`} />
-            </Button>
-          </div>
+    <Plate className="overflow-hidden">
+      <div className="flex items-center justify-between gap-2 border-b-2 border-steel-ink bg-rime px-4 py-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="font-display text-lg font-extrabold uppercase tracking-[0.05em] leading-none">
+            Inspector&apos;s Note
+          </h2>
+          <StencilLabel tone="blue">AI suggestion</StencilLabel>
         </div>
-      </CardHeader>
+        <Button
+          variant="outline"
+          size="icon"
+          className="h-8 w-8 shrink-0"
+          onClick={refreshBrief}
+          disabled={state.loading}
+          aria-label="Refresh Inspector's note"
+        >
+          <RefreshCw className={`h-3.5 w-3.5 ${state.loading ? "animate-spin" : ""}`} />
+        </Button>
+      </div>
 
-      <CardContent className="space-y-3 pt-4">
+      <div className="space-y-3 p-4">
         {state.stats ? (
           <div className="flex flex-wrap gap-1.5">
-            <DeltaChip label="Output" stat={state.stats.output_quality} />
-            <DeltaChip label="Attendance" stat={state.stats.attendance} />
-            <DeltaChip label="Teamwork" stat={state.stats.teamwork} />
+            <DeltaTag label="O" stat={state.stats.output_quality} />
+            <DeltaTag label="A" stat={state.stats.attendance} />
+            <DeltaTag label="T" stat={state.stats.teamwork} />
           </div>
         ) : null}
 
         {state.loading ? (
-          <div className="space-y-2.5">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-11/12" />
-            <Skeleton className="h-4 w-10/12" />
-            <Skeleton className="h-4 w-4/5" />
+          <div className="flex items-center gap-3 py-2" role="status">
+            <ReeferUnit size={42} spinning tempLabel="AI" />
+            <p className="text-xs font-medium text-muted-foreground">Reading prior manifests...</p>
           </div>
         ) : state.error ? (
-          <div className="flex items-start justify-between gap-3 rounded-lg bg-muted/60 px-3 py-2.5 text-xs text-muted-foreground">
-            <div className="flex items-start gap-2">
-              <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" aria-hidden="true" />
-              <span>{state.error}</span>
+          <div className="overflow-hidden rounded-[2px] border-2 border-steel-ink">
+            <HazardStripe height={5} />
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-warning-soft px-3 py-2.5 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[#9a6300]" aria-hidden="true" />
+                {state.error}
+              </span>
+              <Button variant="steel" size="sm" onClick={refreshBrief}>
+                Try again
+              </Button>
             </div>
-            <Button variant="outline" size="sm" onClick={refreshBrief}>
-              Try again
-            </Button>
           </div>
         ) : (
-          <ul className="space-y-2.5">
+          <ul className="space-y-2">
             {state.lines.map((line, index) => (
-              <li key={`${line.label}-${index}`} className="text-xs leading-relaxed">
-                <span className="font-semibold text-foreground">{line.label}: </span>
-                <span className="text-muted-foreground">{line.text}</span>
+              <li key={`${line.label}-${index}`} className="text-xs leading-relaxed text-steel-ink">
+                <span className="font-display text-sm font-bold uppercase tracking-[0.04em]">
+                  {line.label}:{" "}
+                </span>
+                <span>{line.text}</span>
               </li>
             ))}
           </ul>
         )}
 
-        <p className="border-t border-border pt-2.5 text-[11px] text-muted-foreground">
-          Numbers are computed from logged reviews. {state.cached ? "Cached until reviews change." : "Generated from review history."}
+        <WaybillPerforation />
+        <p className="font-stencil text-[10px] tracking-[0.08em] uppercase text-muted-foreground">
+          Computed stats verified in code · {state.cached ? "Cached" : "Generated"}
         </p>
-      </CardContent>
-    </Card>
+      </div>
+    </Plate>
   );
 }

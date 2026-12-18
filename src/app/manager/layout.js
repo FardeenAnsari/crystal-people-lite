@@ -10,9 +10,9 @@ export default async function ManagerLayout({ children }) {
   if (session.role !== "manager") redirect("/employee");
 
   return (
-    <div className="min-h-dvh bg-background">
+    <div className="min-h-dvh bg-frost-paper">
       <AppHeader user={session} />
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">{children}</main>
     </div>
   );
 }

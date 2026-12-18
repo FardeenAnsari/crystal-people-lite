@@ -1,13 +1,13 @@
-# Crystal People (Lite)
+# Crystal People (Lite) — Reefer Yard
 
-Monthly performance check-in tool for a 20-person cold-chain operations team. Built with Next.js 16 App Router (plain JavaScript), Tailwind CSS v4, Supabase Postgres, Recharts, and Gemini via `@google/genai`.
+Monthly performance check-in console for Crystal Group's 20-person cold-chain operations team. Designed around an industrial refrigerated-container terminal ("Reefer Yard") with corrugated steel surfaces, dot-matrix LCD score readouts, ISO-6346 unit IDs, DiceBear lanyard badges, and waybill manifests. Built with Next.js 16 App Router (plain JavaScript), Tailwind CSS v4, Supabase Postgres, Recharts, and Gemini via `@google/genai`.
 
 ## What is inside
 
-- **Login & role guard (`/login`, `src/proxy.js`)**: Two role cards (Manager / Employee) with seeded demo accounts, signed `httpOnly` JWT cookies via `jose`, and role-based route protection.
-- **Manager team overview (`/manager`)**: Live search, status filter tabs (`All`, `Pending`, `Reviewed`), monthly progress bar, per-person latest scores, inline SVG 6-month sparklines, and responsive card layout on mobile.
-- **Manager review workspace (`/manager/review/[employeeId]`)**: Split layout with employee summary, AI pre-review brief, historical check-ins, and a 3-dimension segmented scoring form (1–5 scale with full labels) plus the Review Copilot.
-- **Employee dashboard (`/employee`)**: Latest overall score with month-over-month delta, multi-series Recharts trend line (distinct solid/dashed/dotted strokes and legend toggles), AI growth summary card, and an expandable monthly review timeline with sentiment badges and AI tags.
+- **Terminal Gate Pass (`/login`, `src/proxy.js`)**: Stacked reefer hero with frost edges and subtle breath mist, door-styled Manager Gate and Employee Gate buttons with DiceBear avatars, visible demo credentials plate, signed `httpOnly` JWT cookies via `jose`, and role-based route protection.
+- **Manager Yard (`/manager`)**: Dark LCD status band (`Units Reviewed`, `Pending`, `Team Avg`), 20-unit container silhouette progress bar, unit tiles with corrugated painted rails, ISO-6346 `CRYU` IDs, LED indicators (`Reviewed`, `Pending`, `Pending · Attention`), sparklines, search by name/role/CRYU ID, status filter, sort, Grid/List toggle, and `Next pending`.
+- **Manager Review Screen (`/manager/review/[employeeId]`)**: Split layout with dark unit profile plate, AI **Inspector's Note**, 6-month LCD strip chart, historical manifests with `FILED` stamps, 4-step stepper, chunky mechanical `1–5` score keys (keyboard `1–5` supported), waybill textarea, inline AI Copilot flags with hazard-striped mismatch banner + comparison view, and sticky bottom submit bar with `LOGGED` stamp.
+- **Employee My Journey (`/employee`)**: Dark unit header with lanyard avatar and LCD readouts, graph-paper **Unit Telemetry Log** Recharts line chart (solid red / dashed blue / dotted green lines + LCD tooltip), AI **Inspector's Report**, and vertical **Tracking Journey** with expandable waybill manifests, stamps, and `#tag` stencil chips.
 
 ## Gemini AI features (server-side only)
 
@@ -75,6 +75,6 @@ All accounts share the `DEMO_PASSWORD` configured in your environment (also show
 
 ## Screenshots
 
-| Employee growth & chart (mobile) | Manager check-in form (mobile) | Employee empty state (desktop) |
+| Manager Yard (mobile) | Manager check-in (mobile) | Employee journey (mobile) |
 | --- | --- | --- |
-| ![Employee growth summary and chart on mobile](docs/screenshots/employee-growth-mobile.png) | ![Manager review form on mobile](docs/screenshots/manager-review-mobile.png) | ![Employee empty state on desktop](docs/screenshots/employee-empty-desktop.png) |
+| ![Manager Yard overview on mobile](docs/screenshots/manager-yard-mobile.png) | ![Manager review screen on mobile](docs/screenshots/manager-review-mobile.png) | ![Employee tracking journey on mobile](docs/screenshots/employee-journey-mobile.png) |
