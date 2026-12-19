@@ -60,7 +60,7 @@ export function ScoreSelector({ id, label, value, onChange, tint = "white", disa
                 className={cn(
                   "t-press flex min-h-[52px] cursor-pointer flex-col items-center justify-center rounded-[9px] border px-1 py-2 text-center disabled:cursor-not-allowed disabled:opacity-50",
                   active
-                    ? "border-ink bg-ink text-white"
+                    ? "border-cta-edge bg-cta text-on-cta"
                     : "border-line bg-tile text-ink hover:border-line-strong hover:bg-frost"
                 )}
               >
@@ -70,7 +70,7 @@ export function ScoreSelector({ id, label, value, onChange, tint = "white", disa
                 <span
                   className={cn(
                     "mt-0.5 hidden text-[10px] leading-tight sm:block",
-                    active ? "text-brand-100" : "text-muted-text"
+                    active ? "text-on-cta" : "text-muted-text"
                   )}
                 >
                   {SCORE_LABELS[score].split(" ")[0]}

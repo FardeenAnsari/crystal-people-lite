@@ -9,7 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-signal-orange-cta text-white hover:bg-signal-orange-hover",
+        default: "border border-cta-edge bg-cta text-on-cta hover:bg-cta-hover",
         accent: "bg-reefer-blue text-white hover:bg-reefer-blue-dark",
         ink: "bg-ink text-white hover:bg-neutral-800",
         outline: "border border-line bg-tile text-ink hover:bg-frost hover:border-line-strong",

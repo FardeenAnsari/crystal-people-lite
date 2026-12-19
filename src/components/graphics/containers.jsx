@@ -61,7 +61,7 @@ export function ContainerSide({
       <circle cx="32" cy="40" r="15" fill="#14202A" stroke="#7A93A5" strokeWidth="1.5" />
       <circle cx="32" cy="40" r="8" fill="none" stroke="#5E788A" strokeWidth="1" />
       <path d="M32 25v30M17 40h30" stroke="#5E788A" strokeWidth="1" />
-      <rect x="17" y="64" width="30" height="8" rx="2" fill="#2E8B57" opacity="0.75" />
+      <rect x="17" y="64" width="30" height="8" rx="2" fill="#c5ee37" />
 
       {/* Corner castings */}
       {[

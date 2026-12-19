@@ -2,105 +2,108 @@
 
 :root {
   /* ── OKLCH Formula Tonal Scales (bell-curve chroma, fixed hue) ── */
-  /* Neutral hue 230 (cool frost grays, peak C=0.012) */
-  --neutral-50: oklch(0.98 0.0050 230);
-  --neutral-100: oklch(0.95 0.0074 230);
-  --neutral-200: oklch(0.89 0.0093 230);
-  --neutral-300: oklch(0.81 0.0108 230);
-  --neutral-400: oklch(0.71 0.0117 230);
-  --neutral-500: oklch(0.61 0.0120 230);
-  --neutral-600: oklch(0.52 0.0117 230);
-  --neutral-700: oklch(0.44 0.0108 230);
-  --neutral-800: oklch(0.36 0.0093 230);
-  --neutral-900: oklch(0.28 0.0074 230);
-  --neutral-950: oklch(0.20 0.0050 230);
+  /* Palette A "Reefer LED": acid lime LED on cold steel. See NOTES.md for the formula. */
+  /* Neutral: frosted paper, hue 205 (peak C=0.010) */
+  --neutral-50: oklch(0.98 0.0042 205);
+  --neutral-100: oklch(0.95 0.0062 205);
+  --neutral-200: oklch(0.89 0.0078 205);
+  --neutral-300: oklch(0.81 0.0090 205);
+  --neutral-400: oklch(0.71 0.0097 205);
+  --neutral-500: oklch(0.61 0.0100 205);
+  --neutral-600: oklch(0.52 0.0097 205);
+  --neutral-700: oklch(0.44 0.0090 205);
+  --neutral-800: oklch(0.36 0.0078 205);
+  --neutral-900: oklch(0.28 0.0062 205);
+  --neutral-950: oklch(0.2 0.0042 205);
 
-  /* Brand: reefer blue, hue 240 (peak C=0.095) */
-  --brand-50: oklch(0.98 0.0100 240);
-  --brand-100: oklch(0.95 0.0395 240);
-  --brand-200: oklch(0.89 0.0627 240);
-  --brand-300: oklch(0.81 0.0802 240);
-  --brand-400: oklch(0.71 0.0912 240);
-  --brand-500: oklch(0.61 0.0950 240);
-  --brand-600: oklch(0.52 0.0912 240);
-  --brand-700: oklch(0.44 0.0802 240);
-  --brand-800: oklch(0.36 0.0627 240);
-  --brand-900: oklch(0.28 0.0395 240);
-  --brand-950: oklch(0.20 0.0100 240);
+  /* Secondary: steel-glacier, hue 235 (peak C=0.06) */
+  --brand-50: oklch(0.98 0.0111 235);
+  --brand-100: oklch(0.95 0.0280 235);
+  --brand-200: oklch(0.89 0.0468 235);
+  --brand-300: oklch(0.81 0.0540 235);
+  --brand-400: oklch(0.71 0.0582 235);
+  --brand-500: oklch(0.61 0.0600 235);
+  --brand-600: oklch(0.52 0.0582 235);
+  --brand-700: oklch(0.44 0.0540 235);
+  --brand-800: oklch(0.36 0.0468 235);
+  --brand-900: oklch(0.28 0.0372 235);
+  --brand-950: oklch(0.2 0.0252 235);
 
-  /* Accent: signal orange, hue 40 (peak C=0.190) */
-  --accent-50: oklch(0.98 0.0150 40);
-  --accent-100: oklch(0.95 0.0758 40);
-  --accent-200: oklch(0.89 0.1235 40);
-  --accent-300: oklch(0.81 0.1596 40);
-  --accent-400: oklch(0.71 0.1823 40);
-  --accent-500: oklch(0.61 0.1900 40);
-  --accent-600: oklch(0.52 0.1823 40);
-  --accent-700: oklch(0.44 0.1596 40);
-  --accent-800: oklch(0.36 0.1235 40);
-  --accent-900: oklch(0.28 0.0758 40);
-  --accent-950: oklch(0.20 0.0150 40);
+  /* Accent: reefer lime, hue 122. Chroma peaks at step 200 so the fill stays vivid; always ink text on it */
+  --accent-50: oklch(0.98 0.0542 122);
+  --accent-100: oklch(0.95 0.1556 122);
+  --accent-200: oklch(0.89 0.2000 122);
+  --accent-300: oklch(0.81 0.1900 122);
+  --accent-400: oklch(0.71 0.1700 122);
+  --accent-500: oklch(0.61 0.1440 122);
+  --accent-600: oklch(0.52 0.1240 122);
+  --accent-700: oklch(0.44 0.1067 122);
+  --accent-800: oklch(0.36 0.0873 122);
+  --accent-900: oklch(0.28 0.0679 122);
+  --accent-950: oklch(0.2 0.0485 122);
 
   /* Semantic status scales (same lightness ramp, rotated hue) */
-  /* Good: hue 150 */
-  --good-50: oklch(0.98 0.0150 150);
-  --good-100: oklch(0.95 0.0532 150);
-  --good-200: oklch(0.89 0.0832 150);
-  --good-300: oklch(0.81 0.1059 150);
-  --good-400: oklch(0.71 0.1201 150);
-  --good-500: oklch(0.61 0.1250 150);
-  --good-600: oklch(0.52 0.1201 150);
-  --good-700: oklch(0.44 0.1059 150);
-  --good-800: oklch(0.36 0.0832 150);
-  --good-900: oklch(0.28 0.0532 150);
-  --good-950: oklch(0.20 0.0150 150);
+  /* Good: hue 155 */
+  --good-50: oklch(0.98 0.0303 155);
+  --good-100: oklch(0.95 0.0792 155);
+  --good-200: oklch(0.89 0.1014 155);
+  --good-300: oklch(0.81 0.1170 155);
+  --good-400: oklch(0.71 0.1261 155);
+  --good-500: oklch(0.61 0.1300 155);
+  --good-600: oklch(0.52 0.1261 155);
+  --good-700: oklch(0.44 0.1088 155);
+  --good-800: oklch(0.36 0.0890 155);
+  --good-900: oklch(0.28 0.0692 155);
+  --good-950: oklch(0.2 0.0494 155);
 
-  /* Pending: hue 80 */
-  --pending-50: oklch(0.98 0.0150 80);
-  --pending-100: oklch(0.95 0.0550 80);
-  --pending-200: oklch(0.89 0.0863 80);
-  --pending-300: oklch(0.81 0.1100 80);
-  --pending-400: oklch(0.71 0.1249 80);
-  --pending-500: oklch(0.61 0.1300 80);
-  --pending-600: oklch(0.52 0.1249 80);
-  --pending-700: oklch(0.44 0.1100 80);
-  --pending-800: oklch(0.36 0.0863 80);
-  --pending-900: oklch(0.28 0.0550 80);
-  --pending-950: oklch(0.20 0.0150 80);
+  /* Pending: hue 75 */
+  --pending-50: oklch(0.98 0.0159 75);
+  --pending-100: oklch(0.95 0.0405 75);
+  --pending-200: oklch(0.89 0.0923 75);
+  --pending-300: oklch(0.81 0.1170 75);
+  --pending-400: oklch(0.71 0.1261 75);
+  --pending-500: oklch(0.61 0.1287 75);
+  --pending-600: oklch(0.52 0.1097 75);
+  --pending-700: oklch(0.44 0.0928 75);
+  --pending-800: oklch(0.36 0.0759 75);
+  --pending-900: oklch(0.28 0.0590 75);
+  --pending-950: oklch(0.2 0.0422 75);
 
   /* Attention: hue 25 */
-  --attention-50: oklch(0.98 0.0150 25);
-  --attention-100: oklch(0.95 0.0637 25);
-  --attention-200: oklch(0.89 0.1018 25);
-  --attention-300: oklch(0.81 0.1307 25);
-  --attention-400: oklch(0.71 0.1488 25);
+  --attention-50: oklch(0.98 0.0097 25);
+  --attention-100: oklch(0.95 0.0248 25);
+  --attention-200: oklch(0.89 0.0576 25);
+  --attention-300: oklch(0.81 0.1075 25);
+  --attention-400: oklch(0.71 0.1503 25);
   --attention-500: oklch(0.61 0.1550 25);
-  --attention-600: oklch(0.52 0.1488 25);
-  --attention-700: oklch(0.44 0.1307 25);
-  --attention-800: oklch(0.36 0.1018 25);
-  --attention-900: oklch(0.28 0.0637 25);
-  --attention-950: oklch(0.20 0.0150 25);
+  --attention-600: oklch(0.52 0.1503 25);
+  --attention-700: oklch(0.44 0.1395 25);
+  --attention-800: oklch(0.36 0.1209 25);
+  --attention-900: oklch(0.28 0.0961 25);
+  --attention-950: oklch(0.2 0.0651 25);
 
-  /* Soft container-paint tints (L=0.96, C=0.02) */
-  --tint-sky: oklch(0.96 0.02 240);
-  --tint-sage: oklch(0.96 0.02 150);
-  --tint-sand: oklch(0.96 0.02 80);
-  --tint-clay: oklch(0.96 0.02 30);
+  /* Soft tile tints (L=0.96, C=0.025): ice, frost-mint, sodium sand, rust */
+  --tint-sky: oklch(0.96 0.025 215);
+  --tint-sage: oklch(0.96 0.025 170);
+  --tint-sand: oklch(0.96 0.025 85);
+  --tint-clay: oklch(0.96 0.025 40);
 
   /* Semantic aliases (60/30/10 system) */
-  --frost: var(--neutral-50);
+  --frost: oklch(0.97 0.006 205);
   --tile: oklch(1 0 0);
   --line: var(--neutral-200);
   --line-strong: var(--neutral-300);
-  --ink: var(--neutral-950);
+  --ink: oklch(0.21 0.035 255);
   --muted-surface: var(--neutral-100);
   --muted: var(--neutral-600);
   --muted-strong: var(--neutral-700);
   --reefer-blue: var(--brand-600);
   --reefer-blue-dark: var(--brand-700);
-  --signal-orange: oklch(0.66 0.19 40);
-  --signal-orange-cta: var(--accent-600);
-  --signal-orange-hover: var(--accent-700);
+  --signal: var(--accent-200);
+  --cta: var(--accent-200);
+  --cta-hover: var(--accent-300);
+  --cta-edge: var(--accent-400);
+  --on-cta: var(--ink);
 
   /* Status aliases (AA text uses step 700) */
   --status-good: var(--good-500);
@@ -119,16 +122,16 @@
   --primary-foreground: oklch(1 0 0);
   --secondary: var(--tint-sky);
   --secondary-foreground: var(--ink);
-  --accent: var(--signal-orange-cta);
-  --accent-foreground: oklch(1 0 0);
+  --accent: var(--cta);
+  --accent-foreground: var(--on-cta);
   --muted-foreground: var(--muted);
   --border: var(--line);
   --input: var(--neutral-300);
   --ring: var(--reefer-blue);
   --destructive: var(--attention-600);
-  --shadow-tile: 0 1px 2px oklch(0.2 0.005 230 / 0.05);
-  --shadow-tile-hover: 0 6px 16px oklch(0.2 0.005 230 / 0.07);
-  --shadow-popover: 0 10px 24px oklch(0.2 0.005 230 / 0.1);
+  --shadow-tile: 0 1px 2px oklch(0.21 0.035 255 / 0.05);
+  --shadow-tile-hover: 0 6px 16px oklch(0.21 0.035 255 / 0.07);
+  --shadow-popover: 0 10px 24px oklch(0.21 0.035 255 / 0.1);
 
   /* ── Motion Tokens (Transitions.dev shared scale) ── */
   --duration-stagger: 40ms;
@@ -268,9 +271,11 @@
   --color-muted-strong: var(--muted-strong);
   --color-reefer-blue: var(--reefer-blue);
   --color-reefer-blue-dark: var(--reefer-blue-dark);
-  --color-signal-orange: var(--signal-orange);
-  --color-signal-orange-cta: var(--signal-orange-cta);
-  --color-signal-orange-hover: var(--signal-orange-hover);
+  --color-signal: var(--signal);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-edge: var(--cta-edge);
+  --color-on-cta: var(--on-cta);
   --color-tint-sky: var(--tint-sky);
   --color-tint-sage: var(--tint-sage);
   --color-tint-sand: var(--tint-sand);

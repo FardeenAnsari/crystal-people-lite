@@ -55,19 +55,19 @@ export default async function EmployeePage() {
       label: "Output quality",
       key: "output_quality",
       tint: "sky",
-      stroke: "#306f98",
+      stroke: "#466f86",
     },
     {
       label: "Attendance",
       key: "attendance",
       tint: "sage",
-      stroke: "#287c42",
+      stroke: "#0d1928",
     },
     {
       label: "Teamwork",
       key: "teamwork",
       tint: "sand",
-      stroke: "#ab7900",
+      stroke: "#af5331",
     },
   ];
 
