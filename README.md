@@ -72,7 +72,8 @@ All accounts share the `DEMO_PASSWORD` configured in your environment (also show
 - `npm run build` — production build
 - `npm run lint` — ESLint checks
 - `npm run seed:reviews` — idempotently seed 120 monthly reviews across all 20 employees
-- `node scripts/color-audit.mjs` — verify OKLCH WCAG AA contrast ratios (26/26 passing) and optional 60/30/10 screenshot pixel shares
+- `node scripts/color-audit.mjs` — verify OKLCH WCAG AA contrast ratios (27/27 passing)
+- `node --env-file=.env.local scripts/color-audit.mjs --shoot` — with the dev server running, sign in as both roles, capture every screen at 1280 and 390 into `docs/screenshots`, and check the 60/30/10 pixel share
 
 ## Screenshots
 

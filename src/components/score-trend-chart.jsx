@@ -28,9 +28,9 @@ function getReducedMotionSnapshot() {
 }
 
 const SERIES = [
-  { key: "output_quality", label: "Output quality", shortLabel: "Output", color: "#306f98", dash: undefined },
-  { key: "attendance", label: "Attendance", shortLabel: "Attendance", color: "#287c42", dash: "6 4" },
-  { key: "teamwork", label: "Teamwork", shortLabel: "Teamwork", color: "#ae3d3a", dash: "2 4" },
+  { key: "output_quality", label: "Output quality", shortLabel: "Output", color: "#466f86", dash: undefined },
+  { key: "attendance", label: "Attendance", shortLabel: "Attendance", color: "#0d1928", dash: "6 4" },
+  { key: "teamwork", label: "Teamwork", shortLabel: "Teamwork", color: "#af5331", dash: "2 4" },
 ];
 
 function BentoTooltip({ active, payload, label }) {
@@ -144,23 +144,23 @@ export function ScoreTrendChart({ reviews = [], className }) {
           >
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 14, right: 16, left: -18, bottom: 4 }}>
-                <CartesianGrid stroke="#d5dce0" strokeDasharray="3 4" vertical={false} />
+                <CartesianGrid stroke="#d5dcdd" strokeDasharray="3 4" vertical={false} />
                 <XAxis
                   dataKey="period"
                   padding={{ left: 10, right: 10 }}
-                  tick={{ fill: "#626a6e", fontSize: 12 }}
-                  axisLine={{ stroke: "#d5dce0" }}
+                  tick={{ fill: "#636b6b", fontSize: 12 }}
+                  axisLine={{ stroke: "#d5dcdd" }}
                   tickLine={false}
                   dy={6}
                 />
                 <YAxis
                   domain={[1, 5]}
                   ticks={[1, 2, 3, 4, 5]}
-                  tick={{ fill: "#626a6e", fontSize: 12 }}
+                  tick={{ fill: "#636b6b", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
-                <ReferenceLine y={3} stroke="#bac2c7" strokeDasharray="4 4" />
+                <ReferenceLine y={3} stroke="#bbc3c4" strokeDasharray="4 4" />
                 <Tooltip content={<BentoTooltip />} />
                 {SERIES.map((dim) =>
                   hidden[dim.key] ? null : (

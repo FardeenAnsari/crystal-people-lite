@@ -6,7 +6,7 @@ import { createScope, drawPath } from "@/lib/motion";
 export function Sparkline({
   points = [],
   label = "Score trend",
-  stroke = "#306f98",
+  stroke = "#466f86",
   width = 86,
   height = 26,
   animate = true,

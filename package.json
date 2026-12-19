@@ -33,6 +33,7 @@
     "culori": "^4.0.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "playwright": "^1.66.1",
     "tailwindcss": "4.3.3"
   }
 }

@@ -347,7 +347,7 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
           {nextPending ? (
             <Link
               href={`/manager/review/${nextPending.id}`}
-              className="t-press inline-flex h-10 items-center gap-1.5 rounded-[9px] bg-signal-orange-cta px-4 text-xs font-semibold text-white hover:bg-signal-orange-hover"
+              className="t-press inline-flex h-10 items-center gap-1.5 rounded-[9px] border border-cta-edge bg-cta px-4 text-xs font-semibold text-on-cta hover:bg-cta-hover"
             >
               Next pending
               <ArrowRight className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
@@ -394,10 +394,10 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                 : "Pending";
             const lineColor =
               statusState === "attention"
-                ? "#ae3d3a"
+                ? "#af3c3a"
                 : member.latestAverage >= 4
-                  ? "#287c42"
-                  : "#306f98";
+                  ? "#087d47"
+                  : "#466f86";
 
             return (
               <Link
@@ -545,7 +545,7 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                       <td className="px-4 py-3">
                         <Sparkline
                           points={member.sparkline}
-                          stroke={statusState === "attention" ? "#ae3d3a" : "#306f98"}
+                          stroke={statusState === "attention" ? "#af3c3a" : "#466f86"}
                           width={72}
                           height={22}
                           animate={false}

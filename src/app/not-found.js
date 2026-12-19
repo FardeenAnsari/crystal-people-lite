@@ -21,7 +21,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="t-press inline-flex h-10 items-center justify-center rounded-[9px] bg-signal-orange-cta px-5 text-sm font-semibold text-white hover:bg-signal-orange-hover"
+          className="t-press inline-flex h-10 items-center justify-center rounded-[9px] border border-cta-edge bg-cta px-5 text-sm font-semibold text-on-cta hover:bg-cta-hover"
         >
           Back to dashboard
         </Link>

@@ -6,10 +6,10 @@ const ISO_VALUES = {
 };
 
 const PAINT_OPTIONS = [
-  { id: "blue", fill: "#306f98", rib: "#21587a", rail: "#19415b", tint: "#e6f4fe", bgHex: "E6F4FE", text: "#FFFFFF" },
-  { id: "sage", fill: "#287c42", rib: "#1a6231", rail: "#144924", tint: "#e9f6eb", bgHex: "E9F6EB", text: "#FFFFFF" },
-  { id: "sand", fill: "#ab7900", rib: "#8e5e00", rail: "#724900", tint: "#f9f1e3", bgHex: "F9F1E3", text: "#141618" },
-  { id: "clay", fill: "#ae3d3a", rib: "#8d2d2b", rail: "#682220", tint: "#ffedea", bgHex: "FFEDEA", text: "#FFFFFF" },
+  { id: "blue", fill: "#466f86", rib: "#33576c", rail: "#184258", tint: "#e0f7fc", bgHex: "E0F7FC", text: "#FFFFFF" },
+  { id: "sage", fill: "#287c42", rib: "#1a6231", rail: "#144924", tint: "#e2f8ef", bgHex: "E2F8EF", text: "#FFFFFF" },
+  { id: "sand", fill: "#ab7900", rib: "#8e5e00", rail: "#724900", tint: "#faf1df", bgHex: "FAF1DF", text: "#141618" },
+  { id: "clay", fill: "#ae3d3a", rib: "#8d2d2b", rail: "#682220", tint: "#ffeee8", bgHex: "FFEEE8", text: "#FFFFFF" },
 ];
 
 export const PAINT_MAP = Object.fromEntries(PAINT_OPTIONS.map((p) => [p.id, p]));
