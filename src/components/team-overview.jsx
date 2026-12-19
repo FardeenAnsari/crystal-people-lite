@@ -137,8 +137,8 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                 Good morning, {managerFirstName}
               </h1>
             </div>
-            <div className="hidden w-64 shrink-0 sm:block">
-              <ContainerSide unitId={`${data.totalCount} PEOPLE`} />
+            <div className="hidden w-72 shrink-0 sm:block">
+              <ContainerSide unitId={`TEAM OF ${data.totalCount}`} />
             </div>
           </div>
 
