@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
-import { ContainerStack, CrystalWordmark, FrostCorner } from "@/components/graphics";
+import { CrystalWordmark, FrostCorner } from "@/components/graphics";
 import { LoginForm } from "@/components/login-form";
 
 export const dynamic = "force-dynamic";
@@ -18,19 +19,27 @@ export default async function LoginPage() {
         <section className="bento-tile relative flex flex-col justify-between overflow-hidden bg-tint-sky p-6 sm:p-8 lg:col-span-6 lg:p-10">
           <FrostCorner className="absolute right-0 top-0" />
 
-          <div className="relative z-10">
+          <div className="relative z-10 space-y-6">
             <CrystalWordmark size="lg" />
-          </div>
 
-          <div className="relative z-10 my-6 space-y-6 lg:my-0">
             <h1 className="max-w-sm font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
               Monthly check-ins for Crystal teams.
             </h1>
-
-            <ContainerStack className="hidden max-w-sm sm:block" />
           </div>
 
-          <p className="relative z-10 hidden text-xs font-medium text-muted-strong sm:block">
+          <div className="relative z-10 mt-8 hidden items-end justify-end sm:flex">
+            <Image
+              src="/crystal-containers.png"
+              alt="Crystal Cold Chain Solution Company refrigerated containers"
+              width={1774}
+              height={887}
+              priority
+              sizes="(max-width: 1024px) 100vw, 520px"
+              className="h-auto w-full max-w-[520px] select-none object-contain"
+            />
+          </div>
+
+          <p className="relative z-10 mt-4 hidden text-xs font-medium text-muted-strong sm:block">
             Crystal Group · Performance check-ins
           </p>
         </section>
