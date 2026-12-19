@@ -5,6 +5,7 @@ import { getSupabaseAdmin } from "@/lib/supabase";
 import { CrystalWordmark } from "@/components/graphics";
 import { MotionTilesScope } from "@/components/motion-primitives";
 import { LoginForm } from "@/components/login-form";
+import { formatPeriod, getCurrentPeriod } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -36,19 +37,31 @@ export default async function LoginPage() {
   const demoUsers = await getDemoUsers();
 
   return (
-    <main className="min-h-dvh bg-frost p-4 sm:p-6 lg:p-8">
-      <MotionTilesScope className="mx-auto grid min-h-[calc(100dvh-4rem)] max-w-6xl grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Left: clean Crystal People (Lite) brand tile */}
+    <main className="floor-ink min-h-dvh p-4 sm:p-6 lg:p-8">
+      <MotionTilesScope className="mx-auto grid min-h-[calc(100dvh-4rem)] max-w-6xl grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-6">
+        {/* Left: brand, straight on the dark grid */}
         <section
           data-motion-tile=""
-          className="bento-tile surface-ink has-grid relative flex flex-col justify-between overflow-hidden p-6 sm:p-8 lg:col-span-6 lg:p-10"
+          className="surface-ink relative flex flex-col justify-between gap-10 border-0 bg-transparent py-2 lg:col-span-6 lg:py-4 lg:pr-6"
         >
-          <div className="relative z-10 space-y-6">
+          <div className="flex items-center justify-between gap-4">
             <CrystalWordmark size="lg" />
+            <span className="hidden items-center gap-2 rounded-[6px] border border-line px-2.5 py-1 sm:inline-flex">
+              <span className="h-2 w-2 rounded-[2px] bg-cta" aria-hidden="true" />
+              <span className="font-stencil text-[11px] uppercase tracking-[0.12em] text-muted-strong">
+                Cycle open · {formatPeriod(getCurrentPeriod())}
+              </span>
+            </span>
+          </div>
 
-            <h1 className="max-w-md font-display text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl">
-              Monthly check-ins for the people who keep the cold chain cold.
+          <div className="space-y-7">
+            <h1 className="max-w-xl font-display text-4xl font-bold leading-[1.02] tracking-tight text-ink sm:text-6xl">
+              Monthly check-ins for the people who keep the cold chain <span className="readout">cold.</span>
             </h1>
+            <p className="max-w-md text-[15px] leading-relaxed text-muted-strong">
+              Managers score three things, write one honest note, and get a second read from AI.
+              Everyone sees how their month went.
+            </p>
             <dl className="grid max-w-md grid-cols-3 border-y border-line">
               {[
                 ["3", "dimensions scored"],
@@ -56,28 +69,27 @@ export default async function LoginPage() {
                 ["4", "AI assists"],
               ].map(([value, label]) => (
                 <div key={label} className="border-l border-line px-3 py-3 first:border-l-0 first:pl-0">
-                  <dt className="readout font-display text-2xl font-bold tabular-nums">{value}</dt>
+                  <dt className="readout font-display text-3xl font-bold tabular-nums">{value}</dt>
                   <dd className="mt-0.5 text-xs text-muted-strong">{label}</dd>
                 </div>
               ))}
             </dl>
           </div>
 
-          <div className="relative z-10 mt-8 hidden items-end justify-end sm:flex">
+          <div className="hidden sm:block">
             <Image
               src="/crystal-containers.png"
               alt="Crystal Cold Chain Solution Company refrigerated containers"
               width={1774}
               height={887}
               priority
-              sizes="(max-width: 1024px) 100vw, 520px"
-              className="h-auto w-full max-w-[520px] select-none object-contain"
+              sizes="(max-width: 1024px) 100vw, 560px"
+              className="h-auto w-full max-w-[560px] select-none object-contain"
             />
+            <p className="mt-4 font-stencil text-[11px] uppercase tracking-[0.12em] text-muted-text">
+              Crystal Group · Cold Chain Solution Company
+            </p>
           </div>
-
-          <p className="relative z-10 mt-4 hidden text-xs font-medium text-muted-strong sm:block">
-            Crystal Group · Performance check-ins
-          </p>
         </section>
 
         {/* Right: Sign-in tile */}
