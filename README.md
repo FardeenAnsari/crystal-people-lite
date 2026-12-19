@@ -1,13 +1,17 @@
 # Crystal People (Lite)
 
-Monthly performance check-in tool for Crystal Group's 20-person cold-chain operations team. Built on a calm **Bento** design system with formula-driven OKLCH tonal scales, Base UI primitives, Phosphor icons (`regular` weight), Anime.js v4 + Transitions.dev motion, short `CRY-1234` staff IDs, and local DiceBear `lorelei` avatars. Powered by Next.js 16 App Router (plain JavaScript), Tailwind CSS v4, Supabase Postgres, Recharts, and Gemini via `@google/genai`.
+Monthly performance check-in tool for Crystal Group's 20-person cold-chain operations team. Managers score each person 1–5 on Output Quality, Attendance and Teamwork with a written note; employees see their history as a trend chart and a timeline. Gemini adds four grounded assists. Built with Next.js 16 App Router (plain JavaScript), Tailwind CSS v4, Supabase Postgres, Recharts and Gemini via `@google/genai`.
+
+- **Live app:** https://crystal-people-lite-alpha-three.vercel.app
+- **Repository:** https://github.com/FardeenAnsari/crystal-people-lite
 
 ## What is inside
 
-- **Login & role guard (`/login`, `src/proxy.js`)**: Split Bento layout with stacked reefer containers on a soft sky tile, clean sign-in tile with Manager and Employee role cards, demo credentials quick-picker, signed `httpOnly` JWT cookies via `jose`, and role-based route protection.
-- **Manager overview (`/manager`)**: Welcome-and-progress sky tile with a `ContainerSide` illustration, clay **Needs attention** tile listing units with declining trends, stat tiles (`Reviewed`, `Pending`, `Team average`), search/filter/sort/Grid-List controls, and Bento team tiles with status dots and sparklines.
-- **Review screen (`/manager/review/[employeeId]`)**: Profile, sky-tinted AI pre-review brief, and 6-month history tiles on the left. Overall score tile, three tinted dimension tiles (`Output quality`, `Attendance`, `Teamwork`) with keyboard-accessible `1–5` segmented selectors, notes tile with AI Copilot flags and draft comparison, and sticky Submit bar on the right.
-- **Employee dashboard (`/employee`)**: Hero tile with `FrostCorner` accent, avatar, unit ID, and latest overall score; three tinted dimension tiles with sparklines; wide Recharts trend line; sand-tinted AI **Growth summary**; and an expandable **Monthly history** timeline tile with manager avatars.
+- **Login & role guard (`/login`, `src/proxy.js`)**: dark grid page with the brand story on the left and the sign-in card on the right: Manager / Employee role cards, a demo credentials list, signed `httpOnly` JWT cookies via `jose`, and role checks in both the proxy and every API route.
+- **Manager overview (`/manager`)**: an ink control-panel tile with the month's progress as one lit cell per person, team average, Reviewed / Pending counts, a **Needs attention** list of score drops, then search, status filter, sort, grid/list toggle and team cards with five-cell score meters and trend lines coloured by direction.
+- **Review screen (`/manager/review/[employeeId]`)**: profile, AI pre-review brief and review history on the left; overall readout, three connected 1–5 score meters (keys 1–5 work), feedback notes with **Improve with AI** (flags, draft, score-mismatch warning) and a sticky submit bar on the right.
+- **Employee dashboard (`/employee`)**: hero with the latest overall score, three dimension tiles, a trend chart, the AI **Growth summary** and a **Monthly route** timeline with expandable months.
+- **Look**: palette "Reefer LED" (polar-night ink, cold steel floor, acid-lime accent) in OKLCH tokens, Bricolage Grotesque / Instrument Sans / Saira Stencil, Phosphor icons, Base UI primitives, Anime.js v4 and Transitions.dev motion with a central reduced-motion guard.
 
 ## Gemini AI features (server-side only)
 
@@ -56,6 +60,13 @@ Key boundaries:
    ```bash
    npm run dev
    ```
+
+## Deploy (Vercel)
+
+1. Import the GitHub repo at vercel.com → Add New → Project. Next.js is detected; keep the default build settings.
+2. Add these environment variables for Production (and Preview): `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `SESSION_SECRET` (fresh random value: `openssl rand -base64 32`) and `DEMO_PASSWORD`.
+3. Deploy. Every push to `master` redeploys production.
+4. Supabase needs no extra setup for hosting: the browser never talks to Supabase or Gemini, only the server routes do.
 
 ## Demo logins
 
