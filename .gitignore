@@ -40,3 +40,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# development-only notes, tooling and generated material (kept locally, not published)
+AGENTS.md
+CLAUDE.md
+PROGRESS.md
+NOTES.md
+docs/
+components.json
+scripts/color-audit.mjs
+.claude/
