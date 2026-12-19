@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 
 export default function GlobalError({ reset }) {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-frost px-6 py-12">
-      <div className="mb-6">
+    <main className="flex min-h-dvh flex-col items-center justify-center floor-ink px-6 py-12">
+      <div className="surface-ink mb-6 border-0 bg-transparent">
         <CrystalWordmark />
       </div>
       <Tile tint="clay" className="flex w-full max-w-md flex-col items-center space-y-3 p-8 text-center">
