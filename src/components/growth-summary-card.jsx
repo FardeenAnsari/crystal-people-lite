@@ -90,17 +90,14 @@ export function GrowthSummaryCard({ reviewCount, className }) {
   if (reviewCount === 0) return null;
 
   return (
-    <Tile motion tint="sand" className={cn("flex flex-col gap-4", className)}>
-      <div>
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-display text-lg font-semibold tracking-tight text-ink">
-            Growth summary
-          </h2>
+    <Tile motion tint="sky" className={cn("flex flex-col gap-4", className)}>
+      <div className="border-b border-brand-200 pb-3">
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <span className="font-stencil text-[11px] tracking-[0.1em] text-brand-700">AI</span>
+          <h2 className="font-display text-[17px] font-semibold tracking-tight text-ink">Growth summary</h2>
           <Tag tone="sky">AI suggestion</Tag>
         </div>
-        <p className="mt-0.5 text-sm text-muted-strong">
-          Updates automatically when a new review is saved.
-        </p>
+        <p className="mt-1 text-sm text-muted-strong">Refreshes when a new review is saved.</p>
       </div>
 
       {state.loading ? (
@@ -129,7 +126,7 @@ export function GrowthSummaryCard({ reviewCount, className }) {
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-[10px] border border-line bg-tile p-4">
-              <p className="text-xs font-semibold text-status-good-text">Strengths</p>
+              <p className="font-stencil text-[10.5px] uppercase tracking-[0.1em] text-status-good-text">Strengths</p>
               <ul className="mt-2.5 space-y-2">
                 {state.strengths.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-sm leading-snug text-ink">
@@ -141,7 +138,7 @@ export function GrowthSummaryCard({ reviewCount, className }) {
             </div>
 
             <div className="rounded-[10px] border border-line bg-tile p-4">
-              <p className="text-xs font-semibold text-brand-700">Next-month actions</p>
+              <p className="font-stencil text-[10.5px] uppercase tracking-[0.1em] text-brand-700">Next month</p>
               <ul className="mt-2.5 space-y-2">
                 {state.nextMonthActions.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-sm leading-snug text-ink">

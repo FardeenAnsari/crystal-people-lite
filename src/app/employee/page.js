@@ -1,9 +1,9 @@
 import { ArrowUpRight, ArrowDownRight, Minus } from "@phosphor-icons/react/dist/ssr";
 import { getSession } from "@/lib/auth";
 import { getEmployeeDashboard } from "@/lib/data";
-import { FrostCorner, StatusDot } from "@/components/graphics";
+import { StatusDot } from "@/components/graphics";
 import { YardAvatar } from "@/components/yard-avatar";
-import { Tile, Tag, StencilEyebrow } from "@/components/yard-primitives";
+import { Tile, Tag, StencilEyebrow, TileHeader, ScoreCells } from "@/components/yard-primitives";
 import { MotionTilesScope, CountUpNumber } from "@/components/motion-primitives";
 import { Sparkline } from "@/components/sparkline";
 import { ScoreTrendChart } from "@/components/score-trend-chart";
@@ -53,18 +53,21 @@ export default async function EmployeePage() {
   const dimensionCards = [
     {
       label: "Output quality",
+      index: "01",
       key: "output_quality",
       tint: "sky",
       stroke: "#466f86",
     },
     {
       label: "Attendance",
+      index: "02",
       key: "attendance",
       tint: "sage",
       stroke: "#0d1928",
     },
     {
       label: "Teamwork",
+      index: "03",
       key: "teamwork",
       tint: "sand",
       stroke: "#af5331",
@@ -74,8 +77,7 @@ export default async function EmployeePage() {
   return (
     <MotionTilesScope className="grid grid-cols-1 gap-4 md:grid-cols-12">
       {/* Hero tile */}
-      <Tile motion tint="white" className="relative overflow-hidden md:col-span-12">
-        <FrostCorner className="absolute right-0 top-0" />
+      <Tile motion tint="ink" className="relative overflow-hidden md:col-span-12">
         <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <YardAvatar userId={session.id} name={session.name} size="lg" />
@@ -102,7 +104,7 @@ export default async function EmployeePage() {
                 <CountUpNumber
                   value={latest.average}
                   decimals={1}
-                  className="font-display text-5xl font-bold leading-none tracking-tight text-ink tabular-nums"
+                  className="readout font-display text-6xl font-bold leading-none tracking-tight tabular-nums"
                 />
                 <span className="text-sm text-muted-text">/5</span>
               </div>
@@ -127,15 +129,20 @@ export default async function EmployeePage() {
               tint={dim.tint}
               className="flex flex-col justify-between gap-3 md:col-span-4"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-medium text-muted-strong">{dim.label}</span>
-                <DeltaTag delta={calcDelta(reviews, dim.key)} />
-              </div>
+              <TileHeader
+                index={dim.index}
+                title={dim.label}
+                meta={<DeltaTag delta={calcDelta(reviews, dim.key)} />}
+                className="border-ink/10"
+              />
               <div className="flex items-end justify-between gap-3">
-                <p className="font-display text-4xl font-bold leading-none text-ink tabular-nums">
-                  <CountUpNumber value={latest[dim.key]} decimals={0} duration={500} />
-                  <span className="ml-0.5 text-sm font-normal text-muted-strong">/5</span>
-                </p>
+                <div className="space-y-2.5">
+                  <p className="font-display text-5xl font-bold leading-none text-ink tabular-nums">
+                    <CountUpNumber value={latest[dim.key]} decimals={0} duration={500} />
+                    <span className="ml-0.5 text-sm font-normal text-muted-strong">/5</span>
+                  </p>
+                  <ScoreCells value={latest[dim.key]} size="md" label={`${dim.label} ${latest[dim.key]} of 5`} />
+                </div>
                 <Sparkline
                   points={ordered.map((r) => r[dim.key])}
                   stroke={dim.stroke}

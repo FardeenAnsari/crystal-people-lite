@@ -104,9 +104,10 @@ export function PreReviewBrief({ employeeId, reviewCount }) {
 
   return (
     <Tile motion tint="sky" className="space-y-3.5">
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-display text-base font-semibold text-ink">Pre-review brief</h2>
+      <div className="flex items-start justify-between gap-2 border-b border-brand-200 pb-3">
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <span className="font-stencil text-[11px] tracking-[0.1em] text-brand-700">AI</span>
+          <h2 className="font-display text-[17px] font-semibold tracking-tight text-ink">Pre-review brief</h2>
           <Tag tone="sky">AI suggestion</Tag>
         </div>
         <Button
@@ -150,14 +151,16 @@ export function PreReviewBrief({ employeeId, reviewCount }) {
           </Button>
         </div>
       ) : (
-        <ul className="t-stream-in space-y-2">
+        <dl className="t-stream-in divide-y divide-brand-200">
           {state.lines.map((line, index) => (
-            <li key={`${line.label}-${index}`} className="text-sm leading-relaxed text-ink">
-              <span className="font-semibold">{line.label}: </span>
-              <span className="text-muted-strong">{line.text}</span>
-            </li>
+            <div key={`${line.label}-${index}`} className="grid gap-1 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[112px_1fr] sm:gap-3">
+              <dt className="pt-0.5 font-stencil text-[10.5px] uppercase leading-snug tracking-[0.08em] text-brand-700">
+                {line.label}
+              </dt>
+              <dd className="text-sm leading-relaxed text-ink">{line.text}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       )}
 
       <p className="border-t border-brand-200 pt-2.5 text-[11px] text-muted-strong">

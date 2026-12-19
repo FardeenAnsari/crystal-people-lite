@@ -99,11 +99,10 @@ export function LoginForm({ demoUsers = [], demoPasswordHint }) {
     <div className="w-full max-w-lg space-y-4">
       <Tile motion className="space-y-5">
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
-            Sign in
-          </h2>
+          <p className="font-stencil text-[11px] uppercase tracking-[0.12em] text-muted-text">Demo access</p>
+          <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-ink">Sign in</h2>
           <p className="mt-1 text-sm text-muted-text">
-            Enter your work email or pick a role shortcut below.
+            Pick a role to fill a demo account, or type any work email below.
           </p>
         </div>
 
@@ -120,7 +119,7 @@ export function LoginForm({ demoUsers = [], demoPasswordHint }) {
                 className={cn(
                   "t-press cursor-pointer rounded-[12px] border p-3.5 text-left",
                   active
-                    ? "border-reefer-blue bg-tint-sky/75 ring-1 ring-reefer-blue/35"
+                    ? "surface-ink"
                     : "border-line bg-tile hover:bg-frost hover:border-line-strong"
                 )}
               >
@@ -129,7 +128,7 @@ export function LoginForm({ demoUsers = [], demoPasswordHint }) {
                     className={cn(
                       "flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border",
                       active
-                        ? "border-brand-200 bg-tile text-reefer-blue"
+                        ? "border-cta-edge bg-cta text-on-cta"
                         : "border-line bg-frost text-muted-strong"
                     )}
                   >
@@ -237,7 +236,7 @@ export function LoginForm({ demoUsers = [], demoPasswordHint }) {
             </p>
           </div>
           {demoPasswordHint ? (
-            <Tag tone="neutral" className="font-mono text-xs text-ink">
+            <Tag tone="neutral" className="font-mono text-xs normal-case tracking-normal text-ink">
               {demoPasswordHint}
             </Tag>
           ) : null}

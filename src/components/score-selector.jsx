@@ -7,7 +7,7 @@ import { popIn } from "@/lib/motion";
 
 const SCORE_VALUES = [1, 2, 3, 4, 5];
 
-export function ScoreSelector({ id, label, value, onChange, tint = "white", disabled = false }) {
+export function ScoreSelector({ id, index, label, value, onChange, tint = "white", disabled = false }) {
   const selectedLabel = SCORE_LABELS[value] ?? "";
   const btnRefs = useRef({});
 
@@ -32,18 +32,26 @@ export function ScoreSelector({ id, label, value, onChange, tint = "white", disa
   return (
     <Tile motion tint={tint} className="p-5">
       <fieldset className="space-y-3" disabled={disabled} onKeyDown={handleKeyDown}>
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <legend className="font-display text-base font-semibold text-ink">
-            {label}
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
+          <legend className="flex items-baseline gap-2.5">
+            {index ? (
+              <span className="font-stencil text-[11px] tracking-[0.1em] text-muted-text tabular-nums">{index}</span>
+            ) : null}
+            <span className="font-display text-[17px] font-semibold tracking-tight text-ink">{label}</span>
           </legend>
-          <span className="text-xs font-semibold text-brand-700">
-            {value ? `${value} · ${selectedLabel}` : "Select 1 to 5"}
+          <span className="font-display text-sm font-semibold text-ink tabular-nums">
+            {value ? `${value}/5` : "Not scored"}
           </span>
         </div>
 
-        <div role="radiogroup" aria-label={label} className="grid grid-cols-5 gap-2">
+        <div
+          role="radiogroup"
+          aria-label={label}
+          className="grid grid-cols-5 overflow-hidden rounded-[10px] border border-line-strong"
+        >
           {SCORE_VALUES.map((score) => {
             const active = value === score;
+            const below = value && score < value;
             return (
               <button
                 key={score}
@@ -58,18 +66,18 @@ export function ScoreSelector({ id, label, value, onChange, tint = "white", disa
                 onClick={() => selectValue(score)}
                 disabled={disabled}
                 className={cn(
-                  "t-press flex min-h-[52px] cursor-pointer flex-col items-center justify-center rounded-[9px] border px-1 py-2 text-center disabled:cursor-not-allowed disabled:opacity-50",
+                  "t-press relative flex min-h-[60px] cursor-pointer flex-col items-start justify-between border-l border-line-strong px-2.5 py-2 text-left first:border-l-0 focus-visible:z-10 disabled:cursor-not-allowed disabled:opacity-50 sm:px-3",
                   active
-                    ? "border-cta-edge bg-cta text-on-cta"
-                    : "border-line bg-tile text-ink hover:border-line-strong hover:bg-frost"
+                    ? "bg-cta text-on-cta"
+                    : below
+                      ? "bg-tint-sky text-ink hover:bg-brand-100"
+                      : "bg-tile text-ink hover:bg-frost"
                 )}
               >
-                <span className="font-display text-lg font-bold leading-none tabular-nums">
-                  {score}
-                </span>
+                <span className="font-display text-xl font-bold leading-none tabular-nums">{score}</span>
                 <span
                   className={cn(
-                    "mt-0.5 hidden text-[10px] leading-tight sm:block",
+                    "hidden text-[10.5px] font-medium leading-tight sm:block",
                     active ? "text-on-cta" : "text-muted-text"
                   )}
                 >
@@ -81,7 +89,8 @@ export function ScoreSelector({ id, label, value, onChange, tint = "white", disa
         </div>
 
         <p className="text-xs text-muted-strong">
-          {selectedLabel} <span className="hidden sm:inline">· Press keys 1 to 5 while focused</span>
+          <span className="font-semibold text-ink">{selectedLabel || "Pick a score"}</span>
+          <span className="hidden sm:inline"> · keys 1 to 5 work while focused</span>
         </p>
       </fieldset>
     </Tile>
