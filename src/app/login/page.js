@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { CrystalWordmark, FrostCorner } from "@/components/graphics";
+import { MotionTilesScope } from "@/components/motion-primitives";
 import { LoginForm } from "@/components/login-form";
 
 export const dynamic = "force-dynamic";
@@ -36,9 +37,12 @@ export default async function LoginPage() {
 
   return (
     <main className="min-h-dvh bg-frost p-4 sm:p-6 lg:p-8">
-      <div className="mx-auto grid min-h-[calc(100dvh-4rem)] max-w-6xl grid-cols-1 gap-4 lg:grid-cols-12">
+      <MotionTilesScope className="mx-auto grid min-h-[calc(100dvh-4rem)] max-w-6xl grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Left: clean Crystal People (Lite) brand tile */}
-        <section className="bento-tile relative flex flex-col justify-between overflow-hidden bg-tint-sky p-6 sm:p-8 lg:col-span-6 lg:p-10">
+        <section
+          data-motion-tile=""
+          className="bento-tile relative flex flex-col justify-between overflow-hidden border-brand-200 bg-tint-sky p-6 sm:p-8 lg:col-span-6 lg:p-10"
+        >
           <FrostCorner className="absolute right-0 top-0" />
 
           <div className="relative z-10 space-y-6">
@@ -73,7 +77,7 @@ export default async function LoginPage() {
             demoPasswordHint={process.env.DEMO_PASSWORD ?? ""}
           />
         </section>
-      </div>
+      </MotionTilesScope>
     </main>
   );
 }

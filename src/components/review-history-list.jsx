@@ -18,7 +18,7 @@ export function ReviewHistoryList({ reviews = [], currentPeriod }) {
   const recentStrip = [...reviews].slice(0, 6).reverse();
 
   return (
-    <Tile className="space-y-4">
+    <Tile motion className="space-y-4">
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="font-display text-base font-semibold text-ink">6-month history</h2>
         <span className="text-xs text-muted-text tabular-nums">{reviews.length} logged</span>

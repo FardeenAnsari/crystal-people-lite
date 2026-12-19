@@ -1,56 +1,267 @@
 @import "tailwindcss";
 
 :root {
-  --frost: #f0f4f5;
-  --tile: #ffffff;
-  --line: #dde5e8;
-  --ink: #14202a;
-  --muted: #5e6e78;
-  --muted-strong: #4a5a64;
-  --reefer-blue: #2f6f9f;
-  --reefer-blue-dark: #255a82;
-  --signal-orange: #e4572e;
-  --signal-orange-cta: #c9441e;
-  --signal-orange-hover: #b23b18;
+  /* ── OKLCH Formula Tonal Scales (bell-curve chroma, fixed hue) ── */
+  /* Neutral hue 230 (cool frost grays, peak C=0.012) */
+  --neutral-50: oklch(0.98 0.0050 230);
+  --neutral-100: oklch(0.95 0.0074 230);
+  --neutral-200: oklch(0.89 0.0093 230);
+  --neutral-300: oklch(0.81 0.0108 230);
+  --neutral-400: oklch(0.71 0.0117 230);
+  --neutral-500: oklch(0.61 0.0120 230);
+  --neutral-600: oklch(0.52 0.0117 230);
+  --neutral-700: oklch(0.44 0.0108 230);
+  --neutral-800: oklch(0.36 0.0093 230);
+  --neutral-900: oklch(0.28 0.0074 230);
+  --neutral-950: oklch(0.20 0.0050 230);
 
-  /* Soft container-paint tints */
-  --tint-sky: #e3eef5;
-  --tint-sage: #e4eee6;
-  --tint-sand: #f3ebdd;
-  --tint-clay: #f3e3de;
+  /* Brand: reefer blue, hue 240 (peak C=0.095) */
+  --brand-50: oklch(0.98 0.0100 240);
+  --brand-100: oklch(0.95 0.0395 240);
+  --brand-200: oklch(0.89 0.0627 240);
+  --brand-300: oklch(0.81 0.0802 240);
+  --brand-400: oklch(0.71 0.0912 240);
+  --brand-500: oklch(0.61 0.0950 240);
+  --brand-600: oklch(0.52 0.0912 240);
+  --brand-700: oklch(0.44 0.0802 240);
+  --brand-800: oklch(0.36 0.0627 240);
+  --brand-900: oklch(0.28 0.0395 240);
+  --brand-950: oklch(0.20 0.0100 240);
 
-  /* Status tokens (AA text variants included) */
-  --status-good: #2e8b57;
-  --status-good-text: #1e643d;
-  --status-pending: #c98a00;
-  --status-pending-text: #8c5f00;
-  --status-attention: #c2412d;
-  --status-attention-text: #a13322;
+  /* Accent: signal orange, hue 40 (peak C=0.190) */
+  --accent-50: oklch(0.98 0.0150 40);
+  --accent-100: oklch(0.95 0.0758 40);
+  --accent-200: oklch(0.89 0.1235 40);
+  --accent-300: oklch(0.81 0.1596 40);
+  --accent-400: oklch(0.71 0.1823 40);
+  --accent-500: oklch(0.61 0.1900 40);
+  --accent-600: oklch(0.52 0.1823 40);
+  --accent-700: oklch(0.44 0.1596 40);
+  --accent-800: oklch(0.36 0.1235 40);
+  --accent-900: oklch(0.28 0.0758 40);
+  --accent-950: oklch(0.20 0.0150 40);
 
-  /* Semantic mappings */
+  /* Semantic status scales (same lightness ramp, rotated hue) */
+  /* Good: hue 150 */
+  --good-50: oklch(0.98 0.0150 150);
+  --good-100: oklch(0.95 0.0532 150);
+  --good-200: oklch(0.89 0.0832 150);
+  --good-300: oklch(0.81 0.1059 150);
+  --good-400: oklch(0.71 0.1201 150);
+  --good-500: oklch(0.61 0.1250 150);
+  --good-600: oklch(0.52 0.1201 150);
+  --good-700: oklch(0.44 0.1059 150);
+  --good-800: oklch(0.36 0.0832 150);
+  --good-900: oklch(0.28 0.0532 150);
+  --good-950: oklch(0.20 0.0150 150);
+
+  /* Pending: hue 80 */
+  --pending-50: oklch(0.98 0.0150 80);
+  --pending-100: oklch(0.95 0.0550 80);
+  --pending-200: oklch(0.89 0.0863 80);
+  --pending-300: oklch(0.81 0.1100 80);
+  --pending-400: oklch(0.71 0.1249 80);
+  --pending-500: oklch(0.61 0.1300 80);
+  --pending-600: oklch(0.52 0.1249 80);
+  --pending-700: oklch(0.44 0.1100 80);
+  --pending-800: oklch(0.36 0.0863 80);
+  --pending-900: oklch(0.28 0.0550 80);
+  --pending-950: oklch(0.20 0.0150 80);
+
+  /* Attention: hue 25 */
+  --attention-50: oklch(0.98 0.0150 25);
+  --attention-100: oklch(0.95 0.0637 25);
+  --attention-200: oklch(0.89 0.1018 25);
+  --attention-300: oklch(0.81 0.1307 25);
+  --attention-400: oklch(0.71 0.1488 25);
+  --attention-500: oklch(0.61 0.1550 25);
+  --attention-600: oklch(0.52 0.1488 25);
+  --attention-700: oklch(0.44 0.1307 25);
+  --attention-800: oklch(0.36 0.1018 25);
+  --attention-900: oklch(0.28 0.0637 25);
+  --attention-950: oklch(0.20 0.0150 25);
+
+  /* Soft container-paint tints (L=0.96, C=0.02) */
+  --tint-sky: oklch(0.96 0.02 240);
+  --tint-sage: oklch(0.96 0.02 150);
+  --tint-sand: oklch(0.96 0.02 80);
+  --tint-clay: oklch(0.96 0.02 30);
+
+  /* Semantic aliases (60/30/10 system) */
+  --frost: var(--neutral-50);
+  --tile: oklch(1 0 0);
+  --line: var(--neutral-200);
+  --line-strong: var(--neutral-300);
+  --ink: var(--neutral-950);
+  --muted-surface: var(--neutral-100);
+  --muted: var(--neutral-600);
+  --muted-strong: var(--neutral-700);
+  --reefer-blue: var(--brand-600);
+  --reefer-blue-dark: var(--brand-700);
+  --signal-orange: oklch(0.66 0.19 40);
+  --signal-orange-cta: var(--accent-600);
+  --signal-orange-hover: var(--accent-700);
+
+  /* Status aliases (AA text uses step 700) */
+  --status-good: var(--good-500);
+  --status-good-text: var(--good-700);
+  --status-pending: var(--pending-500);
+  --status-pending-text: var(--pending-700);
+  --status-attention: var(--attention-500);
+  --status-attention-text: var(--attention-700);
+
+  /* Shadcn/Base UI semantic mappings */
   --background: var(--frost);
   --foreground: var(--ink);
   --card: var(--tile);
   --card-foreground: var(--ink);
   --primary: var(--reefer-blue);
-  --primary-foreground: #ffffff;
+  --primary-foreground: oklch(1 0 0);
   --secondary: var(--tint-sky);
   --secondary-foreground: var(--ink);
-  --accent: var(--reefer-blue);
-  --accent-foreground: #ffffff;
-  --muted-surface: #e8eef0;
+  --accent: var(--signal-orange-cta);
+  --accent-foreground: oklch(1 0 0);
   --muted-foreground: var(--muted);
   --border: var(--line);
-  --input: #cbd6db;
+  --input: var(--neutral-300);
   --ring: var(--reefer-blue);
-  --destructive: var(--status-attention);
-  --shadow-tile: 0 1px 2px rgba(20, 32, 42, 0.04);
+  --destructive: var(--attention-600);
+  --shadow-tile: 0 1px 2px oklch(0.2 0.005 230 / 0.05);
+  --shadow-tile-hover: 0 6px 16px oklch(0.2 0.005 230 / 0.07);
+  --shadow-popover: 0 10px 24px oklch(0.2 0.005 230 / 0.1);
+
+  /* ── Motion Tokens (Transitions.dev shared scale) ── */
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 280ms;
+  --duration-slow: 350ms;
+  --duration-very-slow: 500ms;
+  --dur-fast: var(--duration-quick);
+  --dur-base: var(--duration-fast);
+  --dur-slow: var(--duration-slow);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-linear: linear;
+  --ease-bounce: cubic-bezier(0.34, 1.35, 0.64, 1);
+
+  /* Recipe tokens */
+  --tabs-dur: var(--duration-fast);
+  --tabs-ease: var(--ease-smooth-out);
+  --acc-expand: var(--duration-fast);
+  --acc-collapse: var(--duration-fast);
+  --acc-chevron: var(--duration-fast);
+  --acc-ease: var(--ease-smooth-out);
+  --dropdown-open-dur: var(--duration-fast);
+  --dropdown-close-dur: var(--duration-quick);
+  --dropdown-pre-scale: 0.97;
+  --dropdown-ease: var(--ease-smooth-out);
+  --tt-in-dur: var(--duration-quick);
+  --tt-out-dur: 50ms;
+  --tt-delay: var(--duration-micro);
+  --tt-scale: 0.98;
+  --tt-ease: ease-out;
+  --toast-open: var(--duration-slow);
+  --toast-close: var(--duration-fast);
+  --toast-distance: 16px;
+  --toast-blur: 2px;
+  --toast-scale: 0.97;
+  --toast-ease: var(--ease-smooth-out);
+  --avatar-lift: -3px;
+  --avatar-scale: 1.04;
+  --avatar-dur: var(--duration-fast);
+  --shimmer-dur: 1900ms;
+  --stream-fade: var(--duration-slow);
+  --stream-blur: 3px;
+  --check-path-dur: var(--duration-very-slow);
+  --reveal-dur: var(--duration-slow);
+  --reveal-blur: 2px;
+  --pulse-dur: 1200ms;
+  --pulse-min: 0.55;
 }
 
 @theme inline {
+  /* Full 11-step scales */
+  --color-neutral-50: var(--neutral-50);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-300: var(--neutral-300);
+  --color-neutral-400: var(--neutral-400);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-700: var(--neutral-700);
+  --color-neutral-800: var(--neutral-800);
+  --color-neutral-900: var(--neutral-900);
+  --color-neutral-950: var(--neutral-950);
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
+  --color-accent-950: var(--accent-950);
+
+  --color-good-50: var(--good-50);
+  --color-good-100: var(--good-100);
+  --color-good-200: var(--good-200);
+  --color-good-300: var(--good-300);
+  --color-good-400: var(--good-400);
+  --color-good-500: var(--good-500);
+  --color-good-600: var(--good-600);
+  --color-good-700: var(--good-700);
+  --color-good-800: var(--good-800);
+  --color-good-900: var(--good-900);
+  --color-good-950: var(--good-950);
+
+  --color-pending-50: var(--pending-50);
+  --color-pending-100: var(--pending-100);
+  --color-pending-200: var(--pending-200);
+  --color-pending-300: var(--pending-300);
+  --color-pending-400: var(--pending-400);
+  --color-pending-500: var(--pending-500);
+  --color-pending-600: var(--pending-600);
+  --color-pending-700: var(--pending-700);
+  --color-pending-800: var(--pending-800);
+  --color-pending-900: var(--pending-900);
+  --color-pending-950: var(--pending-950);
+
+  --color-attention-50: var(--attention-50);
+  --color-attention-100: var(--attention-100);
+  --color-attention-200: var(--attention-200);
+  --color-attention-300: var(--attention-300);
+  --color-attention-400: var(--attention-400);
+  --color-attention-500: var(--attention-500);
+  --color-attention-600: var(--attention-600);
+  --color-attention-700: var(--attention-700);
+  --color-attention-800: var(--attention-800);
+  --color-attention-900: var(--attention-900);
+  --color-attention-950: var(--attention-950);
+
+  /* Semantic tokens */
   --color-frost: var(--frost);
   --color-tile: var(--tile);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
   --color-muted: var(--muted-surface);
   --color-muted-text: var(--muted);
@@ -88,7 +299,10 @@
   --color-destructive: var(--destructive);
 
   --shadow-tile: var(--shadow-tile);
+  --shadow-tile-hover: var(--shadow-tile-hover);
+  --shadow-popover: var(--shadow-popover);
 
+  /* Typography — three fonts only */
   --font-display: var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, sans-serif;
   --font-sans: var(--font-instrument), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-stencil: var(--font-saira-stencil), "Saira Stencil", ui-monospace, sans-serif;
@@ -112,6 +326,83 @@ body {
   outline-offset: 2px;
 }
 
+/* ── Keyframes (Transitions.dev recipes) ── */
+@keyframes t-shimmer-sweep {
+  from {
+    background-position: 100% center;
+  }
+  to {
+    background-position: 0% center;
+  }
+}
+
+@keyframes t-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: var(--pulse-min);
+  }
+}
+
+@keyframes t-stream-in {
+  from {
+    opacity: 0;
+    filter: blur(var(--stream-blur));
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes t-check-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes t-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes t-toast-enter {
+  from {
+    opacity: 0;
+    filter: blur(var(--toast-blur));
+    transform: translateY(var(--toast-distance)) scale(var(--toast-scale));
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes t-toast-exit {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    filter: blur(var(--toast-blur));
+    transform: translateY(var(--toast-distance)) scale(var(--toast-scale));
+  }
+}
+
 @layer components {
   .bento-tile {
     background-color: var(--tile);
@@ -121,26 +412,287 @@ body {
   }
 
   .bento-tile-interactive {
-    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    transition:
+      transform var(--duration-quick) var(--ease-smooth-out),
+      border-color var(--duration-quick) var(--ease-smooth-out),
+      box-shadow var(--duration-quick) var(--ease-smooth-out);
   }
 
   .bento-tile-interactive:hover {
     transform: translateY(-2px);
-    border-color: #c2d0d6;
-    box-shadow: 0 4px 12px rgba(20, 32, 42, 0.06);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-tile-hover);
+  }
+
+  .bento-tile-interactive:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  /* Active press feedback on buttons & interactive controls */
+  .t-press {
+    transition:
+      transform var(--duration-quick) var(--ease-smooth-out),
+      background-color var(--duration-quick) var(--ease-smooth-out),
+      border-color var(--duration-quick) var(--ease-smooth-out),
+      color var(--duration-quick) var(--ease-smooth-out),
+      opacity var(--duration-quick) var(--ease-smooth-out);
+  }
+
+  .t-press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Input / surface focus & border transition */
+  .t-field {
+    transition:
+      border-color var(--duration-quick) var(--ease-smooth-out),
+      background-color var(--duration-quick) var(--ease-smooth-out);
+  }
+
+  /* Sliding filter tabs indicator */
+  .t-tabs {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background-color: var(--tile);
+  }
+
+  .t-tabs-pill {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    height: calc(100% - 8px);
+    border-radius: 7px;
+    background-color: var(--ink);
+    pointer-events: none;
+    transition:
+      transform var(--tabs-dur) var(--tabs-ease),
+      width var(--tabs-dur) var(--tabs-ease);
+  }
+
+  .t-tab-item {
+    position: relative;
+    z-index: 1;
+    transition: color var(--tabs-dur) var(--tabs-ease);
+  }
+
+  /* Accordion with grid-template-rows (no JS height measurement) */
+  .t-acc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--acc-collapse) var(--acc-ease),
+      opacity var(--duration-quick) var(--acc-ease);
+  }
+
+  .t-acc-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+      grid-template-rows var(--acc-expand) var(--acc-ease),
+      opacity var(--acc-expand) var(--acc-ease);
+  }
+
+  .t-acc-inner {
+    overflow: hidden;
+  }
+
+  .t-acc-chevron {
+    transition: transform var(--acc-chevron) var(--acc-ease);
+  }
+
+  .t-acc-chevron[data-open="true"] {
+    transform: rotate(180deg);
+  }
+
+  /* Base UI menu dropdown — origin-aware scale from trigger */
+  .t-menu-popup {
+    transform-origin: var(--transform-origin, top right);
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background-color: var(--tile);
+    box-shadow: var(--shadow-popover);
+    transition:
+      transform var(--dropdown-open-dur) var(--dropdown-ease),
+      opacity var(--dropdown-open-dur) var(--dropdown-ease);
+  }
+
+  .t-menu-popup[data-starting-style],
+  .t-menu-popup[data-ending-style] {
+    opacity: 0;
+    transform: scale(var(--dropdown-pre-scale)) translateY(-4px);
+  }
+
+  .t-menu-popup[data-ending-style] {
+    transition:
+      transform var(--dropdown-close-dur) var(--dropdown-ease),
+      opacity var(--dropdown-close-dur) var(--dropdown-ease);
+  }
+
+  /* Base UI tooltip — origin-aware, 150ms in / 50ms out / 80ms intent delay */
+  .t-tooltip-popup {
+    transform-origin: var(--transform-origin, bottom center);
+    border-radius: 8px;
+    border: 1px solid var(--neutral-800);
+    background-color: var(--ink);
+    color: var(--neutral-50);
+    box-shadow: var(--shadow-popover);
+    transition:
+      transform var(--tt-in-dur) var(--tt-ease) var(--tt-delay),
+      opacity var(--tt-in-dur) var(--tt-ease) var(--tt-delay);
+  }
+
+  .t-tooltip-popup[data-starting-style] {
+    opacity: 0;
+    transform: scale(var(--tt-scale));
+  }
+
+  .t-tooltip-popup[data-ending-style] {
+    opacity: 0;
+    transform: scale(var(--tt-scale));
+    transition:
+      transform var(--tt-out-dur) var(--tt-ease) 0ms,
+      opacity var(--tt-out-dur) var(--tt-ease) 0ms;
+  }
+
+  /* Calm AI text shimmer (loading state) */
+  .t-shimmer {
+    display: inline-block;
+    background: linear-gradient(
+      90deg,
+      var(--neutral-600) 0%,
+      var(--neutral-600) 40%,
+      var(--neutral-950) 50%,
+      var(--neutral-600) 60%,
+      var(--neutral-600) 100%
+    );
+    background-size: 320% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: t-shimmer-sweep var(--shimmer-dur) var(--ease-linear) infinite;
+  }
+
+  /* Soft blur-in reveal for AI draft/brief text */
+  .t-stream-in {
+    animation: t-stream-in var(--stream-fade) var(--ease-smooth-out) both;
+  }
+
+  /* Skeleton pulse & content reveal */
+  .t-skeleton {
+    animation: t-skeleton-pulse var(--pulse-dur) var(--ease-in-out) infinite;
+  }
+
+  .t-reveal {
+    animation: t-stream-in var(--reveal-dur) var(--ease-in-out) both;
+  }
+
+  /* Progress bar smooth width fill */
+  .t-progress-fill {
+    transform-origin: left center;
+    transition: transform var(--duration-very-slow) var(--ease-smooth-out);
+  }
+
+  /* Submit success check path draw */
+  .t-check-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: t-check-draw var(--check-path-dur) var(--ease-smooth-out) forwards;
+  }
+
+  /* Subtle avatar hover lift */
+  .t-avatar-lift {
+    transition:
+      transform var(--avatar-dur) var(--ease-smooth-out),
+      border-color var(--duration-quick) var(--ease-smooth-out);
+  }
+
+  .t-avatar-lift:hover,
+  .group:hover .t-avatar-lift {
+    transform: translateY(var(--avatar-lift)) scale(var(--avatar-scale));
+    border-color: var(--line-strong);
+  }
+
+  /* Small spinning icon helper (loading buttons only) */
+  .t-spin {
+    animation: t-spin-slow 900ms var(--ease-linear) infinite;
+  }
+
+  /* Restyled Sonner toast — 350ms open / 250ms close, scale 0.97 */
+  .crystal-toast {
+    border-radius: 10px !important;
+    border: 1px solid var(--line) !important;
+    background-color: var(--tile) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-sans) !important;
+    box-shadow: var(--shadow-popover) !important;
+    transition:
+      transform var(--toast-open) var(--toast-ease),
+      opacity var(--toast-open) var(--toast-ease),
+      filter var(--toast-open) var(--toast-ease) !important;
+    animation: t-toast-enter var(--toast-open) var(--toast-ease) both;
+  }
+
+  .crystal-toast[data-removed="true"] {
+    transition:
+      transform var(--toast-close) var(--toast-ease),
+      opacity var(--toast-close) var(--toast-ease),
+      filter var(--toast-close) var(--toast-ease) !important;
+    animation: t-toast-exit var(--toast-close) var(--toast-ease) forwards;
   }
 }
 
+/* Central prefers-reduced-motion guard */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bento-tile-interactive,
+  .t-press,
+  .t-field,
+  .t-tabs-pill,
+  .t-tab-item,
+  .t-acc-panel,
+  .t-acc-chevron,
+  .t-menu-popup,
+  .t-tooltip-popup,
+  .t-progress-fill,
+  .t-avatar-lift {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .bento-tile-interactive:hover,
+  .bento-tile-interactive:active,
+  .t-press:active:not(:disabled),
+  .t-avatar-lift:hover,
+  .group:hover .t-avatar-lift {
+    transform: none !important;
+  }
+
+  .t-shimmer {
+    animation: none !important;
+    background: none !important;
+    color: var(--neutral-700) !important;
+  }
+
+  .t-stream-in,
+  .t-reveal,
+  .t-skeleton,
+  .t-spin,
+  .crystal-toast {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    filter: none !important;
   }
-  .bento-tile-interactive:hover {
-    transform: none !important;
+
+  .t-check-path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }

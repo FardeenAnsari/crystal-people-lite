@@ -43,8 +43,7 @@ export default function RootLayout({ children }) {
         <Toaster
           position="top-right"
           toastOptions={{
-            className:
-              "!rounded-[10px] !border !border-line !bg-tile !text-ink !font-sans !shadow-[0_4px_12px_rgba(20,32,42,0.08)]",
+            className: "crystal-toast",
           }}
         />
       </body>

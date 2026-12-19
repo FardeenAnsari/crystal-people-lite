@@ -1,37 +1,35 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Search,
-  ChevronRight,
-  ChevronDown,
-  RotateCcw,
-  LayoutGrid,
+  MagnifyingGlass,
+  CaretRight,
+  CaretDown,
+  ArrowCounterClockwise,
+  SquaresFour,
   List,
   ArrowRight,
   ArrowDownRight,
-  ArrowUpDown,
-} from "lucide-react";
+  ArrowsDownUp,
+} from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Menu, MenuTrigger, MenuContent, MenuItem } from "@/components/ui/menu";
 import { ContainerSide, ContainerDoors, StatusDot } from "@/components/graphics";
-import { Tile, StatTile, Tag, StencilEyebrow } from "@/components/yard-primitives";
+import { Tile, Tag, StencilEyebrow } from "@/components/yard-primitives";
+import { CountUpNumber } from "@/components/motion-primitives";
+import { SlidingTabs } from "@/components/sliding-tabs";
 import { Sparkline } from "@/components/sparkline";
+import { createScope, revealTiles } from "@/lib/motion";
 import { getContainerId, getContainerPaint } from "@/lib/container-id";
 import { cn, formatPeriod } from "@/lib/utils";
 
-const FILTERS = [
-  { id: "all", label: "All" },
-  { id: "pending", label: "Pending" },
-  { id: "reviewed", label: "Reviewed" },
-];
-
 const SORTS = [
   { id: "status", label: "Pending first" },
-  { id: "score_asc", label: "Score low → high" },
-  { id: "score_desc", label: "Score high → low" },
-  { id: "name", label: "Name A–Z" },
+  { id: "score_asc", label: "Score low to high" },
+  { id: "score_desc", label: "Score high to low" },
+  { id: "name", label: "Name A-Z" },
 ];
 
 export function TeamOverview({ data, managerFirstName = "Manager" }) {
@@ -39,17 +37,32 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
   const [statusFilter, setStatusFilter] = useState("all");
   const [sortBy, setSortBy] = useState("status");
   const [viewMode, setViewMode] = useState("grid");
-  const [sortOpen, setSortOpen] = useState(false);
+  const [barReady, setBarReady] = useState(false);
+  const rootRef = useRef(null);
 
   const monthLabel = formatPeriod(data.period);
   const progressPct =
     data.totalCount > 0 ? Math.round((data.reviewedCount / data.totalCount) * 100) : 0;
 
-  const teamAvg = useMemo(() => {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    const scope = createScope({ root }).add(() => {
+      revealTiles(root, "[data-motion-tile]");
+    });
+    const frame = requestAnimationFrame(() => {
+      setBarReady(true);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      scope.revert();
+    };
+  }, []);
+
+  const teamAvgNum = useMemo(() => {
     const scored = data.members.filter((m) => m.latestAverage !== null);
-    if (scored.length === 0) return "--";
-    const sum = scored.reduce((acc, m) => acc + m.latestAverage, 0);
-    return (sum / scored.length).toFixed(1);
+    if (scored.length === 0) return null;
+    return scored.reduce((acc, m) => acc + m.latestAverage, 0) / scored.length;
   }, [data.members]);
 
   const needsAttention = useMemo(() => {
@@ -62,6 +75,15 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
   const nextPending = useMemo(
     () => data.members.find((m) => !m.reviewedThisMonth) ?? null,
     [data.members]
+  );
+
+  const filterItems = useMemo(
+    () => [
+      { id: "all", label: "All", count: data.totalCount },
+      { id: "pending", label: "Pending", count: data.pendingCount },
+      { id: "reviewed", label: "Reviewed", count: data.reviewedCount },
+    ],
+    [data.totalCount, data.pendingCount, data.reviewedCount]
   );
 
   const filtered = useMemo(() => {
@@ -97,10 +119,10 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
   }
 
   return (
-    <div className="space-y-4">
+    <div ref={rootRef} className="space-y-4">
       {/* Bento Row 1: Welcome & Progress + Needs Attention */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <Tile tint="sky" className="flex flex-col justify-between gap-5 lg:col-span-8">
+        <Tile motion tint="sky" className="flex flex-col justify-between gap-5 lg:col-span-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1.5">
               <StencilEyebrow>{monthLabel} cycle</StencilEyebrow>
@@ -127,8 +149,8 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
               aria-label={`${data.reviewedCount} of ${data.totalCount} employees reviewed`}
             >
               <div
-                className="h-full rounded-[6px] bg-reefer-blue transition-[width] duration-300"
-                style={{ width: `${progressPct}%` }}
+                className="t-progress-fill h-full w-full rounded-[6px] bg-reefer-blue"
+                style={{ transform: `scaleX(${barReady ? progressPct / 100 : 0})` }}
               />
             </div>
             <div className="flex items-center justify-between text-xs text-muted-strong">
@@ -143,7 +165,7 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
         </Tile>
 
         {/* Needs attention tile */}
-        <Tile tint="clay" className="flex flex-col gap-3 lg:col-span-4">
+        <Tile motion tint="clay" className="flex flex-col gap-3 lg:col-span-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-display text-base font-semibold text-ink">Needs attention</h2>
             <Tag tone="clay">Score drop</Tag>
@@ -157,11 +179,11 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                 <li key={member.id}>
                   <Link
                     href={`/manager/review/${member.id}`}
-                    className="flex items-center justify-between gap-3 rounded-[10px] border border-[#e3c3ba] bg-tile px-3 py-2.5 transition-colors hover:bg-frost"
+                    className="t-field group flex items-center justify-between gap-3 rounded-[10px] border border-attention-200 bg-tile px-3 py-2.5 hover:bg-frost"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <div
-                        className="h-8 w-8 shrink-0 overflow-hidden rounded-[7px] border border-line"
+                        className="t-avatar-lift h-8 w-8 shrink-0 overflow-hidden rounded-[7px] border border-line"
                         style={{ backgroundColor: getContainerPaint(member.id).tint }}
                       >
                         {member.avatarUri ? (
@@ -177,7 +199,7 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                       </div>
                     </div>
                     <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-status-attention-text tabular-nums">
-                      <ArrowDownRight className="h-3.5 w-3.5" />
+                      <ArrowDownRight className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
                       {member.trendDelta.toFixed(1)}
                     </span>
                   </Link>
@@ -188,36 +210,63 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
         </Tile>
       </div>
 
-      {/* Bento Row 2: 3 Stat tiles */}
+      {/* Bento Row 2: 3 Stat tiles with count-up (white surface for 60/30/10 calm) */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatTile
-          label="Reviewed"
-          value={data.reviewedCount}
-          sub={`Of ${data.totalCount} team members`}
-          tint="sage"
-          valueClassName="text-status-good-text"
-        />
-        <StatTile
-          label="Pending"
-          value={data.pendingCount}
-          sub={data.pendingCount === 0 ? "All caught up" : "Waiting for check-in"}
-          tint="sand"
-          valueClassName={data.pendingCount > 0 ? "text-status-pending-text" : "text-ink"}
-        />
-        <StatTile
-          label="Team average"
-          value={teamAvg === "--" ? "--" : `${teamAvg}/5`}
-          sub="Across latest logged reviews"
-          tint="white"
-        />
+        <Tile motion tint="white" className="flex flex-col justify-between gap-2 p-5">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-strong">
+            <span className="h-2 w-2 rounded-full bg-status-good" aria-hidden="true" />
+            Reviewed
+          </span>
+          <div>
+            <p className="font-display text-3xl font-bold leading-none tracking-tight text-status-good-text tabular-nums">
+              <CountUpNumber value={data.reviewedCount} decimals={0} />
+            </p>
+            <p className="mt-1.5 text-xs text-muted-text">Of {data.totalCount} team members</p>
+          </div>
+        </Tile>
+
+        <Tile motion tint="white" className="flex flex-col justify-between gap-2 p-5">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-strong">
+            <span className="h-2 w-2 rounded-full bg-status-pending" aria-hidden="true" />
+            Pending
+          </span>
+          <div>
+            <p
+              className={cn(
+                "font-display text-3xl font-bold leading-none tracking-tight tabular-nums",
+                data.pendingCount > 0 ? "text-status-pending-text" : "text-ink"
+              )}
+            >
+              <CountUpNumber value={data.pendingCount} decimals={0} />
+            </p>
+            <p className="mt-1.5 text-xs text-muted-text">
+              {data.pendingCount === 0 ? "All caught up" : "Waiting for check-in"}
+            </p>
+          </div>
+        </Tile>
+
+        <Tile motion tint="white" className="flex flex-col justify-between gap-2 p-5">
+          <span className="text-xs font-medium text-muted-strong">Team average</span>
+          <div>
+            <p className="font-display text-3xl font-bold leading-none tracking-tight text-ink tabular-nums">
+              {teamAvgNum === null ? (
+                "--"
+              ) : (
+                <CountUpNumber value={teamAvgNum} decimals={1} suffix="/5" />
+              )}
+            </p>
+            <p className="mt-1.5 text-xs text-muted-text">Across latest logged reviews</p>
+          </div>
+        </Tile>
       </div>
 
       {/* Controls Toolbar */}
       <div className="flex flex-col gap-3 pt-2 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-1 flex-col gap-2.5 sm:flex-row sm:items-center">
           <div className="relative w-full sm:max-w-xs">
-            <Search
+            <MagnifyingGlass
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-text"
+              weight="regular"
               aria-hidden="true"
             />
             <Input
@@ -230,84 +279,39 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
             />
           </div>
 
-          <div
-            className="inline-flex items-center gap-1 rounded-[10px] border border-line bg-tile p-1"
-            role="tablist"
-            aria-label="Filter by status"
-          >
-            {FILTERS.map((filter) => {
-              const count =
-                filter.id === "all"
-                  ? data.totalCount
-                  : filter.id === "pending"
-                    ? data.pendingCount
-                    : data.reviewedCount;
-              const active = statusFilter === filter.id;
-              return (
-                <button
-                  key={filter.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setStatusFilter(filter.id)}
-                  className={cn(
-                    "min-h-[34px] cursor-pointer rounded-[7px] px-3 py-1 text-xs font-semibold transition-colors",
-                    active ? "bg-ink text-white" : "text-muted-strong hover:bg-frost hover:text-ink"
-                  )}
-                >
-                  {filter.label}{" "}
-                  <span className={cn("ml-1 tabular-nums", active ? "text-tint-sky" : "text-muted-text")}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          <SlidingTabs
+            ariaLabel="Filter by status"
+            value={statusFilter}
+            onChange={setStatusFilter}
+            items={filterItems}
+          />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="relative">
-            <button
-              type="button"
-              aria-haspopup="listbox"
-              aria-expanded={sortOpen}
-              onClick={() => setSortOpen((open) => !open)}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[9px] border border-line bg-tile px-3 text-xs font-semibold text-ink transition-colors hover:bg-frost"
+          <Menu>
+            <MenuTrigger
+              aria-label="Sort team members"
+              className="inline-flex h-10 items-center gap-2 rounded-[9px] border border-line bg-tile px-3 text-xs font-semibold text-ink hover:bg-frost hover:border-line-strong"
             >
-              <ArrowUpDown className="h-3.5 w-3.5 text-muted-text" aria-hidden="true" />
+              <ArrowsDownUp className="h-3.5 w-3.5 text-muted-text" weight="regular" aria-hidden="true" />
               <span>{SORTS.find((s) => s.id === sortBy)?.label ?? "Sort"}</span>
-              <ChevronDown className={cn("h-3.5 w-3.5 text-muted-text transition-transform", sortOpen && "rotate-180")} aria-hidden="true" />
-            </button>
-            {sortOpen ? (
-              <ul
-                role="listbox"
-                aria-label="Sort team members"
-                className="absolute right-0 top-11 z-30 min-w-[164px] rounded-[10px] border border-line bg-tile p-1 shadow-[0_8px_20px_rgba(20,32,42,0.1)]"
-              >
-                {SORTS.map((option) => (
-                  <li key={option.id}>
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={sortBy === option.id}
-                      onClick={() => {
-                        setSortBy(option.id);
-                        setSortOpen(false);
-                      }}
-                      className={cn(
-                        "flex w-full cursor-pointer items-center justify-between rounded-[7px] px-3 py-2 text-left text-xs font-medium transition-colors",
-                        sortBy === option.id
-                          ? "bg-tint-sky font-semibold text-[#1f5075]"
-                          : "text-ink hover:bg-frost"
-                      )}
-                    >
-                      {option.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
+              <CaretDown className="h-3.5 w-3.5 text-muted-text" weight="regular" aria-hidden="true" />
+            </MenuTrigger>
+            <MenuContent align="end" sideOffset={6} className="min-w-[172px]">
+              {SORTS.map((option) => (
+                <MenuItem
+                  key={option.id}
+                  onClick={() => setSortBy(option.id)}
+                  className={cn(
+                    sortBy === option.id &&
+                      "bg-tint-sky font-semibold text-brand-700 data-[highlighted]:bg-tint-sky"
+                  )}
+                >
+                  {option.label}
+                </MenuItem>
+              ))}
+            </MenuContent>
+          </Menu>
 
           <div
             className="inline-flex rounded-[9px] border border-line bg-tile p-0.5"
@@ -320,11 +324,11 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
               aria-pressed={viewMode === "grid"}
               aria-label="Grid view"
               className={cn(
-                "flex h-9 w-9 cursor-pointer items-center justify-center rounded-[7px]",
+                "t-press flex h-9 w-9 cursor-pointer items-center justify-center rounded-[7px]",
                 viewMode === "grid" ? "bg-ink text-white" : "text-muted-strong hover:bg-frost"
               )}
             >
-              <LayoutGrid className="h-4 w-4" />
+              <SquaresFour className="h-4 w-4" weight="regular" />
             </button>
             <button
               type="button"
@@ -332,21 +336,21 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
               aria-pressed={viewMode === "list"}
               aria-label="List view"
               className={cn(
-                "flex h-9 w-9 cursor-pointer items-center justify-center rounded-[7px]",
+                "t-press flex h-9 w-9 cursor-pointer items-center justify-center rounded-[7px]",
                 viewMode === "list" ? "bg-ink text-white" : "text-muted-strong hover:bg-frost"
               )}
             >
-              <List className="h-4 w-4" />
+              <List className="h-4 w-4" weight="regular" />
             </button>
           </div>
 
           {nextPending ? (
             <Link
               href={`/manager/review/${nextPending.id}`}
-              className="inline-flex h-10 items-center gap-1.5 rounded-[9px] bg-signal-orange-cta px-4 text-xs font-semibold text-white transition-colors hover:bg-signal-orange-hover"
+              className="t-press inline-flex h-10 items-center gap-1.5 rounded-[9px] bg-signal-orange-cta px-4 text-xs font-semibold text-white hover:bg-signal-orange-hover"
             >
               Next pending
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
             </Link>
           ) : null}
         </div>
@@ -369,7 +373,7 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
             Adjust your search or status filter to show more team members.
           </p>
           <Button variant="outline" size="sm" onClick={resetFilters}>
-            <RotateCcw className="h-3.5 w-3.5" />
+            <ArrowCounterClockwise className="h-3.5 w-3.5" weight="regular" />
             Clear filters
           </Button>
         </Tile>
@@ -390,21 +394,22 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                 : "Pending";
             const lineColor =
               statusState === "attention"
-                ? "#C2412D"
+                ? "#ae3d3a"
                 : member.latestAverage >= 4
-                  ? "#2E8B57"
-                  : "#2F6F9F";
+                  ? "#287c42"
+                  : "#306f98";
 
             return (
               <Link
                 key={member.id}
+                data-motion-tile=""
                 href={`/manager/review/${member.id}`}
                 className="bento-tile bento-tile-interactive group flex flex-col justify-between gap-4 p-5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
                     <div
-                      className="h-11 w-11 shrink-0 overflow-hidden rounded-[10px] border border-line"
+                      className="t-avatar-lift h-11 w-11 shrink-0 overflow-hidden rounded-[10px] border border-line"
                       style={{ backgroundColor: paint.tint }}
                     >
                       {member.avatarUri ? (
@@ -461,7 +466,11 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                       height={24}
                       label={`${member.name} trend`}
                     />
-                    <ChevronRight className="h-4 w-4 text-muted-text transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
+                    <CaretRight
+                      className="t-field h-4 w-4 text-muted-text group-hover:translate-x-0.5 group-hover:text-ink"
+                      weight="regular"
+                      aria-hidden="true"
+                    />
                   </div>
                 </div>
               </Link>
@@ -492,11 +501,11 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                       ? "attention"
                       : "pending";
                   return (
-                    <tr key={member.id} className="transition-colors hover:bg-frost/60">
+                    <tr key={member.id} className="t-field hover:bg-frost/60">
                       <td className="px-5 py-3">
-                        <Link href={`/manager/review/${member.id}`} className="flex items-center gap-2.5">
+                        <Link href={`/manager/review/${member.id}`} className="group flex items-center gap-2.5">
                           <div
-                            className="h-8 w-8 shrink-0 overflow-hidden rounded-[7px] border border-line"
+                            className="t-avatar-lift h-8 w-8 shrink-0 overflow-hidden rounded-[7px] border border-line"
                             style={{ backgroundColor: getContainerPaint(member.id).tint }}
                           >
                             {member.avatarUri ? (
@@ -505,7 +514,7 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                             ) : null}
                           </div>
                           <div>
-                            <p className="font-semibold text-ink hover:text-reefer-blue">{member.name}</p>
+                            <p className="font-semibold text-ink group-hover:text-reefer-blue">{member.name}</p>
                             <p className="text-xs text-muted-text">{member.title ?? member.email}</p>
                           </div>
                         </Link>
@@ -531,20 +540,21 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                       <td className="px-4 py-3 text-xs text-muted-strong tabular-nums whitespace-nowrap">
                         {member.latestScores
                           ? `${member.latestScores.output_quality} / ${member.latestScores.attendance} / ${member.latestScores.teamwork}`
-                          : "—"}
+                          : "--"}
                       </td>
                       <td className="px-4 py-3">
                         <Sparkline
                           points={member.sparkline}
-                          stroke={statusState === "attention" ? "#C2412D" : "#2F6F9F"}
+                          stroke={statusState === "attention" ? "#ae3d3a" : "#306f98"}
                           width={72}
                           height={22}
+                          animate={false}
                         />
                       </td>
                       <td className="px-5 py-3 text-right">
                         <Link
                           href={`/manager/review/${member.id}`}
-                          className="inline-flex h-8 items-center rounded-[7px] border border-line bg-tile px-3 text-xs font-semibold text-ink hover:bg-frost"
+                          className="t-press inline-flex h-8 items-center rounded-[7px] border border-line bg-tile px-3 text-xs font-semibold text-ink hover:bg-frost"
                         >
                           {member.reviewedThisMonth ? "View" : "Review"}
                         </Link>

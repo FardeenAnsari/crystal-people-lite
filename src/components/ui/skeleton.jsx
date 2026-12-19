@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 export function Skeleton({ className, ...props }) {
   return (
     <div
-      className={cn("animate-pulse rounded-[8px] bg-muted", className)}
+      className={cn("t-skeleton rounded-[8px] bg-muted", className)}
       aria-hidden="true"
       {...props}
     />
