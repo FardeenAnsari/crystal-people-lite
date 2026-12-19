@@ -25,17 +25,7 @@ const ROLE_CARDS = [
   },
 ];
 
-const DEMO_ACCOUNTS = [
-  { role: "manager", label: "Manager", email: "meera.iyer@crystal.demo" },
-  { role: "manager", label: "Manager", email: "rahul.khanna@crystal.demo" },
-  { role: "employee", label: "Employee · Rising", email: "diya.patel@crystal.demo" },
-  { role: "employee", label: "Employee · Recovery", email: "kabir.singh@crystal.demo" },
-  { role: "employee", label: "Employee · Declining", email: "reyansh.joshi@crystal.demo" },
-];
-
-const MANAGER_EMAILS = new Set(["meera.iyer@crystal.demo", "rahul.khanna@crystal.demo"]);
-
-export function LoginForm({ demoPasswordHint }) {
+export function LoginForm({ demoUsers = [], demoPasswordHint }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -44,11 +34,15 @@ export function LoginForm({ demoPasswordHint }) {
   const [submitting, setSubmitting] = useState(false);
 
   const normalized = email.trim().toLowerCase();
-  const activeRole = !normalized
-    ? null
-    : MANAGER_EMAILS.has(normalized)
-      ? "manager"
-      : "employee";
+  const matchedUser = demoUsers.find((u) => u.email.toLowerCase() === normalized);
+  const activeRole = matchedUser?.role ?? null;
+
+  const fallbackUsers = [
+    { id: "m1", name: "Meera Iyer", role: "manager", email: "meera.iyer@crystal.demo" },
+    { id: "m2", name: "Rahul Khanna", role: "manager", email: "rahul.khanna@crystal.demo" },
+    { id: "e1", name: "Diya Patel", role: "employee", email: "diya.patel@crystal.demo" },
+  ];
+  const directory = demoUsers.length > 0 ? demoUsers : fallbackUsers;
 
   function selectRole(card) {
     setEmail(card.defaultEmail);
@@ -220,12 +214,16 @@ export function LoginForm({ demoPasswordHint }) {
         </form>
       </Tile>
 
-      {/* Demo credentials tile */}
+      {/* Scrollable Demo credentials tile (all seeded accounts) */}
       <Tile className="space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-xs font-semibold text-ink">Demo credentials</p>
-            <p className="text-[11px] text-muted-text">All 2 managers & 20 employees share one password</p>
+            <p className="text-xs font-semibold text-ink">
+              Demo credentials ({directory.length})
+            </p>
+            <p className="text-[11px] text-muted-text">
+              Scroll to pick any account · shared password shown
+            </p>
           </div>
           {demoPasswordHint ? (
             <Tag tone="neutral" className="font-mono text-xs text-ink">
@@ -234,11 +232,14 @@ export function LoginForm({ demoPasswordHint }) {
           ) : null}
         </div>
 
-        <ul className="divide-y divide-line rounded-[9px] border border-line bg-frost/55">
-          {DEMO_ACCOUNTS.map((acct) => {
-            const active = normalized === acct.email;
+        <ul
+          className="h-[212px] divide-y divide-line overflow-y-auto overscroll-contain rounded-[9px] border border-line bg-frost/55"
+          aria-label="Seeded demo accounts"
+        >
+          {directory.map((acct) => {
+            const active = normalized === acct.email.toLowerCase();
             return (
-              <li key={acct.email}>
+              <li key={acct.id ?? acct.email}>
                 <button
                   type="button"
                   onClick={() => pickAccount(acct)}
@@ -247,8 +248,13 @@ export function LoginForm({ demoPasswordHint }) {
                     active ? "bg-tint-sky text-ink" : "hover:bg-tile"
                   )}
                 >
-                  <span className="font-mono font-medium text-ink">{acct.email}</span>
-                  <span className="shrink-0 text-[11px] text-muted-strong">{acct.label}</span>
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-ink">{acct.name}</p>
+                    <p className="truncate font-mono text-[11px] text-muted-text">{acct.email}</p>
+                  </div>
+                  <Tag tone={acct.role === "manager" ? "sky" : "neutral"} className="capitalize">
+                    {acct.role}
+                  </Tag>
                 </button>
               </li>
             );

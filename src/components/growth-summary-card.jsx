@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RefreshCw, AlertCircle, CheckCircle2, ArrowRight } from "lucide-react";
+import { AlertCircle, CheckCircle2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tile, Tag } from "@/components/yard-primitives";
 import { cn } from "@/lib/utils";
@@ -57,10 +57,10 @@ export function GrowthSummaryCard({ reviewCount, className }) {
     };
   }, [reviewCount]);
 
-  async function refreshGrowth() {
+  async function retryOnError() {
     setState((prev) => ({ ...prev, loading: true, error: "" }));
     try {
-      const response = await fetch("/api/ai/growth?refresh=1");
+      const response = await fetch("/api/ai/growth");
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
         setState((prev) => ({
@@ -91,30 +91,16 @@ export function GrowthSummaryCard({ reviewCount, className }) {
 
   return (
     <Tile tint="sand" className={cn("flex flex-col gap-4", className)}>
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-display text-lg font-semibold tracking-tight text-ink">
-              Growth summary
-            </h2>
-            <Tag tone="sky">AI suggestion</Tag>
-          </div>
-          <p className="mt-0.5 text-sm text-muted-strong">
-            Grounded only in your logged check-ins.
-          </p>
+      <div>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="font-display text-lg font-semibold tracking-tight text-ink">
+            Growth summary
+          </h2>
+          <Tag tone="sky">AI suggestion</Tag>
         </div>
-
-        <Button
-          variant="outline"
-          size="icon"
-          className="h-9 w-9 shrink-0 bg-tile"
-          onClick={refreshGrowth}
-          disabled={state.loading}
-          aria-label="Refresh growth summary"
-          title="Refresh growth summary"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${state.loading ? "animate-spin" : ""}`} />
-        </Button>
+        <p className="mt-0.5 text-sm text-muted-strong">
+          Updates automatically when a new review is saved.
+        </p>
       </div>
 
       {state.loading ? (
@@ -132,7 +118,7 @@ export function GrowthSummaryCard({ reviewCount, className }) {
             <AlertCircle className="h-4 w-4 shrink-0 text-status-attention" aria-hidden="true" />
             {state.error}
           </span>
-          <Button variant="outline" size="sm" onClick={refreshGrowth}>
+          <Button variant="outline" size="sm" onClick={retryOnError}>
             Try again
           </Button>
         </div>

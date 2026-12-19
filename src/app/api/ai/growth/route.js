@@ -9,7 +9,7 @@ import {
   runGrowthSummary,
 } from "@/lib/gemini";
 
-export async function GET(request) {
+export async function GET() {
   const { session, status } = await requireRole("employee");
   if (status === 401) {
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });
@@ -17,10 +17,6 @@ export async function GET(request) {
   if (status === 403) {
     return NextResponse.json({ error: "Employee access required." }, { status: 403 });
   }
-
-  const { searchParams } = new URL(request.url);
-  const forceRefresh =
-    searchParams.get("refresh") === "1" || searchParams.get("refresh") === "true";
 
   let data;
   try {
@@ -47,25 +43,24 @@ export async function GET(request) {
   const inputHash = computeInputHash(data.reviews);
   const supabase = getSupabaseAdmin();
 
-  if (!forceRefresh) {
-    const { data: cached } = await supabase
-      .from("ai_summaries")
-      .select("input_hash, content, created_at")
-      .eq("employee_id", session.id)
-      .eq("kind", "growth")
-      .maybeSingle();
+  // Always serve the cached summary while reviews are unchanged; no manual force-refresh endpoint.
+  const { data: cached } = await supabase
+    .from("ai_summaries")
+    .select("input_hash, content, created_at")
+    .eq("employee_id", session.id)
+    .eq("kind", "growth")
+    .maybeSingle();
 
-    if (cached && cached.input_hash === inputHash && cached.content?.summary) {
-      return NextResponse.json({
-        empty: false,
-        stats,
-        summary: cached.content.summary,
-        strengths: cached.content.strengths ?? [],
-        nextMonthActions: cached.content.nextMonthActions ?? [],
-        cached: true,
-        generatedAt: cached.created_at,
-      });
-    }
+  if (cached && cached.input_hash === inputHash && cached.content?.summary) {
+    return NextResponse.json({
+      empty: false,
+      stats,
+      summary: cached.content.summary,
+      strengths: cached.content.strengths ?? [],
+      nextMonthActions: cached.content.nextMonthActions ?? [],
+      cached: true,
+      generatedAt: cached.created_at,
+    });
   }
 
   try {
