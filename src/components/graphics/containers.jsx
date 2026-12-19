@@ -1,76 +1,67 @@
 import { cn } from "@/lib/utils";
 import { getPaintByName } from "@/lib/container-id";
 
-export function ContainerSide({
-  paint = "blue",
-  unitId = "CRYU 004217 3",
-  className,
-  width = "100%",
-  height,
-}) {
-  const p = typeof paint === "string" ? getPaintByName(paint) : paint;
-
+// Side view of a white 40ft reefer, drawn after the real Crystal fleet: white corrugated
+// body, ink reefer unit with a lime status display, blue door-end wedge with a snowflake.
+export function ContainerSide({ unitId = "CRYSTAL", accent = "#1c65c8", className, width = "100%", height }) {
+  const ribs = Array.from({ length: 30 }, (_, i) => 74 + i * 8).filter((x) => x < 284);
   return (
     <svg
       width={width}
       height={height}
-      viewBox="0 0 320 96"
+      viewBox="0 0 320 112"
       className={cn("block h-auto", className)}
       role="img"
       aria-label={`Refrigerated container ${unitId}`}
     >
-      <rect x="6" y="10" width="308" height="76" rx="4" fill={p.fill} />
-      <rect x="6" y="10" width="308" height="8" rx="2" fill={p.rail} />
-      <rect x="6" y="78" width="308" height="8" rx="2" fill={p.rail} />
+      <ellipse cx="160" cy="106" rx="150" ry="4" fill="#000" opacity="0.18" />
 
-      {/* Corrugated ribs */}
-      {Array.from({ length: 16 }).map((_, idx) => {
-        const x = 68 + idx * 15;
-        if (x > 300) return null;
-        return <rect key={idx} x={x} y="18" width="6" height="60" rx="1" fill={p.rib} opacity="0.7" />;
-      })}
+      {/* Body */}
+      <rect x="6" y="8" width="308" height="92" rx="3" fill="#f5f8f9" stroke="#c4cdd1" strokeWidth="1.2" />
+      <rect x="6" y="8" width="308" height="6" fill="#e1e7ea" />
+      <rect x="6" y="94" width="308" height="6" fill="#e1e7ea" />
+      {ribs.map((x) => (
+        <rect key={x} x={x} y="14" width="3" height="80" fill="#e6ecee" />
+      ))}
 
-      {/* Stencil ID */}
-      <text
-        x="84"
-        y="46"
-        fill={p.text}
-        fontSize="12"
-        fontWeight="600"
-        letterSpacing="1"
-        opacity="0.95"
-        style={{ fontFamily: "var(--font-stencil), monospace" }}
-      >
-        {unitId}
-      </text>
-      <text
-        x="84"
-        y="62"
-        fill={p.text}
-        fontSize="8.5"
-        fontWeight="600"
-        letterSpacing="1.2"
-        opacity="0.78"
-        style={{ fontFamily: "var(--font-sans), sans-serif" }}
-      >
-        COLD CHAIN · 45R1
-      </text>
+      {/* Door end: wedge, snowflake, locking bars */}
+      <path d="M314 14 V94 H262 Z" fill={accent} />
+      <g stroke="#fff" strokeWidth="1.6" strokeLinecap="round" transform="translate(299 78)">
+        <path d="M0 -7 V7 M-6 -3.5 L6 3.5 M-6 3.5 L6 -3.5" />
+      </g>
+      {[290, 302].map((x) => (
+        <g key={x}>
+          <rect x={x} y="14" width="2.4" height="80" fill="#aeb9be" />
+          <rect x={x - 2} y="50" width="6.4" height="9" rx="1.2" fill="#8c989e" />
+        </g>
+      ))}
 
       {/* Reefer unit */}
-      <rect x="6" y="10" width="52" height="76" rx="3" fill="#1F303D" />
-      <circle cx="32" cy="40" r="15" fill="#14202A" stroke="#7A93A5" strokeWidth="1.5" />
-      <circle cx="32" cy="40" r="8" fill="none" stroke="#5E788A" strokeWidth="1" />
-      <path d="M32 25v30M17 40h30" stroke="#5E788A" strokeWidth="1" />
-      <rect x="17" y="64" width="30" height="8" rx="2" fill="#c5ee37" />
+      <rect x="6" y="8" width="60" height="92" rx="3" fill="#16233a" />
+      <circle cx="36" cy="40" r="17" fill="#0d1928" stroke="#3a4a63" strokeWidth="1.5" />
+      <g fill="#5b6f8e">
+        {[0, 90, 180, 270].map((deg) => (
+          <path key={deg} d="M36 40 C40 30 46 28 48 33 C44 36 40 38 36 40 Z" transform={`rotate(${deg} 36 40)`} />
+        ))}
+      </g>
+      <circle cx="36" cy="40" r="3" fill="#8597b3" />
+      <rect x="16" y="66" width="40" height="14" rx="2" fill="#0d1928" stroke="#3a4a63" />
+      <text x="36" y="76.5" textAnchor="middle" fill="#c5ee37" fontSize="9" style={{ fontFamily: "var(--font-stencil), monospace" }}>
+        -18°C
+      </text>
+      <circle cx="58" cy="89" r="2.4" fill="#c5ee37" />
+
+      {/* Brand + ID */}
+      <text x="84" y="50" fill="#0d1928" fontSize="17" fontWeight="800" letterSpacing="1.5" style={{ fontFamily: "var(--font-display), sans-serif" }}>
+        CRYSTAL
+      </text>
+      <text x="85" y="64" fill="#5d6b73" fontSize="7.5" letterSpacing="1.4" style={{ fontFamily: "var(--font-stencil), monospace" }}>
+        COLD CHAIN · {unitId}
+      </text>
 
       {/* Corner castings */}
-      {[
-        [2, 6],
-        [308, 6],
-        [2, 80],
-        [308, 80],
-      ].map(([cx, cy], idx) => (
-        <rect key={idx} x={cx} y={cy} width="10" height="9" rx="1.5" fill="#14202A" opacity="0.85" />
+      {[[3, 5], [307, 5], [3, 93], [307, 93]].map(([x, y]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width="10" height="10" rx="1.5" fill="#0d1928" />
       ))}
     </svg>
   );
@@ -145,13 +136,13 @@ export function ContainerStack({ className }) {
       <rect x="0" y="274" width="380" height="3" rx="1.5" fill="#9FB0B8" opacity="0.6" />
 
       <g transform="translate(8, 178)">
-        <ContainerSide paint="blue" unitId="CRYU 001842 6" width={320} height={96} />
+        <ContainerSide unitId="CRY-1842" width={320} height={112} />
       </g>
       <g transform="translate(52, 92)">
-        <ContainerSide paint="sage" unitId="CRYU 004217 3" width={320} height={96} />
+        <ContainerSide unitId="CRY-4217" accent="#008665" width={320} height={112} />
       </g>
       <g transform="translate(28, 6)">
-        <ContainerSide paint="clay" unitId="CRYU 009104 8" width={320} height={96} />
+        <ContainerSide unitId="CRY-9104" accent="#d55c13" width={320} height={112} />
       </g>
     </svg>
   );

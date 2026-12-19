@@ -5,7 +5,7 @@ import { CaretDown } from "@phosphor-icons/react";
 import { ContainerDoors } from "@/components/graphics/containers";
 import { Tile, Tag, TileHeader, ScoreCells } from "@/components/yard-primitives";
 import { YardAvatar } from "@/components/yard-avatar";
-import { createScope, drawPath } from "@/lib/motion";
+import { createScope, drawPath, popStops } from "@/lib/motion";
 import { SCORE_LABELS, cn, formatPeriod } from "@/lib/utils";
 
 const SENTIMENT_TONES = {
@@ -27,6 +27,7 @@ export function ReviewTimeline({ reviews = [], className }) {
         useScroll: true,
         scrollTarget: listRef.current,
       });
+      popStops(listRef.current);
     });
     return () => scope.revert();
   }, [reviews.length]);
@@ -51,11 +52,11 @@ export function ReviewTimeline({ reviews = [], className }) {
         meta={`${reviews.length} ${reviews.length === 1 ? "stop" : "stops"}`}
       />
 
-      <div ref={listRef} className="relative pl-6">
+      <div ref={listRef} className="relative pl-12">
         {reviews.length > 1 ? (
           <svg
             aria-hidden="true"
-            className="pointer-events-none absolute left-[7px] top-4 h-[calc(100%-2rem)] w-[2px] overflow-visible"
+            className="pointer-events-none absolute left-[15px] top-6 h-[calc(100%-3rem)] w-[2px] overflow-visible"
             preserveAspectRatio="none"
             viewBox="0 0 2 100"
           >
@@ -66,7 +67,6 @@ export function ReviewTimeline({ reviews = [], className }) {
               y2="100"
               stroke="var(--line)"
               strokeWidth="2"
-              strokeDasharray="3 3"
             />
             <line
               ref={lineRef}
@@ -92,11 +92,20 @@ export function ReviewTimeline({ reviews = [], className }) {
               <li key={review.id} className="relative">
                 <span
                   aria-hidden="true"
+                  data-stop=""
                   className={cn(
-                    "absolute -left-[23px] top-[17px] h-3 w-3 rounded-[3px] border-2",
-                    index === 0 ? "border-cta-edge bg-cta" : "border-tile bg-reefer-blue"
+                    "absolute -left-12 top-2.5 flex h-8 w-8 items-center justify-center rounded-[9px] border-2 font-stencil text-[10px] uppercase tracking-[0.04em]",
+                    index === 0
+                      ? "t-stop-pulse border-cta-edge bg-cta text-on-cta"
+                      : review.average >= 4
+                        ? "border-tile bg-tint-sage text-status-good-text ring-1 ring-good-200"
+                        : review.average >= 3
+                          ? "border-tile bg-tint-sky text-brand-700 ring-1 ring-brand-200"
+                          : "border-tile bg-tint-clay text-status-attention-text ring-1 ring-attention-200"
                   )}
-                />
+                >
+                  {formatPeriod(review.period, { short: true, omitYear: true })}
+                </span>
 
                 <div
                   className={cn(

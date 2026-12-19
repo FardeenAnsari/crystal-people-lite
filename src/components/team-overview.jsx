@@ -25,6 +25,13 @@ import { createScope, revealTiles } from "@/lib/motion";
 import { getContainerId, getContainerPaint } from "@/lib/container-id";
 import { cn, formatPeriod } from "@/lib/utils";
 
+// Team card trend line: red when the latest score dropped, green when it rose, blue when flat.
+function trendColor(delta) {
+  if (delta < 0) return "#c13c3b";
+  if (delta > 0) return "#298646";
+  return "#1c65c8";
+}
+
 const SORTS = [
   { id: "status", label: "Pending first" },
   { id: "score_asc", label: "Score low to high" },
@@ -130,8 +137,8 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                 Good morning, {managerFirstName}
               </h1>
             </div>
-            <div className="hidden w-48 shrink-0 sm:block">
-              <ContainerSide paint="blue" unitId="CRYU 004217 3" />
+            <div className="hidden w-64 shrink-0 sm:block">
+              <ContainerSide unitId={`${data.totalCount} PEOPLE`} />
             </div>
           </div>
 
@@ -384,12 +391,7 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
               : statusState === "attention"
                 ? "Attention"
                 : "Pending";
-            const lineColor =
-              statusState === "attention"
-                ? "#af3c3a"
-                : member.latestAverage >= 4
-                  ? "#087d47"
-                  : "#466f86";
+            const lineColor = trendColor(member.trendDelta);
 
             return (
               <Link
@@ -552,7 +554,7 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                       <td className="px-4 py-3">
                         <Sparkline
                           points={member.sparkline}
-                          stroke={statusState === "attention" ? "#af3c3a" : "#466f86"}
+                          stroke={trendColor(member.trendDelta)}
                           width={72}
                           height={22}
                           animate={false}

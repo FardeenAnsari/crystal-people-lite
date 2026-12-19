@@ -14,9 +14,9 @@ export const SCORE_LABELS = {
 };
 
 export const DIMENSIONS = [
-  { key: "output_quality", label: "Output quality", shortLabel: "Output", color: "#466f86" },
-  { key: "attendance", label: "Attendance", shortLabel: "Attendance", color: "#0d1928" },
-  { key: "teamwork", label: "Teamwork", shortLabel: "Teamwork", color: "#af5331" },
+  { key: "output_quality", label: "Output quality", shortLabel: "Output", color: "#1c65c8" },
+  { key: "attendance", label: "Attendance", shortLabel: "Attendance", color: "#008665" },
+  { key: "teamwork", label: "Teamwork", shortLabel: "Teamwork", color: "#d55c13" },
 ];
 
 export function getCurrentPeriod() {
