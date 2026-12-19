@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw } from "lucide-react";
+import { ArrowCounterClockwise } from "@phosphor-icons/react";
 import { CrystalWordmark } from "@/components/graphics";
 import { Tile } from "@/components/yard-primitives";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ export default function GlobalError({ reset }) {
         </p>
         <div className="pt-2">
           <Button onClick={() => reset()}>
-            <RotateCcw className="h-4 w-4" />
+            <ArrowCounterClockwise className="h-4 w-4" weight="regular" />
             Retry
           </Button>
         </div>

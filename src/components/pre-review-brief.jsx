@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RefreshCw, AlertCircle } from "lucide-react";
+import { ArrowsClockwise, WarningCircle } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Tile, Tag } from "@/components/yard-primitives";
 
@@ -103,7 +103,7 @@ export function PreReviewBrief({ employeeId, reviewCount }) {
   if (reviewCount === 0) return null;
 
   return (
-    <Tile tint="sky" className="space-y-3.5">
+    <Tile motion tint="sky" className="space-y-3.5">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-display text-base font-semibold text-ink">Pre-review brief</h2>
@@ -117,7 +117,10 @@ export function PreReviewBrief({ employeeId, reviewCount }) {
           disabled={state.loading}
           aria-label="Refresh pre-review brief"
         >
-          <RefreshCw className={`h-3.5 w-3.5 ${state.loading ? "animate-spin" : ""}`} />
+          <ArrowsClockwise
+            className={state.loading ? "t-spin h-3.5 w-3.5" : "h-3.5 w-3.5"}
+            weight="regular"
+          />
         </Button>
       </div>
 
@@ -131,14 +134,15 @@ export function PreReviewBrief({ employeeId, reviewCount }) {
 
       {state.loading ? (
         <div className="space-y-2" role="status" aria-label="Loading brief">
-          <div className="h-3.5 w-full animate-pulse rounded-[5px] bg-tile/80" />
-          <div className="h-3.5 w-11/12 animate-pulse rounded-[5px] bg-tile/80" />
-          <div className="h-3.5 w-4/5 animate-pulse rounded-[5px] bg-tile/80" />
+          <p className="t-shimmer text-xs font-medium">Summarizing review history...</p>
+          <div className="t-skeleton h-3.5 w-full rounded-[5px] bg-tile/80" />
+          <div className="t-skeleton h-3.5 w-11/12 rounded-[5px] bg-tile/80" />
+          <div className="t-skeleton h-3.5 w-4/5 rounded-[5px] bg-tile/80" />
         </div>
       ) : state.error ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[#e3c3ba] bg-tile px-3 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-attention-200 bg-tile px-3 py-2.5 text-xs">
           <span className="inline-flex items-center gap-1.5 text-ink">
-            <AlertCircle className="h-3.5 w-3.5 shrink-0 text-status-attention" aria-hidden="true" />
+            <WarningCircle className="h-3.5 w-3.5 shrink-0 text-status-attention" weight="regular" aria-hidden="true" />
             {state.error}
           </span>
           <Button variant="outline" size="sm" onClick={refreshBrief}>
@@ -146,7 +150,7 @@ export function PreReviewBrief({ employeeId, reviewCount }) {
           </Button>
         </div>
       ) : (
-        <ul className="space-y-2">
+        <ul className="t-stream-in space-y-2">
           {state.lines.map((line, index) => (
             <li key={`${line.label}-${index}`} className="text-sm leading-relaxed text-ink">
               <span className="font-semibold">{line.label}: </span>
@@ -156,7 +160,7 @@ export function PreReviewBrief({ employeeId, reviewCount }) {
         </ul>
       )}
 
-      <p className="border-t border-[#c8dbe8] pt-2.5 text-[11px] text-muted-strong">
+      <p className="border-t border-brand-200 pt-2.5 text-[11px] text-muted-strong">
         Numbers computed in code · {state.cached ? "Cached until reviews change." : "Generated from review history."}
       </p>
     </Tile>

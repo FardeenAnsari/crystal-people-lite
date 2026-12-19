@@ -41,7 +41,7 @@ export function YardAvatar({
     <div className={cn("inline-flex shrink-0 flex-col items-center gap-1", className)}>
       <div
         className={cn(
-          "flex shrink-0 items-center justify-center overflow-hidden border border-line",
+          "t-avatar-lift flex shrink-0 items-center justify-center overflow-hidden border border-line",
           cfg.box,
           cfg.rounded
         )}

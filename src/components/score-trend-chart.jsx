@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   ResponsiveContainer,
   LineChart,
@@ -15,17 +15,29 @@ import { ContainerDoors } from "@/components/graphics/containers";
 import { Tile } from "@/components/yard-primitives";
 import { cn, formatPeriod } from "@/lib/utils";
 
+function subscribeReducedMotion(cb) {
+  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+function getReducedMotionSnapshot() {
+  if (typeof window === "undefined" || !window.matchMedia) return true;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 const SERIES = [
-  { key: "output_quality", label: "Output quality", shortLabel: "Output", color: "#2F6F9F", dash: undefined },
-  { key: "attendance", label: "Attendance", shortLabel: "Attendance", color: "#2E8B57", dash: "6 4" },
-  { key: "teamwork", label: "Teamwork", shortLabel: "Teamwork", color: "#C2412D", dash: "2 4" },
+  { key: "output_quality", label: "Output quality", shortLabel: "Output", color: "#306f98", dash: undefined },
+  { key: "attendance", label: "Attendance", shortLabel: "Attendance", color: "#287c42", dash: "6 4" },
+  { key: "teamwork", label: "Teamwork", shortLabel: "Teamwork", color: "#ae3d3a", dash: "2 4" },
 ];
 
 function BentoTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
 
   return (
-    <div className="rounded-[10px] border border-line bg-tile px-3 py-2.5 text-xs shadow-[0_4px_12px_rgba(20,32,42,0.08)]">
+    <div className="rounded-[10px] border border-line bg-tile px-3 py-2.5 text-xs shadow-popover">
       <p className="font-display text-sm font-semibold text-ink">{label}</p>
       <ul className="mt-1.5 space-y-1">
         {payload.map((entry) => (
@@ -48,6 +60,12 @@ function BentoTooltip({ active, payload, label }) {
 
 export function ScoreTrendChart({ reviews = [], className }) {
   const [hidden, setHidden] = useState({});
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => true
+  );
+  const animateLines = !reducedMotion;
 
   const chartData = [...reviews].reverse().map((review) => ({
     period: formatPeriod(review.period, { short: true, omitYear: reviews.length <= 12 }),
@@ -61,14 +79,14 @@ export function ScoreTrendChart({ reviews = [], className }) {
   }
 
   return (
-    <Tile className={cn("flex flex-col gap-4", className)}>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <Tile motion className={cn("flex flex-col gap-4", className)}>
+      <div className="flex flex-col gap-3">
         <div>
           <h2 className="font-display text-lg font-semibold tracking-tight text-ink">
             Performance trend
           </h2>
           <p className="text-sm text-muted-text">
-            Output quality, attendance, and teamwork over time (1–5 scale).
+            Output quality, attendance, and teamwork over time (1 to 5 scale).
           </p>
         </div>
 
@@ -83,9 +101,9 @@ export function ScoreTrendChart({ reviews = [], className }) {
                   aria-pressed={!isHidden}
                   onClick={() => toggleSeries(dim.key)}
                   className={cn(
-                    "inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-xs font-medium transition-opacity",
+                    "t-press inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-xs font-medium",
                     isHidden
-                      ? "border-line bg-frost text-muted-text opacity-55"
+                      ? "border-line bg-frost text-muted-text opacity-60"
                       : "border-line bg-tile text-ink hover:bg-frost"
                   )}
                 >
@@ -126,23 +144,23 @@ export function ScoreTrendChart({ reviews = [], className }) {
           >
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 14, right: 16, left: -18, bottom: 4 }}>
-                <CartesianGrid stroke="#DDE5E8" strokeDasharray="3 4" vertical={false} />
+                <CartesianGrid stroke="#d5dce0" strokeDasharray="3 4" vertical={false} />
                 <XAxis
                   dataKey="period"
                   padding={{ left: 10, right: 10 }}
-                  tick={{ fill: "#5E6E78", fontSize: 12 }}
-                  axisLine={{ stroke: "#DDE5E8" }}
+                  tick={{ fill: "#626a6e", fontSize: 12 }}
+                  axisLine={{ stroke: "#d5dce0" }}
                   tickLine={false}
                   dy={6}
                 />
                 <YAxis
                   domain={[1, 5]}
                   ticks={[1, 2, 3, 4, 5]}
-                  tick={{ fill: "#5E6E78", fontSize: 12 }}
+                  tick={{ fill: "#626a6e", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
-                <ReferenceLine y={3} stroke="#CBD6DB" strokeDasharray="4 4" />
+                <ReferenceLine y={3} stroke="#bac2c7" strokeDasharray="4 4" />
                 <Tooltip content={<BentoTooltip />} />
                 {SERIES.map((dim) =>
                   hidden[dim.key] ? null : (
@@ -154,9 +172,11 @@ export function ScoreTrendChart({ reviews = [], className }) {
                       stroke={dim.color}
                       strokeWidth={2.25}
                       strokeDasharray={dim.dash}
-                      dot={{ r: 3.5, fill: dim.color, stroke: "#FFFFFF", strokeWidth: 1.5 }}
-                      activeDot={{ r: 5.5, fill: dim.color, stroke: "#FFFFFF", strokeWidth: 2 }}
-                      isAnimationActive={false}
+                      dot={{ r: 3.5, fill: dim.color, stroke: "#ffffff", strokeWidth: 1.5 }}
+                      activeDot={{ r: 5.5, fill: dim.color, stroke: "#ffffff", strokeWidth: 2 }}
+                      isAnimationActive={animateLines}
+                      animationDuration={650}
+                      animationEasing="ease-out"
                     />
                   )
                 )}

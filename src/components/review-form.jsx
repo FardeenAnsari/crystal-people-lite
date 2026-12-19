@@ -1,22 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  Loader2,
-  AlertTriangle,
+  CircleNotch,
+  Warning,
   ArrowRight,
   Check,
   X,
-  Sparkles,
-} from "lucide-react";
+  Sparkle,
+} from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Label, Textarea } from "@/components/ui/input";
 import { StatusDot } from "@/components/graphics";
 import { Tile, Tag } from "@/components/yard-primitives";
 import { ScoreSelector } from "@/components/score-selector";
+import { createScope, popIn, revealStagger } from "@/lib/motion";
 import { SCORE_LABELS, formatPeriod } from "@/lib/utils";
 
 const FLAG_TONES = {
@@ -43,11 +44,30 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
   const [suggestion, setSuggestion] = useState(null);
   const [dismissedFlags, setDismissedFlags] = useState({});
 
+  const flagsRef = useRef(null);
+  const stampRef = useRef(null);
+
   const monthLabel = formatPeriod(period);
   const avgNum = (scores.output_quality + scores.attendance + scores.teamwork) / 3;
   const average = avgNum.toFixed(1);
   const roundedAvg = Math.round(avgNum);
   const isEditing = Boolean(existingReview);
+
+  useEffect(() => {
+    if (!suggestion || !flagsRef.current) return undefined;
+    const scope = createScope({ root: flagsRef.current }).add(() => {
+      revealStagger(flagsRef.current, "[data-flag-chip]");
+    });
+    return () => scope.revert();
+  }, [suggestion]);
+
+  useEffect(() => {
+    if (!justLogged || !stampRef.current) return undefined;
+    const scope = createScope({ root: stampRef.current }).add(() => {
+      popIn(stampRef.current, { fromScale: 0.88, stiffness: 320, damping: 18 });
+    });
+    return () => scope.revert();
+  }, [justLogged]);
 
   async function handleImproveWithAi() {
     setAiError("");
@@ -148,7 +168,7 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       {/* Overall live score tile */}
-      <Tile className="flex flex-wrap items-center justify-between gap-4">
+      <Tile motion className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-xl font-semibold text-ink">
             {monthLabel} <span className="whitespace-nowrap">check-in</span>
@@ -203,7 +223,7 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
       />
 
       {/* Notes & AI Copilot tile */}
-      <Tile className="space-y-4">
+      <Tile motion className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Label htmlFor="review-comment" className="font-display text-base font-semibold">
             Feedback notes
@@ -221,12 +241,12 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
             >
               {aiLoading ? (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <CircleNotch className="t-spin h-3.5 w-3.5" weight="regular" />
                   Checking...
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <Sparkle className="h-3.5 w-3.5" weight="regular" />
                   Improve with AI
                 </>
               )}
@@ -248,13 +268,19 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
           className="min-h-[144px]"
         />
 
+        {aiLoading ? (
+          <div className="rounded-[10px] border border-brand-200 bg-tint-sky/60 px-4 py-3" role="status">
+            <p className="t-shimmer text-sm font-medium">Checking feedback notes for clarity and tone...</p>
+          </div>
+        ) : null}
+
         {aiError ? (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[#e3c3ba] bg-tint-clay px-3.5 py-2.5 text-xs"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-attention-200 bg-tint-clay px-3.5 py-2.5 text-xs"
           >
             <span className="inline-flex items-center gap-2 font-medium text-ink">
-              <AlertTriangle className="h-4 w-4 shrink-0 text-status-attention" aria-hidden="true" />
+              <Warning className="h-4 w-4 shrink-0 text-status-attention" weight="regular" aria-hidden="true" />
               {aiError}
             </span>
             <Button type="button" variant="outline" size="sm" onClick={handleImproveWithAi} disabled={aiLoading}>
@@ -264,7 +290,7 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
         ) : null}
 
         {suggestion ? (
-          <div className="space-y-3 rounded-[12px] border border-[#c8dbe8] bg-tint-sky/75 p-4">
+          <div className="t-stream-in space-y-3 rounded-[12px] border border-brand-200 bg-tint-sky/75 p-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-display text-sm font-semibold text-ink">AI check</span>
@@ -274,15 +300,15 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
                 type="button"
                 onClick={() => setSuggestion(null)}
                 aria-label="Dismiss AI suggestion"
-                className="cursor-pointer rounded-[6px] p-1 text-muted-strong hover:bg-tile hover:text-ink"
+                className="t-press cursor-pointer rounded-[6px] p-1 text-muted-strong hover:bg-tile hover:text-ink"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" weight="regular" />
               </button>
             </div>
 
             {suggestion.scoreMismatch && suggestion.mismatchNote ? (
-              <div className="flex items-start gap-2.5 rounded-[9px] border border-[#e3c3ba] bg-tint-clay px-3.5 py-2.5 text-xs text-ink">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-status-attention" aria-hidden="true" />
+              <div className="flex items-start gap-2.5 rounded-[9px] border border-attention-200 bg-tint-clay px-3.5 py-2.5 text-xs text-ink">
+                <Warning className="mt-0.5 h-4 w-4 shrink-0 text-status-attention" weight="regular" aria-hidden="true" />
                 <div>
                   <span className="font-semibold text-status-attention-text">Score mismatch: </span>
                   <span>{suggestion.mismatchNote}</span>
@@ -291,12 +317,13 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
             ) : null}
 
             {suggestion.flags.length > 0 ? (
-              <ul className="space-y-2">
+              <ul ref={flagsRef} className="space-y-2">
                 {suggestion.flags.map((flag, idx) => {
                   if (dismissedFlags[idx]) return null;
                   return (
                     <li
                       key={`${flag.type}-${idx}`}
+                      data-flag-chip=""
                       className="flex flex-col gap-2 rounded-[9px] border border-line bg-tile p-3 text-xs sm:flex-row sm:items-start sm:justify-between"
                     >
                       <div className="space-y-1">
@@ -341,7 +368,7 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
                 <p className="text-xs leading-relaxed text-ink">{comment}</p>
               </div>
               <div className="space-y-1.5 rounded-[9px] border border-line bg-tile p-3">
-                <Label htmlFor="ai-draft" className="text-xs text-reefer-blue">
+                <Label htmlFor="ai-draft" className="text-xs text-brand-700">
                   Suggested draft (editable)
                 </Label>
                 <Textarea
@@ -360,7 +387,7 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
                 Keep mine
               </Button>
               <Button type="button" variant="accent" size="sm" onClick={applyDraft}>
-                <Check className="h-3.5 w-3.5" />
+                <Check className="h-3.5 w-3.5" weight="regular" />
                 Use draft
               </Button>
             </div>
@@ -370,40 +397,62 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
         {error ? (
           <p
             role="alert"
-            className="rounded-[9px] border border-[#e3c3ba] bg-tint-clay px-3.5 py-2 text-xs font-semibold text-status-attention-text"
+            className="rounded-[9px] border border-attention-200 bg-tint-clay px-3.5 py-2 text-xs font-semibold text-status-attention-text"
           >
             {error}
           </p>
         ) : null}
       </Tile>
 
-      {justLogged && nextPending ? (
+      {justLogged ? (
         <Tile tint="sage" className="flex flex-wrap items-center justify-between gap-3 p-4">
-          <div className="flex items-center gap-2">
-            <StatusDot state="good" label="Saved" />
-            <span className="text-sm font-medium text-ink">
-              Review saved for {employee.name}.
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-good-200 bg-tile text-status-good">
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+                <path
+                  d="M5 13l4 4L19 7"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  pathLength="1"
+                  className="t-check-path"
+                />
+              </svg>
             </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                ref={stampRef}
+                className="rounded-[6px] border border-good-300 bg-tile px-2 py-0.5 font-stencil text-[11px] tracking-[0.1em] uppercase text-status-good-text"
+              >
+                Logged
+              </span>
+              <span className="text-sm font-medium text-ink">
+                Review saved for {employee.name}.
+              </span>
+            </div>
           </div>
-          <Link
-            href={`/manager/review/${nextPending.id}`}
-            className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-ink px-3.5 text-xs font-semibold text-white hover:bg-[#1f3140]"
-          >
-            Review {nextPending.name.split(" ")[0]}
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          {nextPending ? (
+            <Link
+              href={`/manager/review/${nextPending.id}`}
+              className="t-press inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-ink px-3.5 text-xs font-semibold text-white hover:bg-neutral-800"
+            >
+              Review {nextPending.name.split(" ")[0]}
+              <ArrowRight className="h-3.5 w-3.5" weight="regular" />
+            </Link>
+          ) : null}
         </Tile>
       ) : null}
 
       {/* Sticky Submit bar */}
-      <div className="bento-tile sticky bottom-3 z-20 flex flex-col gap-3 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted-text">
+      <div className="bento-tile sticky bottom-3 z-20 flex flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-3.5">
+        <p className="hidden text-xs text-muted-text sm:block">
           Visible to {employee.name} after saving. AI tags run in the background.
         </p>
-        <Button type="submit" size="lg" disabled={submitting}>
+        <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={submitting}>
           {submitting ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <CircleNotch className="t-spin h-4 w-4" weight="regular" />
               Saving...
             </>
           ) : isEditing ? (

@@ -1,18 +1,21 @@
+"use client";
+
+import { Button as BaseButton } from "@base-ui/react/button";
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[9px] text-sm font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50",
+  "t-press inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[9px] text-sm font-semibold disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default: "bg-signal-orange-cta text-white hover:bg-signal-orange-hover",
         accent: "bg-reefer-blue text-white hover:bg-reefer-blue-dark",
-        ink: "bg-ink text-white hover:bg-[#1f3140]",
-        outline: "border border-line bg-tile text-ink hover:bg-frost",
+        ink: "bg-ink text-white hover:bg-neutral-800",
+        outline: "border border-line bg-tile text-ink hover:bg-frost hover:border-line-strong",
         ghost: "text-ink hover:bg-frost",
-        subtle: "bg-tint-sky text-[#1f5075] hover:bg-[#d5e5f0]",
-        destructive: "bg-status-attention text-white hover:bg-[#a13322]",
+        subtle: "bg-tint-sky text-brand-700 hover:bg-brand-100",
+        destructive: "bg-attention-600 text-white hover:bg-attention-700",
       },
       size: {
         default: "h-10 px-4 py-2",
@@ -30,7 +33,7 @@ const buttonVariants = cva(
 
 export function Button({ className, variant, size, type = "button", ...props }) {
   return (
-    <button
+    <BaseButton
       type={type}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}

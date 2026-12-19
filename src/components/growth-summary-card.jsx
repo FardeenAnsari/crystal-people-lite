@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AlertCircle, CheckCircle2, ArrowRight } from "lucide-react";
+import { WarningCircle, CheckCircle, ArrowRight } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Tile, Tag } from "@/components/yard-primitives";
 import { cn } from "@/lib/utils";
@@ -90,7 +90,7 @@ export function GrowthSummaryCard({ reviewCount, className }) {
   if (reviewCount === 0) return null;
 
   return (
-    <Tile tint="sand" className={cn("flex flex-col gap-4", className)}>
+    <Tile motion tint="sand" className={cn("flex flex-col gap-4", className)}>
       <div>
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-display text-lg font-semibold tracking-tight text-ink">
@@ -105,17 +105,18 @@ export function GrowthSummaryCard({ reviewCount, className }) {
 
       {state.loading ? (
         <div className="space-y-3" role="status" aria-label="Loading growth summary">
-          <div className="h-4 w-full animate-pulse rounded-[6px] bg-tile/80" />
-          <div className="h-4 w-4/5 animate-pulse rounded-[6px] bg-tile/80" />
+          <p className="t-shimmer text-sm font-medium">Reviewing your logged check-ins...</p>
+          <div className="t-skeleton h-4 w-full rounded-[6px] bg-tile/80" />
+          <div className="t-skeleton h-4 w-4/5 rounded-[6px] bg-tile/80" />
           <div className="grid gap-3 pt-1 sm:grid-cols-2">
-            <div className="h-24 animate-pulse rounded-[10px] bg-tile/80" />
-            <div className="h-24 animate-pulse rounded-[10px] bg-tile/80" />
+            <div className="t-skeleton h-24 rounded-[10px] bg-tile/80" />
+            <div className="t-skeleton h-24 rounded-[10px] bg-tile/80" />
           </div>
         </div>
       ) : state.error ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[#e3c3ba] bg-tile px-4 py-3 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-attention-200 bg-tile px-4 py-3 text-sm">
           <span className="inline-flex items-center gap-2 text-ink">
-            <AlertCircle className="h-4 w-4 shrink-0 text-status-attention" aria-hidden="true" />
+            <WarningCircle className="h-4 w-4 shrink-0 text-status-attention" weight="regular" aria-hidden="true" />
             {state.error}
           </span>
           <Button variant="outline" size="sm" onClick={retryOnError}>
@@ -123,7 +124,7 @@ export function GrowthSummaryCard({ reviewCount, className }) {
           </Button>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="t-stream-in space-y-4">
           <p className="max-w-[70ch] text-[15px] leading-relaxed text-ink">{state.summary}</p>
 
           <div className="grid gap-3 sm:grid-cols-2">
@@ -132,7 +133,7 @@ export function GrowthSummaryCard({ reviewCount, className }) {
               <ul className="mt-2.5 space-y-2">
                 {state.strengths.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-sm leading-snug text-ink">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-status-good" aria-hidden="true" />
+                    <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-status-good" weight="regular" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -140,11 +141,11 @@ export function GrowthSummaryCard({ reviewCount, className }) {
             </div>
 
             <div className="rounded-[10px] border border-line bg-tile p-4">
-              <p className="text-xs font-semibold text-reefer-blue">Next-month actions</p>
+              <p className="text-xs font-semibold text-brand-700">Next-month actions</p>
               <ul className="mt-2.5 space-y-2">
                 {state.nextMonthActions.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-sm leading-snug text-ink">
-                    <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-reefer-blue" aria-hidden="true" />
+                    <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-reefer-blue" weight="regular" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}

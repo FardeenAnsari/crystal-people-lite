@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Mail } from "lucide-react";
+import { ArrowLeft, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import { z } from "zod";
 import { getEmployeeWithReviews, getTeamOverview } from "@/lib/data";
 import { StatusDot } from "@/components/graphics";
 import { YardAvatar } from "@/components/yard-avatar";
 import { Tile, StencilEyebrow } from "@/components/yard-primitives";
+import { MotionTilesScope } from "@/components/motion-primitives";
 import { ReviewForm } from "@/components/review-form";
 import { ReviewHistoryList } from "@/components/review-history-list";
 import { PreReviewBrief } from "@/components/pre-review-brief";
@@ -38,19 +39,19 @@ export default async function EmployeeReviewPage({ params }) {
     overview.members.find((m) => !m.reviewedThisMonth && m.id !== employee.id) ?? null;
 
   return (
-    <div className="space-y-4">
+    <MotionTilesScope className="space-y-4">
       <Link
         href="/manager"
-        className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-line bg-tile px-3 text-xs font-semibold text-ink transition-colors hover:bg-frost"
+        className="t-press inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-line bg-tile px-3 text-xs font-semibold text-ink hover:bg-frost hover:border-line-strong"
       >
-        <ArrowLeft className="h-3.5 w-3.5" />
+        <ArrowLeft className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
         Back to overview
       </Link>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
         <div className="order-1 space-y-4 lg:col-span-5">
           {/* Profile tile */}
-          <Tile className="space-y-4">
+          <Tile motion className="space-y-4">
             <div className="flex items-start gap-4">
               <YardAvatar userId={employee.id} name={employee.name} size="lg" />
               <div className="min-w-0 flex-1 space-y-1">
@@ -60,7 +61,7 @@ export default async function EmployeeReviewPage({ params }) {
                 </h1>
                 <p className="text-sm text-muted-text">{employee.title ?? "Team member"}</p>
                 <p className="flex items-center gap-1.5 truncate text-xs text-muted-text">
-                  <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <EnvelopeSimple className="h-3.5 w-3.5 shrink-0" weight="regular" aria-hidden="true" />
                   <span className="truncate">{employee.email}</span>
                 </p>
               </div>
@@ -98,6 +99,6 @@ export default async function EmployeeReviewPage({ params }) {
           <ReviewHistoryList reviews={reviews} currentPeriod={period} />
         </div>
       </div>
-    </div>
+    </MotionTilesScope>
   );
 }

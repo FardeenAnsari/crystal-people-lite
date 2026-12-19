@@ -16,16 +16,16 @@ export function FrostCorner({ className, flip = false }) {
     >
       <path
         d="M108 0H0C14 8 24 14 30 28C42 22 50 28 54 44C68 38 78 46 82 64C94 60 102 72 108 92V0Z"
-        fill="#2F6F9F"
-        fillOpacity="0.06"
+        fill="#306f98"
+        fillOpacity="0.04"
       />
       <path
         d="M108 0H28C40 12 46 22 50 32C62 28 70 36 74 52C88 48 96 60 108 76V0Z"
-        fill="#2F6F9F"
-        fillOpacity="0.07"
+        fill="#306f98"
+        fillOpacity="0.05"
       />
-      <g stroke="#2F6F9F" strokeOpacity="0.24" strokeWidth="1.2" strokeLinecap="round">
-        <path d="M84 18v20M74 28h20M77 21l14 14M91 21L77 35" />
+      <g stroke="#306f98" strokeOpacity="0.12" strokeWidth="1.2" strokeLinecap="round">
+        <path d="M86 14v18M77 23h18M80 17l12 12M92 17L80 29" />
       </g>
     </svg>
   );

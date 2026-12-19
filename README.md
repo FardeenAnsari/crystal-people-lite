@@ -1,6 +1,6 @@
 # Crystal People (Lite)
 
-Monthly performance check-in tool for Crystal Group's 20-person cold-chain operations team. Designed as a calm, restrained **Bento** interface with frost-cool tones, soft container-paint tile tints, ISO-6346 unit IDs, and local DiceBear `lorelei` avatars. Built with Next.js 16 App Router (plain JavaScript), Tailwind CSS v4, Supabase Postgres, Recharts, and Gemini via `@google/genai`.
+Monthly performance check-in tool for Crystal Group's 20-person cold-chain operations team. Built on a calm **Bento** design system with formula-driven OKLCH tonal scales, Base UI primitives, Phosphor icons (`regular` weight), Anime.js v4 + Transitions.dev motion, ISO-6346 unit IDs, and local DiceBear `lorelei` avatars. Powered by Next.js 16 App Router (plain JavaScript), Tailwind CSS v4, Supabase Postgres, Recharts, and Gemini via `@google/genai`.
 
 ## What is inside
 
@@ -66,15 +66,24 @@ All accounts share the `DEMO_PASSWORD` configured in your environment (also show
 - **Employee (dip and recovery)**: `kabir.singh@crystal.demo`
 - **Employee (declining trend)**: `reyansh.joshi@crystal.demo`
 
-## Scripts
+## Verification scripts
 
 - `npm run dev` — start the Next.js development server
 - `npm run build` — production build
 - `npm run lint` — ESLint checks
 - `npm run seed:reviews` — idempotently seed 120 monthly reviews across all 20 employees
+- `node scripts/color-audit.mjs` — verify OKLCH WCAG AA contrast ratios (26/26 passing) and optional 60/30/10 screenshot pixel shares
 
 ## Screenshots
 
-| Manager overview (desktop) | Employee dashboard (mobile) |
+| Login (desktop) | Manager overview (desktop) |
 | --- | --- |
-| ![Manager Bento overview](docs/screenshots/manager-bento-desktop.png) | ![Employee Bento dashboard on mobile](docs/screenshots/employee-bento-mobile.png) |
+| ![Login split Bento layout](docs/screenshots/login-desktop.png) | ![Manager Bento overview](docs/screenshots/manager-desktop.png) |
+
+| Employee dashboard (desktop) | Review screen (desktop) |
+| --- | --- |
+| ![Employee dashboard](docs/screenshots/employee-desktop.png) | ![Review screen with Logged stamp](docs/screenshots/review-desktop.png) |
+
+| Manager overview (mobile) | Review screen (mobile) |
+| --- | --- |
+| ![Manager overview on mobile](docs/screenshots/manager-mobile.png) | ![Review screen on mobile](docs/screenshots/review-mobile.png) |

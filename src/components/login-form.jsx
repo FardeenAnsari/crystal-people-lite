@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Eye, EyeOff, Loader2, ClipboardList, UserRound } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  EyeSlash,
+  CircleNotch,
+  ClipboardText,
+  User,
+} from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { Tile, Tag } from "@/components/yard-primitives";
@@ -14,14 +21,14 @@ const ROLE_CARDS = [
     label: "Manager",
     desc: "Team overview, monthly reviews, AI checks.",
     defaultEmail: "meera.iyer@crystal.demo",
-    icon: ClipboardList,
+    icon: ClipboardText,
   },
   {
     id: "employee",
     label: "Employee",
     desc: "Personal scores, trend chart, growth summary.",
     defaultEmail: "aarav.sharma@crystal.demo",
-    icon: UserRound,
+    icon: User,
   },
 ];
 
@@ -90,7 +97,7 @@ export function LoginForm({ demoUsers = [], demoPasswordHint }) {
 
   return (
     <div className="w-full max-w-lg space-y-4">
-      <Tile className="space-y-5">
+      <Tile motion className="space-y-5">
         <div>
           <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
             Sign in
@@ -111,10 +118,10 @@ export function LoginForm({ demoUsers = [], demoPasswordHint }) {
                 aria-pressed={active}
                 onClick={() => selectRole(card)}
                 className={cn(
-                  "cursor-pointer rounded-[12px] border p-3.5 text-left transition-colors",
+                  "t-press cursor-pointer rounded-[12px] border p-3.5 text-left",
                   active
                     ? "border-reefer-blue bg-tint-sky/75 ring-1 ring-reefer-blue/35"
-                    : "border-line bg-tile hover:bg-frost"
+                    : "border-line bg-tile hover:bg-frost hover:border-line-strong"
                 )}
               >
                 <div className="flex items-center gap-2.5">
@@ -122,11 +129,11 @@ export function LoginForm({ demoUsers = [], demoPasswordHint }) {
                     className={cn(
                       "flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border",
                       active
-                        ? "border-[#b9d2e4] bg-tile text-reefer-blue"
+                        ? "border-brand-200 bg-tile text-reefer-blue"
                         : "border-line bg-frost text-muted-strong"
                     )}
                   >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    <Icon className="h-4 w-4" weight="regular" aria-hidden="true" />
                   </span>
                   <p className="font-display text-base font-semibold text-ink">{card.label}</p>
                 </div>
@@ -184,7 +191,11 @@ export function LoginForm({ demoUsers = [], demoPasswordHint }) {
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 className="absolute right-0.5 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center text-muted-text hover:text-ink"
               >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {showPassword ? (
+                  <EyeSlash className="h-4 w-4" weight="regular" />
+                ) : (
+                  <Eye className="h-4 w-4" weight="regular" />
+                )}
               </button>
             </div>
           </div>
@@ -192,7 +203,7 @@ export function LoginForm({ demoUsers = [], demoPasswordHint }) {
           {error ? (
             <p
               role="alert"
-              className="rounded-[9px] border border-[#e3c3ba] bg-tint-clay px-3.5 py-2 text-xs font-semibold text-status-attention-text"
+              className="rounded-[9px] border border-attention-200 bg-tint-clay px-3.5 py-2 text-xs font-semibold text-status-attention-text"
             >
               {error}
             </p>
@@ -201,13 +212,13 @@ export function LoginForm({ demoUsers = [], demoPasswordHint }) {
           <Button type="submit" size="lg" className="w-full" disabled={submitting}>
             {submitting ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <CircleNotch className="t-spin h-4 w-4" weight="regular" />
                 Signing in...
               </>
             ) : (
               <>
                 Continue
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" weight="regular" />
               </>
             )}
           </Button>
@@ -215,7 +226,7 @@ export function LoginForm({ demoUsers = [], demoPasswordHint }) {
       </Tile>
 
       {/* Scrollable Demo credentials tile (all seeded accounts) */}
-      <Tile className="space-y-3 p-4 sm:p-5">
+      <Tile motion className="space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-xs font-semibold text-ink">
@@ -244,7 +255,7 @@ export function LoginForm({ demoUsers = [], demoPasswordHint }) {
                   type="button"
                   onClick={() => pickAccount(acct)}
                   className={cn(
-                    "flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left text-xs transition-colors",
+                    "t-field flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left text-xs",
                     active ? "bg-tint-sky text-ink" : "hover:bg-tile"
                   )}
                 >

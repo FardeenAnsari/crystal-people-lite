@@ -1,10 +1,27 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { createScope, drawPath } from "@/lib/motion";
+
 export function Sparkline({
   points = [],
   label = "Score trend",
-  stroke = "#2F6F9F",
+  stroke = "#306f98",
   width = 86,
   height = 26,
+  animate = true,
 }) {
+  const pathRef = useRef(null);
+
+  useEffect(() => {
+    if (!animate || !pathRef.current || points.length < 2) return undefined;
+    const pathEl = pathRef.current;
+    const scope = createScope({ root: pathEl }).add(() => {
+      drawPath(pathEl, { duration: 550 });
+    });
+    return () => scope.revert();
+  }, [animate, points.length]);
+
   if (!points || points.length === 0) {
     return <span className="text-[11px] text-muted-text">No data</span>;
   }
@@ -41,6 +58,7 @@ export function Sparkline({
     >
       {coords.length > 1 ? (
         <path
+          ref={pathRef}
           d={path}
           fill="none"
           stroke={stroke}
