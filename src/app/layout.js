@@ -27,9 +27,27 @@ const sairaStencil = Saira_Stencil({
   display: "swap",
 });
 
+const description =
+  "Monthly performance check-ins for Crystal Group's cold-chain team: score three things, write one honest note, get a grounded second read from AI.";
+
 export const metadata = {
+  metadataBase: new URL("https://crystalpeople-lite.vercel.app"),
   title: "Crystal People · Cold-Chain Check-ins",
-  description: "Monthly performance check-ins for Crystal Group operations teams.",
+  description,
+  applicationName: "Crystal People (Lite)",
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Crystal People (Lite)",
+    title: "Crystal People · Cold-Chain Check-ins",
+    description,
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Crystal People · Cold-Chain Check-ins",
+    description,
+  },
 };
 
 export default function RootLayout({ children }) {
