@@ -2,7 +2,7 @@ import Image from "next/image";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { getSupabaseAdmin } from "@/lib/supabase";
-import { CrystalWordmark, FrostCorner } from "@/components/graphics";
+import { CrystalWordmark } from "@/components/graphics";
 import { MotionTilesScope } from "@/components/motion-primitives";
 import { LoginForm } from "@/components/login-form";
 
@@ -41,16 +41,26 @@ export default async function LoginPage() {
         {/* Left: clean Crystal People (Lite) brand tile */}
         <section
           data-motion-tile=""
-          className="bento-tile relative flex flex-col justify-between overflow-hidden border-brand-200 bg-tint-sky p-6 sm:p-8 lg:col-span-6 lg:p-10"
+          className="bento-tile surface-ink has-grid relative flex flex-col justify-between overflow-hidden p-6 sm:p-8 lg:col-span-6 lg:p-10"
         >
-          <FrostCorner className="absolute right-0 top-0" />
-
           <div className="relative z-10 space-y-6">
             <CrystalWordmark size="lg" />
 
-            <h1 className="max-w-sm font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
-              Monthly check-ins for Crystal teams.
+            <h1 className="max-w-md font-display text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl">
+              Monthly check-ins for the people who keep the cold chain cold.
             </h1>
+            <dl className="grid max-w-md grid-cols-3 border-y border-line">
+              {[
+                ["3", "dimensions scored"],
+                ["1–5", "clear scale"],
+                ["4", "AI assists"],
+              ].map(([value, label]) => (
+                <div key={label} className="border-l border-line px-3 py-3 first:border-l-0 first:pl-0">
+                  <dt className="readout font-display text-2xl font-bold tabular-nums">{value}</dt>
+                  <dd className="mt-0.5 text-xs text-muted-strong">{label}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="relative z-10 mt-8 hidden items-end justify-end sm:flex">

@@ -1,5 +1,5 @@
 import { ContainerDoors } from "@/components/graphics/containers";
-import { Tile, Tag } from "@/components/yard-primitives";
+import { Tile, Tag, TileHeader, ScoreCells } from "@/components/yard-primitives";
 import { calcAverage, formatPeriod } from "@/lib/utils";
 
 export function ReviewHistoryList({ reviews = [], currentPeriod }) {
@@ -19,13 +19,10 @@ export function ReviewHistoryList({ reviews = [], currentPeriod }) {
 
   return (
     <Tile motion className="space-y-4">
-      <div className="flex items-baseline justify-between gap-2">
-        <h2 className="font-display text-base font-semibold text-ink">6-month history</h2>
-        <span className="text-xs text-muted-text tabular-nums">{reviews.length} logged</span>
-      </div>
+      <TileHeader title="Review history" meta={`${reviews.length} logged`} />
 
       {/* Compact bar strip */}
-      <div className="grid grid-cols-6 gap-2 rounded-[10px] border border-line bg-frost/60 p-3">
+      <div className="grid grid-cols-6 gap-2 rounded-[10px] border border-line bg-frost p-3">
         {recentStrip.map((rev) => {
           const avg = calcAverage(rev) ?? 0;
           const pct = Math.max(18, Math.round((avg / 5) * 100));
@@ -68,13 +65,21 @@ export function ReviewHistoryList({ reviews = [], currentPeriod }) {
                 </span>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 text-[11px] font-medium text-muted-strong tabular-nums">
-                <span>O {review.output_quality}</span>
-                <span>·</span>
-                <span>A {review.attendance}</span>
-                <span>·</span>
-                <span>T {review.teamwork}</span>
-              </div>
+              <dl className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-strong tabular-nums">
+                {[
+                  ["Output", review.output_quality],
+                  ["Attendance", review.attendance],
+                  ["Teamwork", review.teamwork],
+                ].map(([name, score]) => (
+                  <div key={name} className="flex items-center gap-1.5">
+                    <dt>{name}</dt>
+                    <dd className="flex items-center gap-1.5">
+                      <ScoreCells value={score} label={`${name} ${score} of 5`} />
+                      <span className="font-semibold text-ink">{score}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
 
               <p className="text-sm leading-relaxed text-ink">{review.comment}</p>
 

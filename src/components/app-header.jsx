@@ -36,7 +36,7 @@ export function AppHeader({ user }) {
   const unitId = getContainerId(user.id);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-tile">
+    <header className="surface-ink sticky top-0 z-30 border-b">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-4">
           <Link
@@ -46,15 +46,18 @@ export function AppHeader({ user }) {
             <CrystalWordmark />
           </Link>
           <span className="hidden h-5 w-px bg-line sm:inline-block" aria-hidden="true" />
-          <span className="hidden text-sm font-medium text-muted-text sm:inline">
-            {monthLabel}
+          <span className="hidden items-center gap-2 sm:inline-flex">
+            <span className="h-2 w-2 rounded-[2px] bg-cta" aria-hidden="true" />
+            <span className="font-stencil text-[11px] uppercase tracking-[0.12em] text-muted-strong">
+              Cycle open · {monthLabel}
+            </span>
           </span>
         </div>
 
         <Menu>
           <MenuTrigger
             aria-label="Open account menu"
-            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-[10px] border border-transparent px-2 py-1 hover:border-line hover:bg-frost focus-visible:border-reefer-blue"
+            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-[10px] border border-transparent px-2 py-1 hover:border-line hover:bg-tile focus-visible:border-reefer-blue"
           >
             <YardAvatar userId={user.id} name={user.name} size="sm" />
             <div className="hidden text-left leading-tight sm:block">

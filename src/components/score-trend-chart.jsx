@@ -12,7 +12,7 @@ import {
   ReferenceLine,
 } from "recharts";
 import { ContainerDoors } from "@/components/graphics/containers";
-import { Tile } from "@/components/yard-primitives";
+import { Tile, TileHeader } from "@/components/yard-primitives";
 import { cn, formatPeriod } from "@/lib/utils";
 
 function subscribeReducedMotion(cb) {
@@ -81,14 +81,7 @@ export function ScoreTrendChart({ reviews = [], className }) {
   return (
     <Tile motion className={cn("flex flex-col gap-4", className)}>
       <div className="flex flex-col gap-3">
-        <div>
-          <h2 className="font-display text-lg font-semibold tracking-tight text-ink">
-            Performance trend
-          </h2>
-          <p className="text-sm text-muted-text">
-            Output quality, attendance, and teamwork over time (1 to 5 scale).
-          </p>
-        </div>
+        <TileHeader index="04" title="Performance trend" meta="1 to 5 scale" />
 
         {chartData.length > 0 ? (
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Toggle chart series">

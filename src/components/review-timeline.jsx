@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CaretDown } from "@phosphor-icons/react";
 import { ContainerDoors } from "@/components/graphics/containers";
-import { Tile, Tag } from "@/components/yard-primitives";
+import { Tile, Tag, TileHeader, ScoreCells } from "@/components/yard-primitives";
 import { YardAvatar } from "@/components/yard-avatar";
 import { createScope, drawPath } from "@/lib/motion";
 import { SCORE_LABELS, cn, formatPeriod } from "@/lib/utils";
@@ -45,14 +45,11 @@ export function ReviewTimeline({ reviews = [], className }) {
 
   return (
     <Tile motion className={cn("flex flex-col gap-4", className)}>
-      <div className="flex items-baseline justify-between gap-2">
-        <h2 className="font-display text-lg font-semibold tracking-tight text-ink">
-          Monthly history
-        </h2>
-        <span className="text-xs font-medium text-muted-text tabular-nums">
-          {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
-        </span>
-      </div>
+      <TileHeader
+        index="05"
+        title="Monthly route"
+        meta={`${reviews.length} ${reviews.length === 1 ? "stop" : "stops"}`}
+      />
 
       <div ref={listRef} className="relative pl-6">
         {reviews.length > 1 ? (
@@ -96,27 +93,32 @@ export function ReviewTimeline({ reviews = [], className }) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute -left-[22px] top-[18px] h-2.5 w-2.5 rounded-full border-2 border-tile",
-                    index === 0 ? "bg-reefer-blue" : "bg-neutral-400"
+                    "absolute -left-[23px] top-[17px] h-3 w-3 rounded-[3px] border-2",
+                    index === 0 ? "border-cta-edge bg-cta" : "border-tile bg-reefer-blue"
                   )}
                 />
 
-                <div className="overflow-hidden rounded-[10px] border border-line bg-frost/55">
+                <div
+                  className={cn(
+                    "t-field overflow-hidden rounded-[10px] border bg-tile",
+                    isOpen ? "border-line-strong" : "border-line"
+                  )}
+                >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setExpandedId(isOpen ? null : review.id)}
-                    className="t-field flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left hover:bg-frost"
+                    className="t-field flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left hover:bg-frost"
                   >
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-display text-[15px] font-semibold text-ink">
+                        <span className="font-stencil text-[12px] uppercase tracking-[0.1em] text-ink">
                           {formatPeriod(review.period)}
                         </span>
                         {index === 0 ? <Tag tone="sky">Latest</Tag> : null}
                         {sentiment && SENTIMENT_TONES[sentiment] ? (
-                          <Tag tone={SENTIMENT_TONES[sentiment]} className="capitalize">
+                          <Tag tone={SENTIMENT_TONES[sentiment]}>
                             {sentiment}
                           </Tag>
                         ) : null}
@@ -160,6 +162,7 @@ export function ReviewTimeline({ reviews = [], className }) {
                               <p className="mt-0.5 font-display text-base font-bold tabular-nums text-ink">
                                 {score}/5
                               </p>
+                              <ScoreCells value={score} className="mt-1" label={`${label} ${score} of 5`} />
                               <p className="hidden text-[11px] text-muted-strong sm:block">
                                 {SCORE_LABELS[score]}
                               </p>

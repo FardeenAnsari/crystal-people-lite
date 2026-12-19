@@ -103,7 +103,12 @@
   --cta: var(--accent-200);
   --cta-hover: var(--accent-300);
   --cta-edge: var(--accent-400);
-  --on-cta: var(--ink);
+  --on-cta: oklch(0.21 0.035 255);
+  --ink-surface: oklch(0.21 0.035 255);
+  --on-ink-text: oklch(0.97 0.006 205);
+  --on-ink-muted: oklch(0.76 0.02 220);
+  --on-ink-strong: oklch(0.86 0.014 215);
+  --grid-line: oklch(0.21 0.035 255 / 0.035);
 
   /* Status aliases (AA text uses step 700) */
   --status-good: var(--good-500);
@@ -326,6 +331,20 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Yard plot: a faint 32px survey grid on the floor. Lines, not a colour gradient. */
+body {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+::selection {
+  background-color: var(--cta);
+  color: var(--on-cta);
+}
+
 :focus-visible {
   outline: 2px solid var(--reefer-blue);
   outline-offset: 2px;
@@ -414,6 +433,60 @@ body {
     border: 1px solid var(--line);
     border-radius: 16px;
     box-shadow: var(--shadow-tile);
+  }
+
+  /* Ink surface: the one dark "control panel" per screen. Re-maps the semantic tokens
+     so every child (text-ink, bg-tile, border-line, tags, buttons) flips automatically. */
+  .surface-ink {
+    --tile: oklch(0.27 0.035 255);
+    --frost: oklch(0.25 0.035 255);
+    --muted-surface: oklch(0.29 0.035 255);
+    --line: oklch(0.34 0.03 255);
+    --line-strong: oklch(0.44 0.03 255);
+    --ink: var(--on-ink-text);
+    --muted: var(--on-ink-muted);
+    --muted-strong: var(--on-ink-strong);
+    --reefer-blue: oklch(0.82 0.05 230);
+    --reefer-blue-dark: oklch(0.74 0.05 230);
+    --tint-sky: oklch(0.31 0.04 235);
+    --tint-sage: oklch(0.31 0.035 170);
+    --tint-sand: oklch(0.31 0.035 85);
+    --tint-clay: oklch(0.31 0.04 40);
+    --brand-100: oklch(0.36 0.04 235);
+    --brand-200: oklch(0.4 0.045 235);
+    --brand-700: oklch(0.84 0.05 230);
+    --accent-50: oklch(0.31 0.05 122);
+    --accent-200: oklch(0.45 0.09 122);
+    --accent-700: var(--signal);
+    --good-200: oklch(0.42 0.06 155);
+    --pending-200: oklch(0.44 0.06 75);
+    --attention-200: oklch(0.44 0.07 25);
+    --status-good: oklch(0.78 0.13 155);
+    --status-good-text: oklch(0.85 0.1 155);
+    --status-pending: oklch(0.8 0.12 75);
+    --status-pending-text: oklch(0.87 0.09 75);
+    --status-attention: oklch(0.72 0.13 25);
+    --status-attention-text: oklch(0.84 0.08 25);
+    --neutral-600: oklch(0.7 0.02 220);
+    --neutral-950: oklch(0.97 0.006 205);
+    --grid-line: oklch(1 0 0 / 0.045);
+    background-color: var(--ink-surface);
+    border-color: var(--ink-surface);
+    color: var(--ink);
+  }
+
+  /* LED readout: lime numerals, only on the ink surface where they pass 12:1 */
+  .surface-ink .readout {
+    color: var(--signal);
+  }
+
+  /* Grid texture inside an ink panel, same survey grid as the floor */
+  .surface-ink.has-grid {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
   }
 
   .bento-tile-interactive {
@@ -596,6 +669,13 @@ body {
     animation: t-stream-in var(--reveal-dur) var(--ease-in-out) both;
   }
 
+  /* Cycle cells light up one by one (delay set inline, capped at 400ms total) */
+  .t-cell {
+    transition:
+      background-color var(--duration-fast) var(--ease-smooth-out),
+      border-color var(--duration-fast) var(--ease-smooth-out);
+  }
+
   /* Progress bar smooth width fill */
   .t-progress-fill {
     transform-origin: left center;
@@ -667,6 +747,7 @@ body {
   .t-menu-popup,
   .t-tooltip-popup,
   .t-progress-fill,
+  .t-cell,
   .t-avatar-lift {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;

@@ -185,13 +185,13 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
             state={isEditing || justLogged ? "good" : "pending"}
             label={justLogged || isEditing ? "Reviewed" : "Pending"}
           />
-          <div className="rounded-[10px] border border-line bg-frost px-3.5 py-2 text-right">
-            <p className="text-[11px] font-medium text-muted-text">Overall</p>
-            <p className="font-display text-2xl font-bold leading-none text-ink tabular-nums">
-              {average}
+          <div className="surface-ink rounded-[10px] px-4 py-2.5 text-right">
+            <p className="font-stencil text-[10px] uppercase tracking-[0.1em] text-muted-text">Overall</p>
+            <p className="font-display text-3xl font-bold leading-none tabular-nums">
+              <span className="readout">{average}</span>
               <span className="text-xs font-normal text-muted-text">/5</span>
             </p>
-            <p className="mt-0.5 text-[11px] text-muted-strong">{SCORE_LABELS[roundedAvg]}</p>
+            <p className="mt-1 text-[11px] text-muted-strong">{SCORE_LABELS[roundedAvg]}</p>
           </div>
         </div>
       </Tile>
@@ -199,24 +199,24 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
       {/* One tile per dimension */}
       <ScoreSelector
         id="output-quality"
+        index="01"
         label="Output quality"
-        tint="sky"
         value={scores.output_quality}
         onChange={(val) => setScores((prev) => ({ ...prev, output_quality: val }))}
         disabled={submitting}
       />
       <ScoreSelector
         id="attendance"
+        index="02"
         label="Attendance"
-        tint="sage"
         value={scores.attendance}
         onChange={(val) => setScores((prev) => ({ ...prev, attendance: val }))}
         disabled={submitting}
       />
       <ScoreSelector
         id="teamwork"
+        index="03"
         label="Teamwork"
-        tint="sand"
         value={scores.teamwork}
         onChange={(val) => setScores((prev) => ({ ...prev, teamwork: val }))}
         disabled={submitting}
@@ -225,8 +225,9 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
       {/* Notes & AI Copilot tile */}
       <Tile motion className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Label htmlFor="review-comment" className="font-display text-base font-semibold">
-            Feedback notes
+          <Label htmlFor="review-comment" className="flex items-baseline gap-2.5">
+            <span className="font-stencil text-[11px] tracking-[0.1em] text-muted-text">04</span>
+            <span className="font-display text-[17px] font-semibold tracking-tight">Feedback notes</span>
           </Label>
           <div className="flex items-center gap-2">
             <span className="text-xs text-muted-text tabular-nums">
@@ -405,9 +406,9 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
       </Tile>
 
       {justLogged ? (
-        <Tile tint="sage" className="flex flex-wrap items-center justify-between gap-3 p-4">
+        <Tile tint="ink" className="flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-good-200 bg-tile text-status-good">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-line bg-tile text-signal">
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
                 <path
                   d="M5 13l4 4L19 7"
@@ -423,7 +424,7 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
             <div className="flex flex-wrap items-center gap-2">
               <span
                 ref={stampRef}
-                className="rounded-[6px] border border-good-300 bg-tile px-2 py-0.5 font-stencil text-[11px] tracking-[0.1em] uppercase text-status-good-text"
+                className="rounded-[6px] border border-cta-edge bg-cta px-2 py-0.5 font-stencil text-[11px] tracking-[0.12em] uppercase text-on-cta"
               >
                 Logged
               </span>
@@ -435,7 +436,7 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
           {nextPending ? (
             <Link
               href={`/manager/review/${nextPending.id}`}
-              className="t-press inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-ink px-3.5 text-xs font-semibold text-white hover:bg-neutral-800"
+              className="t-press inline-flex min-h-[40px] items-center gap-1.5 rounded-[8px] border border-cta-edge bg-cta px-3.5 text-xs font-semibold text-on-cta hover:bg-cta-hover"
             >
               Review {nextPending.name.split(" ")[0]}
               <ArrowRight className="h-3.5 w-3.5" weight="regular" />
@@ -445,7 +446,7 @@ export function ReviewForm({ employee, period, existingReview, nextPending }) {
       ) : null}
 
       {/* Sticky Submit bar */}
-      <div className="bento-tile sticky bottom-3 z-20 flex flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-3.5">
+      <div className="bento-tile surface-ink sticky bottom-3 z-20 flex flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-3.5">
         <p className="hidden text-xs text-muted-text sm:block">
           Visible to {employee.name} after saving. AI tags run in the background.
         </p>

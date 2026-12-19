@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Menu, MenuTrigger, MenuContent, MenuItem } from "@/components/ui/menu";
 import { ContainerSide, ContainerDoors, StatusDot } from "@/components/graphics";
-import { Tile, Tag, StencilEyebrow } from "@/components/yard-primitives";
+import { Tile, Tag, StencilEyebrow, TileHeader, ScoreCells, CycleCells } from "@/components/yard-primitives";
 import { CountUpNumber } from "@/components/motion-primitives";
 import { SlidingTabs } from "@/components/sliding-tabs";
 import { Sparkline } from "@/components/sparkline";
@@ -120,66 +120,108 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
 
   return (
     <div ref={rootRef} className="space-y-4">
-      {/* Bento Row 1: Welcome & Progress + Needs Attention */}
+      {/* Row 1: ink control panel + team average */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <Tile motion tint="sky" className="flex flex-col justify-between gap-5 lg:col-span-8">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1.5">
-              <StencilEyebrow>{monthLabel} cycle</StencilEyebrow>
-              <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
+        <Tile motion tint="ink" className="flex flex-col justify-between gap-6 lg:col-span-8">
+          <div className="flex items-start justify-between gap-5">
+            <div className="space-y-2">
+              <StencilEyebrow>{monthLabel} · review cycle</StencilEyebrow>
+              <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
                 Good morning, {managerFirstName}
               </h1>
-              <p className="text-[15px] text-muted-strong">
-                {data.reviewedCount} of {data.totalCount} reviewed this month
-              </p>
             </div>
-
-            <div className="hidden w-52 shrink-0 sm:block">
+            <div className="hidden w-48 shrink-0 sm:block">
               <ContainerSide paint="blue" unitId="CRYU 004217 3" />
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-3">
+            <div className="flex items-end justify-between gap-4">
+              <p className="font-display leading-none tabular-nums">
+                <span className="readout text-6xl font-bold tracking-tight">
+                  <CountUpNumber value={data.reviewedCount} decimals={0} />
+                </span>
+                <span className="ml-1.5 text-2xl font-semibold text-muted-text">/ {data.totalCount}</span>
+              </p>
+              <p className="pb-1 text-right text-sm text-muted-strong">
+                {data.pendingCount === 0
+                  ? "Every review is logged"
+                  : `${data.pendingCount} still to log before close`}
+              </p>
+            </div>
             <div
-              className="h-2.5 w-full overflow-hidden rounded-[6px] bg-tile"
               role="progressbar"
               aria-valuenow={progressPct}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-label={`${data.reviewedCount} of ${data.totalCount} employees reviewed`}
             >
-              <div
-                className="t-progress-fill h-full w-full rounded-[6px] bg-reefer-blue"
-                style={{ transform: `scaleX(${barReady ? progressPct / 100 : 0})` }}
-              />
+              <CycleCells done={barReady ? data.reviewedCount : 0} total={data.totalCount} />
             </div>
-            <div className="flex items-center justify-between text-xs text-muted-strong">
-              <span className="tabular-nums">{progressPct}% complete</span>
-              <span>
-                {data.pendingCount === 0
-                  ? "Cycle complete"
-                  : `${data.pendingCount} pending before close`}
-              </span>
-            </div>
+            <p className="font-stencil text-[11px] uppercase tracking-[0.1em] text-muted-text">
+              One cell per person · {progressPct}% logged
+            </p>
           </div>
         </Tile>
 
-        {/* Needs attention tile */}
-        <Tile motion tint="clay" className="flex flex-col gap-3 lg:col-span-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-base font-semibold text-ink">Needs attention</h2>
-            <Tag tone="clay">Score drop</Tag>
+        <Tile motion className="flex flex-col justify-between gap-5 lg:col-span-4">
+          <TileHeader index="01" title="Team average" meta="Latest reviews" />
+          <div>
+            <p className="font-display text-6xl font-bold leading-none tracking-tight text-ink tabular-nums">
+              {teamAvgNum === null ? "--" : <CountUpNumber value={teamAvgNum} decimals={1} />}
+              <span className="ml-1 text-xl font-semibold text-muted-text">/5</span>
+            </p>
+            {teamAvgNum !== null ? <ScoreCells value={teamAvgNum} size="lg" className="mt-4" /> : null}
           </div>
+          <p className="text-sm text-muted-strong">
+            {teamAvgNum === null
+              ? "No reviews logged yet."
+              : teamAvgNum >= 4
+                ? "Most of the team is exceeding expectations."
+                : teamAvgNum >= 3
+                  ? "The team is meeting expectations overall."
+                  : "The team is below expectations overall."}
+          </p>
+        </Tile>
+      </div>
 
+      {/* Row 2: status counts + needs attention */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+        <Tile motion className="flex flex-col justify-between gap-4 lg:col-span-3">
+          <TileHeader index="02" title="Reviewed" />
+          <div className="flex items-end justify-between gap-3">
+            <p className="font-display text-5xl font-bold leading-none tracking-tight text-ink tabular-nums">
+              <CountUpNumber value={data.reviewedCount} decimals={0} />
+            </p>
+            <StatusDot state="good" label="Logged" />
+          </div>
+        </Tile>
+
+        <Tile motion tint="sand" className="flex flex-col justify-between gap-4 lg:col-span-3">
+          <TileHeader index="03" title="Pending" />
+          <div className="flex items-end justify-between gap-3">
+            <p className="font-display text-5xl font-bold leading-none tracking-tight text-ink tabular-nums">
+              <CountUpNumber value={data.pendingCount} decimals={0} />
+            </p>
+            <StatusDot state="pending" label={data.pendingCount === 0 ? "All caught up" : "Waiting"} />
+          </div>
+        </Tile>
+
+        <Tile motion className="flex flex-col gap-1 sm:col-span-2 lg:col-span-6">
+          <TileHeader
+            index="04"
+            title="Needs attention"
+            meta={<Tag tone="clay">Score drop</Tag>}
+          />
           {needsAttention.length === 0 ? (
-            <p className="text-sm text-muted-strong">No units show a declining trend right now.</p>
+            <p className="py-3 text-sm text-muted-strong">Nobody shows a declining trend right now.</p>
           ) : (
-            <ul className="space-y-2">
+            <ul className="divide-y divide-line">
               {needsAttention.map((member) => (
                 <li key={member.id}>
                   <Link
                     href={`/manager/review/${member.id}`}
-                    className="t-field group flex items-center justify-between gap-3 rounded-[10px] border border-attention-200 bg-tile px-3 py-2.5 hover:bg-frost"
+                    className="t-field group -mx-2 flex min-h-[48px] items-center justify-between gap-3 rounded-[8px] px-2 py-2 hover:bg-frost"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <div
@@ -191,72 +233,22 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                           <img src={member.avatarUri} alt="" width={32} height={32} className="h-full w-full object-cover" loading="lazy" />
                         ) : null}
                       </div>
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-ink">{member.name}</p>
-                        <p className="text-xs text-muted-text tabular-nums">
-                          {member.latestAverage?.toFixed(1)}/5 latest
-                        </p>
-                      </div>
+                      <p className="truncate text-sm font-semibold text-ink">{member.name}</p>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-status-attention-text tabular-nums">
-                      <ArrowDownRight className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
-                      {member.trendDelta.toFixed(1)}
-                    </span>
+                    <div className="flex shrink-0 items-center gap-4">
+                      <span className="hidden text-xs text-muted-text tabular-nums sm:inline">
+                        {member.latestAverage?.toFixed(1)}/5 latest
+                      </span>
+                      <span className="inline-flex w-14 items-center justify-end gap-0.5 text-sm font-semibold text-status-attention-text tabular-nums">
+                        <ArrowDownRight className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
+                        {member.trendDelta.toFixed(1)}
+                      </span>
+                    </div>
                   </Link>
                 </li>
               ))}
             </ul>
           )}
-        </Tile>
-      </div>
-
-      {/* Bento Row 2: 3 Stat tiles with count-up (white surface for 60/30/10 calm) */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Tile motion tint="white" className="flex flex-col justify-between gap-2 p-5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-strong">
-            <span className="h-2 w-2 rounded-full bg-status-good" aria-hidden="true" />
-            Reviewed
-          </span>
-          <div>
-            <p className="font-display text-3xl font-bold leading-none tracking-tight text-status-good-text tabular-nums">
-              <CountUpNumber value={data.reviewedCount} decimals={0} />
-            </p>
-            <p className="mt-1.5 text-xs text-muted-text">Of {data.totalCount} team members</p>
-          </div>
-        </Tile>
-
-        <Tile motion tint="white" className="flex flex-col justify-between gap-2 p-5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-strong">
-            <span className="h-2 w-2 rounded-full bg-status-pending" aria-hidden="true" />
-            Pending
-          </span>
-          <div>
-            <p
-              className={cn(
-                "font-display text-3xl font-bold leading-none tracking-tight tabular-nums",
-                data.pendingCount > 0 ? "text-status-pending-text" : "text-ink"
-              )}
-            >
-              <CountUpNumber value={data.pendingCount} decimals={0} />
-            </p>
-            <p className="mt-1.5 text-xs text-muted-text">
-              {data.pendingCount === 0 ? "All caught up" : "Waiting for check-in"}
-            </p>
-          </div>
-        </Tile>
-
-        <Tile motion tint="white" className="flex flex-col justify-between gap-2 p-5">
-          <span className="text-xs font-medium text-muted-strong">Team average</span>
-          <div>
-            <p className="font-display text-3xl font-bold leading-none tracking-tight text-ink tabular-nums">
-              {teamAvgNum === null ? (
-                "--"
-              ) : (
-                <CountUpNumber value={teamAvgNum} decimals={1} suffix="/5" />
-              )}
-            </p>
-            <p className="mt-1.5 text-xs text-muted-text">Across latest logged reviews</p>
-          </div>
         </Tile>
       </div>
 
@@ -404,7 +396,7 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                 key={member.id}
                 data-motion-tile=""
                 href={`/manager/review/${member.id}`}
-                className="bento-tile bento-tile-interactive group flex flex-col justify-between gap-4 p-5"
+                className="bento-tile bento-tile-interactive group flex flex-col justify-between gap-3.5 p-5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
@@ -439,39 +431,48 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                   <StatusDot state={statusState} label={statusLabel} />
                 </div>
 
-                <div className="flex items-end justify-between gap-3 border-t border-line pt-3.5">
-                  <div>
-                    <p className="font-display text-2xl font-bold leading-none text-ink tabular-nums">
-                      {member.latestAverage !== null ? member.latestAverage.toFixed(1) : "--"}
-                      <span className="ml-0.5 text-xs font-normal text-muted-text">/5</span>
-                    </p>
-                    {member.latestScores ? (
-                      <div className="mt-1.5 flex gap-1.5 text-[11px] font-medium text-muted-strong tabular-nums">
-                        <span>O {member.latestScores.output_quality}</span>
-                        <span>·</span>
-                        <span>A {member.latestScores.attendance}</span>
-                        <span>·</span>
-                        <span>T {member.latestScores.teamwork}</span>
-                      </div>
-                    ) : (
-                      <p className="mt-1.5 text-[11px] text-muted-text">No reviews yet</p>
-                    )}
-                  </div>
+                <div className="grid grid-cols-[auto_1fr] items-end gap-x-5 border-t border-line pt-3.5">
+                  <p className="font-display text-4xl font-bold leading-none tracking-tight text-ink tabular-nums">
+                    {member.latestAverage !== null ? member.latestAverage.toFixed(1) : "--"}
+                    <span className="ml-0.5 text-xs font-medium text-muted-text">/5</span>
+                  </p>
+                  {member.latestScores ? (
+                    <dl className="grid gap-1 justify-self-end text-[11px] text-muted-strong">
+                      {[
+                        ["Output", member.latestScores.output_quality],
+                        ["Attendance", member.latestScores.attendance],
+                        ["Teamwork", member.latestScores.teamwork],
+                      ].map(([name, score]) => (
+                        <div key={name} className="flex items-center justify-end gap-2">
+                          <dt className="w-[68px] text-right">{name}</dt>
+                          <dd className="flex items-center gap-1.5">
+                            <ScoreCells value={score} label={`${name} ${score} of 5`} />
+                            <span className="w-2 font-semibold text-ink tabular-nums">{score}</span>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : (
+                    <p className="justify-self-end text-[11px] text-muted-text">No reviews yet</p>
+                  )}
+                </div>
 
-                  <div className="flex items-center gap-2">
-                    <Sparkline
-                      points={member.sparkline}
-                      stroke={lineColor}
-                      width={76}
-                      height={24}
-                      label={`${member.name} trend`}
-                    />
+                <div className="flex items-center justify-between gap-3">
+                  <Sparkline
+                    points={member.sparkline}
+                    stroke={lineColor}
+                    width={120}
+                    height={26}
+                    label={`${member.name} trend`}
+                  />
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-strong group-hover:text-ink">
+                    {member.reviewedThisMonth ? "View" : "Review"}
                     <CaretRight
-                      className="t-field h-4 w-4 text-muted-text group-hover:translate-x-0.5 group-hover:text-ink"
+                      className="t-field h-3.5 w-3.5 group-hover:translate-x-0.5"
                       weight="regular"
                       aria-hidden="true"
                     />
-                  </div>
+                  </span>
                 </div>
               </Link>
             );
@@ -482,7 +483,7 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-line bg-frost text-xs font-medium text-muted-strong">
+                <tr className="surface-ink text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted-strong">
                   <th className="px-5 py-3">Person</th>
                   <th className="px-4 py-3 whitespace-nowrap">Unit ID</th>
                   <th className="px-4 py-3">Status</th>
@@ -538,9 +539,15 @@ export function TeamOverview({ data, managerFirstName = "Manager" }) {
                         {member.latestAverage !== null ? `${member.latestAverage.toFixed(1)}/5` : "--"}
                       </td>
                       <td className="px-4 py-3 text-xs text-muted-strong tabular-nums whitespace-nowrap">
-                        {member.latestScores
-                          ? `${member.latestScores.output_quality} / ${member.latestScores.attendance} / ${member.latestScores.teamwork}`
-                          : "--"}
+                        {member.latestScores ? (
+                          <span className="inline-flex items-center gap-2">
+                            <ScoreCells value={member.latestScores.output_quality} label={`Output ${member.latestScores.output_quality} of 5`} />
+                            <ScoreCells value={member.latestScores.attendance} label={`Attendance ${member.latestScores.attendance} of 5`} />
+                            <ScoreCells value={member.latestScores.teamwork} label={`Teamwork ${member.latestScores.teamwork} of 5`} />
+                          </span>
+                        ) : (
+                          "--"
+                        )}
                       </td>
                       <td className="px-4 py-3">
                         <Sparkline
