@@ -12,7 +12,6 @@ export default async function ManagerLayout({ children }) {
   return (
     <div className="relative min-h-dvh">
       <AppHeader user={session} />
-      <div aria-hidden="true" className="deck-band pointer-events-none absolute inset-x-0 top-16 h-[260px] sm:h-[300px]" />
       <main className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">{children}</main>
     </div>
   );

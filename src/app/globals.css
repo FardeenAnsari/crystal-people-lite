@@ -109,10 +109,9 @@
   --on-ink-muted: oklch(0.76 0.02 220);
   --on-ink-strong: oklch(0.86 0.014 215);
   --grid-line: oklch(0.21 0.035 255 / 0.035);
-  /* Dashboard floor: cold-room steel with a survey grid, and a darker deck band up top */
+  /* Dashboard floor: one light cold-room blue with a faint survey grid */
   --floor: oklch(0.925 0.02 222);
   --floor-grid: oklch(0.36 0.05 235 / 0.08);
-  --deck: oklch(0.34 0.055 238);
 
   /* Status aliases (AA text uses step 700) */
   --status-good: var(--good-500);
@@ -488,17 +487,6 @@ body {
     background-color: var(--ink-surface);
     border-color: var(--ink-surface);
     color: var(--ink);
-  }
-
-  /* Steel deck band behind the top row of a dashboard; the ink hero tile sits on it. */
-  .deck-band {
-    background-color: var(--deck);
-    background-image:
-      linear-gradient(oklch(1 0 0 / 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, oklch(1 0 0 / 0.06) 1px, transparent 1px);
-    background-size: 32px 32px;
-    background-position: -1px -1px;
-    border-bottom: 1px solid oklch(1 0 0 / 0.1);
   }
 
   /* Dark grid floor for full pages (login). Light tokens are kept, so white cards stay white. */
