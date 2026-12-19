@@ -29,7 +29,7 @@ A small internal tool for monthly performance check-ins across a 20-person cold-
 
 ## Where AI helps
 
-All four calls run on the server with structured JSON output, a low temperature and a schema. If Gemini is slow or rate-limited, the app keeps working and the card offers a calm retry. Saving a review never waits on AI.
+All four calls run on the server with structured JSON output, a low temperature and a schema. If Gemini is slow or rate-limited, the app keeps working and the card offers a calm retry. A review is written to the database before any AI runs, so a tagging failure never loses it.
 
 | Feature | When | What it adds |
 | --- | --- | --- |
