@@ -1,6 +1,6 @@
 # Crystal People (Lite)
 
-Monthly performance check-in tool for Crystal Group's 20-person cold-chain operations team. Built on a calm **Bento** design system with formula-driven OKLCH tonal scales, Base UI primitives, Phosphor icons (`regular` weight), Anime.js v4 + Transitions.dev motion, ISO-6346 unit IDs, and local DiceBear `lorelei` avatars. Powered by Next.js 16 App Router (plain JavaScript), Tailwind CSS v4, Supabase Postgres, Recharts, and Gemini via `@google/genai`.
+Monthly performance check-in tool for Crystal Group's 20-person cold-chain operations team. Built on a calm **Bento** design system with formula-driven OKLCH tonal scales, Base UI primitives, Phosphor icons (`regular` weight), Anime.js v4 + Transitions.dev motion, short `CRY-1234` staff IDs, and local DiceBear `lorelei` avatars. Powered by Next.js 16 App Router (plain JavaScript), Tailwind CSS v4, Supabase Postgres, Recharts, and Gemini via `@google/genai`.
 
 ## What is inside
 
