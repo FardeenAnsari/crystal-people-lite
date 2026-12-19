@@ -351,6 +351,16 @@ body {
 }
 
 /* ── Keyframes (Transitions.dev recipes) ── */
+@keyframes t-stop-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.89 0.2 122 / 0.55);
+  }
+  60% {
+    box-shadow: 0 0 0 7px oklch(0.89 0.2 122 / 0);
+  }
+}
+
 @keyframes t-shimmer-sweep {
   from {
     background-position: 100% center;
@@ -669,6 +679,11 @@ body {
     animation: t-stream-in var(--reveal-dur) var(--ease-in-out) both;
   }
 
+  /* Latest route stop: a slow lime ring, like a reefer status LED */
+  .t-stop-pulse {
+    animation: t-stop-pulse 2400ms var(--ease-in-out) infinite;
+  }
+
   /* Cycle cells light up one by one (delay set inline, capped at 400ms total) */
   .t-cell {
     transition:
@@ -765,6 +780,10 @@ body {
     animation: none !important;
     background: none !important;
     color: var(--neutral-700) !important;
+  }
+
+  .t-stop-pulse {
+    animation: none !important;
   }
 
   .t-stream-in,

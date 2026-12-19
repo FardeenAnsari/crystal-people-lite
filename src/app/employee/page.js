@@ -56,21 +56,21 @@ export default async function EmployeePage() {
       index: "01",
       key: "output_quality",
       tint: "sky",
-      stroke: "#466f86",
+      stroke: "#1c65c8",
     },
     {
       label: "Attendance",
       index: "02",
       key: "attendance",
       tint: "sage",
-      stroke: "#0d1928",
+      stroke: "#008665",
     },
     {
       label: "Teamwork",
       index: "03",
       key: "teamwork",
       tint: "sand",
-      stroke: "#af5331",
+      stroke: "#d55c13",
     },
   ];
 

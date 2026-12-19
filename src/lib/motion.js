@@ -132,6 +132,23 @@ export function popIn(el, options = {}) {
 /**
  * Staggered micro-reveal for AI flags or brief narrative lines.
  */
+/**
+ * Route stops pop in one after another on mount, keeping pace with the route
+ * line draw (total capped at ~700ms). Not scroll-bound: a stop must never stay hidden.
+ */
+export function popStops(root, selector = "[data-stop]") {
+  if (!root) return null;
+  const targets = root.querySelectorAll(selector);
+  if (!targets.length || prefersReducedMotion()) return null;
+  return animate(targets, {
+    opacity: [0, 1],
+    scale: [0.6, 1],
+    duration: 320,
+    delay: stagger(Math.min(90, Math.floor(600 / targets.length))),
+    ease: createSpring({ stiffness: 260, damping: 18 }),
+  });
+}
+
 export function revealStagger(root, selector, options = {}) {
   if (!root) return null;
   const targets = root.querySelectorAll(selector);
