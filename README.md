@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://crystal-people-lite-alpha-three.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-open-c5ee37?style=for-the-badge&labelColor=0d1928" /></a>
+  <a href="https://crystalpeople-lite.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-open-c5ee37?style=for-the-badge&labelColor=0d1928" /></a>
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-0d1928?style=for-the-badge&logo=nextdotjs&logoColor=white" />
   <img alt="Supabase" src="https://img.shields.io/badge/Supabase-Postgres-0d1928?style=for-the-badge&logo=supabase&logoColor=3ecf8e" />
   <img alt="Gemini" src="https://img.shields.io/badge/Gemini-free%20API-0d1928?style=for-the-badge&logo=googlegemini&logoColor=8ab4f8" />
@@ -12,7 +12,7 @@
 
 A small internal tool for monthly performance check-ins across a 20-person cold-chain operations team. Managers score each person 1 to 5 on **Output Quality**, **Attendance** and **Teamwork** and write one note. Employees see their history as a trend chart and a timeline. Gemini helps in four places, always from the real review data and always labelled as a suggestion.
 
-**Live:** https://crystal-people-lite-alpha-three.vercel.app
+**Live:** https://crystalpeople-lite.vercel.app
 
 <p align="center">
   <img src=".github/assets/demo.gif" alt="Walkthrough: sign in as a manager, open a review, then the employee dashboard" width="100%" />
